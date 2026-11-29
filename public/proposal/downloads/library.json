@@ -1,7 +1,34 @@
 {
-  "as_of": "2026-11-24",
+  "as_of": "2026-11-26",
   "scope": "Public-source research notes. Historical panels do not identify current reviewers. Planned work in an award abstract is distinct from measured outcomes.",
   "guides": [
+    {
+      "slug": "qualification-change",
+      "title": "Evidence for a process change",
+      "group": "Qualification study",
+      "summary": "How to decide what a standard witness test establishes about another geometry.",
+      "sections": [
+        {
+          "heading": "Name the target before borrowing evidence",
+          "text": "Identify the property and population the owner must compare. A historical record of bars cannot identify the pre-change mean strength of a thin feature without a validated bridge or renewed reference builds."
+        },
+        {
+          "heading": "Compare the two changes within an experimental campaign",
+          "text": "Print each geometry under both conditions. Preserve build and lot identifiers and the extraction direction. Compare a feature-specific mean shift with a prespecified engineering margin, paying for the independent builds that resolve the comparison."
+        }
+      ],
+      "prompt": "Which old and current feature measurements can the manufacturer produce under comparable test protocols?",
+      "sources": [
+        {
+          "label": "Delta Qual 2.0 technical scope",
+          "url": "https://www.americamakes.us/wp-content/uploads/2026/04/Delta-Qual-2.0-RFP-FINAL-Rev-2.pdf"
+        },
+        {
+          "label": "Tensile specimen geometry study",
+          "url": "https://doi.org/10.1016/j.addma.2021.102366"
+        }
+      ]
+    },
     {
       "slug": "program",
       "title": "What AMDO funds",
@@ -546,6 +573,38 @@
     }
   ],
   "sources": [
+    {
+      "id": "delta-qual-honeywell",
+      "title": "Honeywell · delta qualification after a software change",
+      "group": "Qualification after a process change",
+      "summary": "The plan compares a reduced test campaign with baseline qualification and JMADD results.",
+      "limit": "The project sheet describes intended tests and supplies no measured savings.",
+      "url": "https://www.americamakes.us/wp-content/uploads/2024/02/PS-5541-Honeywell.pdf"
+    },
+    {
+      "id": "delta-qual-northrop",
+      "title": "Statistical equivalency and geometry-driven delta qualification",
+      "group": "Qualification after a process change",
+      "summary": "The team proposed using geometry and historical data for a supplier change.",
+      "limit": "A distinct research claim requires comparison with the actual incumbent method.",
+      "url": "https://www.americamakes.us/projects/5541-delta-qualification-innovation-dqi-for-ti-6al-4v-laser-powder-bed-fusion/"
+    },
+    {
+      "id": "delta-qual-two",
+      "title": "America Makes · Delta Qual 2.0 technical scope",
+      "group": "Qualification after a process change",
+      "summary": "Topic 2 addresses bounded process windows, test matrices and feature-specific parameter use.",
+      "limit": "A public call alone does not resolve the boundaries of individual campus work packages.",
+      "url": "https://www.americamakes.us/wp-content/uploads/2026/04/Delta-Qual-2.0-RFP-FINAL-Rev-2.pdf"
+    },
+    {
+      "id": "feature-tensile",
+      "title": "Geometry and orientation in additively manufactured tensile specimens",
+      "group": "Qualification after a process change",
+      "summary": "The study tested geometry and orientation in electron-beam powder-bed titanium specimens.",
+      "limit": "A shift specific to a new lot and geometry needs independent experimental evidence.",
+      "url": "https://doi.org/10.1016/j.addma.2021.102366"
+    },
     {
       "id": "nsf-amdo",
       "title": "NSF | Advanced Manufacturing, Design, and Operations",

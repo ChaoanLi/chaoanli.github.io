@@ -1,13 +1,25 @@
 # AMDO Research Library
 
-> Public-source research notes. Historical panels do not identify current reviewers. Planned work in an award abstract is distinct from measured outcomes. Snapshot: 2026-11-24. Paths below resolve relative to this file.
+> Public-source research notes. Historical panels do not identify current reviewers. Planned work in an award abstract is distinct from measured outcomes. Historical archive snapshot: 2026-11-24. First-principles proposal redesign published 28 November 2026. Paths below resolve relative to this file.
 
-## Faculty discussion
+## Current proposal recommendations (Round 017)
 
-- [Two research directions and AI reviewer comments](index.html)
+- [#1 Lead 4-page proposal: Locally Trustworthy Multi-Fidelity Digital Twins](digital-twin-qualification.html) · [PDF](downloads/digital-twin-qualification.pdf) · [LaTeX](downloads/digital-twin-qualification.tex)
+- [1-Page NSF Project Summary for PD inquiry](amdo-project-summary.html) · [PDF](downloads/amdo-project-summary.pdf) · [LaTeX](downloads/amdo-project-summary.tex)
+- [#2 Alternative 4-page proposal: Self-Compensating Manufacturing Systems](compensated-manufacturing.html) · [PDF](downloads/compensated-manufacturing.pdf) · [LaTeX](downloads/compensated-manufacturing.tex)
+- [English first-principles strategy & portfolio matrix](proposal-strategy.html)
+- [Chinese PI presentation & decision overview](pi-decision-zh.html) · [Markdown](downloads/pi-decision-zh.md)
+
+## Archived earlier explorations
+
+- [Capability search](capability-search.html) · [Chinese comparison](capability-decision.html)
+- [Qualification dossier](qualification-dossier.html) · [Summary](qualification-project-summary.html) · [Editable manuscript](downloads/qualification-project-description.md) · [Review and disposition](qualification-disposition.html) · [Chinese walkthrough](qualification-discussion-zh.html)
+
+## Archived selections
+
 - [Team machining records and missing plate evidence](cnc-workpieces.html)
-- [Current stock allocation project](stock-allocation.html) and [LaTeX source](downloads/stock-allocation.tex)
-- [Current recycled-lot project](recycled-lot-blending.html) and [LaTeX source](downloads/recycled-lot-blending.tex)
+- [Round 013 stock allocation project](stock-allocation.html) and [LaTeX source](downloads/stock-allocation.tex)
+- [Round 013 recycled-lot project](recycled-lot-blending.html) and [LaTeX source](downloads/recycled-lot-blending.tex)
 - [Three simulated lead-PI readings and revisions](lead-pi-review.html)
 - [Round 013 selection and complete review](question-reset.html) and [plain-text record](downloads/question-reset.md)
 
@@ -26,6 +38,7 @@
 
 ## Guides
 
+- [Evidence for a process change](downloads/guide-qualification-change.md): How to decide what a standard witness test establishes about another geometry.
 - [What AMDO funds](downloads/guide-program.md): Read the current call alongside the four older programs that shaped it. An AMDO question may begin with a material, an operator, a design choice or a production network.
 - [How to count the award portfolio](downloads/guide-award-landscape.md): The answer to “how many?” changes with the unit. A program-code match, an institutional award and a collaborative project answer different questions.
 - [Materials processing and defect formation](downloads/guide-process-mechanisms.md): A process engineer can change a cure cycle or forming condition. The scientific question is which physical mechanism the change affects and whether a finished part performs differently.

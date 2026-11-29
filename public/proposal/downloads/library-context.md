@@ -1,8 +1,29 @@
 # AMDO Research Library
 
-Snapshot: 2026-11-24
+Edition: 26 November 2026
 
 Public-source research notes. Historical panels do not identify current reviewers. Planned work in an award abstract is distinct from measured outcomes.
+
+# Evidence for a process change
+
+How to decide what a standard witness test establishes about another geometry.
+
+## Name the target before borrowing evidence
+
+Identify the property and population the owner must compare. A historical record of bars cannot identify the pre-change mean strength of a thin feature without a validated bridge or renewed reference builds.
+
+## Compare the two changes within an experimental campaign
+
+Print each geometry under both conditions. Preserve build and lot identifiers and the extraction direction. Compare a feature-specific mean shift with a prespecified engineering margin, paying for the independent builds that resolve the comparison.
+
+## Primary sources and references
+
+- Delta Qual 2.0 technical scope — https://www.americamakes.us/wp-content/uploads/2026/04/Delta-Qual-2.0-RFP-FINAL-Rev-2.pdf
+- Tensile specimen geometry study — https://doi.org/10.1016/j.addma.2021.102366
+
+Question for discussion: Which old and current feature measurements can the manufacturer produce under comparable test protocols?
+
+---
 
 # What AMDO funds
 
@@ -378,6 +399,46 @@ A SAGES study sent one unedited model-generated application to two reviewers who
 - NSF policy on generative AI and merit review — https://www.nsf.gov/policies/ai/merit-review
 
 Question for discussion: Design a blinded pair using one public award and a correct control. Define the answer key, unit, false-alarm rule and evidence required to accept a correction. State clearly whether anyone has actually taken the test.
+
+---
+
+# Honeywell · delta qualification after a software change
+
+The plan compares a reduced test campaign with baseline qualification and JMADD results.
+
+Evidence limit: The project sheet describes intended tests and supplies no measured savings.
+
+Original source: https://www.americamakes.us/wp-content/uploads/2024/02/PS-5541-Honeywell.pdf
+
+---
+
+# Statistical equivalency and geometry-driven delta qualification
+
+The team proposed using geometry and historical data for a supplier change.
+
+Evidence limit: A distinct research claim requires comparison with the actual incumbent method.
+
+Original source: https://www.americamakes.us/projects/5541-delta-qualification-innovation-dqi-for-ti-6al-4v-laser-powder-bed-fusion/
+
+---
+
+# America Makes · Delta Qual 2.0 technical scope
+
+Topic 2 addresses bounded process windows, test matrices and feature-specific parameter use.
+
+Evidence limit: A public call alone does not resolve the boundaries of individual campus work packages.
+
+Original source: https://www.americamakes.us/wp-content/uploads/2026/04/Delta-Qual-2.0-RFP-FINAL-Rev-2.pdf
+
+---
+
+# Geometry and orientation in additively manufactured tensile specimens
+
+The study tested geometry and orientation in electron-beam powder-bed titanium specimens.
+
+Evidence limit: A shift specific to a new lot and geometry needs independent experimental evidence.
+
+Original source: https://doi.org/10.1016/j.addma.2021.102366
 
 ---
 

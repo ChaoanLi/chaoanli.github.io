@@ -1,0 +1,171 @@
+% Compile with pdflatex. Four-page proposal narrative for Option 2 (MSI + OE + AM focus).
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,tikz,hyperref,fancyhdr,booktabs,array,graphicx}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[margin=0.70in,top=0.72in,bottom=0.70in,headheight=13pt,headsep=9pt,footskip=16pt]{geometry}
+\usepackage[compact]{titlesec}
+\definecolor{ink}{HTML}{163A35}
+\definecolor{deep}{HTML}{1C4448}
+\definecolor{sage}{HTML}{E6EEE8}
+\definecolor{sand}{HTML}{F5EFE4}
+\definecolor{ochre}{HTML}{9E4229}
+\definecolor{linecol}{HTML}{AFC0B8}
+\hypersetup{colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{deep}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.55em}{0.22em}
+\titlespacing*{\subsection}{0pt}{0.42em}{0.16em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.32em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\sffamily\color{deep} NSF 26-515 (CMMI AMDO) $\cdot$ Strategic Systems-Operations Alternative}
+\rhead{\footnotesize\sffamily\color{deep} Tuo, Bukkapatnam \& Zhang (Texas A\&M University)}
+\rfoot{\footnotesize\sffamily\color{deep} Four-Page Technical Narrative $\cdot$ Page \thepage\ of 4}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+{\LARGE\bfseries\color{ink} Unmasking Hidden Degradation in Self-Compensating Manufacturing Systems: Identifiability-Aware Surrogates, Sequential Attribution, and Dual Diagnostic Operations}\\[2pt]
+{\small\sffamily\color{deep} \textbf{PIs:} Rui Tuo (ISEN), Satish T.\ S.\ Bukkapatnam (ISEN / TEES IMS), and Xianyang Zhang (STAT), Texas A\&M University \quad|\quad \textbf{Est.\ Scope:} 3 Years, \$615K}
+
+\section*{1. Problem Statement: The Observability Paradox of Closed-Loop Manufacturing}
+Modern CNC machining cells, multistage precision finishing lines, and hybrid manufacturing stations rarely operate open-loop. Run-to-run (R2R) controllers, automatic tool-offset adjusters, and adaptive stage-duration rules continuously modify process commands to hold finished part dimensions and average surface roughness ($S_a$) on target despite equipment wear and thermal drift. Paradoxically, \emph{the better a feedback controller stabilizes nominal quality, the more severely it blinds conventional process monitoring}:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{1pt}\setlength{\parsep}{0pt}
+\item \textbf{Cliff-edge saturation behind flat quality charts:} As an end mill dulls, a spindle thermally elongates, or an upstream polishing pad glazes, automatic offset or dwell-time adjustments absorb the error silently until actuator travel, cleanup stock, or abrasive film capacity saturates---causing abrupt batch scrap without prior warning in outgoing dimensional or scalar-$S_a$ charts [1].
+\item \textbf{Feedback-induced non-identifiability across competing faults:} Under passive closed-loop operation, physically distinct failure mechanisms project onto nearly indistinguishable output traces while requiring \emph{opposite} corrective interventions. In finish milling, spindle/fixture datum drift and progressive cutter-radius wear can produce identical wall-location shifts on single-sided cuts yet require re-zeroing versus tool replacement; in multistage polishing, upstream coarse-scratch survival and downstream pad glazing both trigger extended fine-polishing dwell times, yet further polishing heals the former while causing catastrophic subsurface pitting (``over-polishing'') under the latter [2].
+\end{itemize}
+
+Recent NSF-funded advances in multistage manufacturing (e.g., passive siloed data fusion under open-loop hidden Markov degradation [3]) do not resolve this closed-loop identifiability collapse, whereas halting production to run dedicated diagnostic coupons or 100\% intermediate 3D metrology sacrifices valuable machine capacity. Crucially, \emph{routine operational choices}---such as ordering already-scheduled part features with opposing sensitivities, applying tolerance-safe micro-perturbations, or triggering selective partial inspection---alter what latent state information becomes observable [4] while still producing conforming parts. This project addresses three fundamental research questions:
+\textbf{Q1.} Under what physical and control-law conditions do distinct degradation mechanisms become statistically non-identifiable in coupled multistage surrogates, and which minimal operational excitations restore separability?
+\textbf{Q2.} How can we detect and attribute latent fault onset online when observations are endogenously coupled through feedback control, while bounding the \emph{remaining recoverable production window} before saturation?
+\textbf{Q3.} Can dual diagnostic-production scheduling isolate thermal drift from tool wear in CNC milling and scratch carryover from pad glazing in multistage finishing earlier and at lower downtime than passive SPC or fixed intermediate gauges?
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize, >=Latex]
+  \draw[fill=sand,draw=linecol,rounded corners=3pt,thick] (0,0) rectangle (5.25,2.74);
+  \node[anchor=north west,font=\sffamily\bfseries\scriptsize,text=ochre] at (0.15,2.60) {Aim 3: Compensated Cells (Bukkapatnam)};
+  \node[anchor=north west,text width=4.92cm,align=left,text=ink] at (0.15,2.18) {
+    $\bullet$ \textbf{Latent Faults $\xi_t$:} Tool wear vs.\ thermal datum shift; scratch carryover vs.\ pad glazing\\
+    $\bullet$ \textbf{R2R Loop $u_t$:} Holds scalar error flat until margin $\|u_t\|\!\le\! u_{\max}$ saturates\\
+    $\bullet$ \textbf{0.1\,ms Streams:} AE, force, current + 3D BAC
+  };
+
+  \draw[fill=sage,draw=linecol,rounded corners=3pt,thick] (6.65,0) rectangle (12.05,2.74);
+  \node[anchor=north west,font=\sffamily\bfseries\scriptsize,text=ink] at (6.80,2.60) {Aim 1: Identifiability \& Probing (Tuo)};
+  \node[anchor=north west,text width=5.08cm,align=left,text=ink] at (6.80,2.18) {
+    $\bullet$ Coupled physics-GP state-space model:\\[1pt]
+    \hspace*{3pt}$y_t = \mathcal{G}_\theta(x_t, u_t, \xi_t) + \delta(x_t,u_t) + \varepsilon_t$\\[1pt]
+    $\bullet$ Characterizes feedback nullspace $\mathcal{N}(\Pi)$\\
+    $\bullet$ Tolerance-safe job sequencing \& micro-probes maximizing KL fault separation
+  };
+
+  \draw[fill=white,draw=deep,rounded corners=3pt,thick] (13.45,0) rectangle (18.85,2.74);
+  \node[anchor=north west,font=\sffamily\bfseries\scriptsize,text=deep] at (13.60,2.60) {Aim 2: Attribution \& Margin (Zhang)};
+  \node[anchor=north west,text width=5.08cm,align=left,text=ink] at (13.60,2.18) {
+    $\bullet$ Endogenous sequential change-point \& e-value fault attribution (\texttt{fastcpd}+)\\
+    $\bullet$ Anytime lower bound $\underline{W}_t$ on remaining conforming parts before saturation\\
+    $\bullet$ Triggers targeted repair before $\underline{W}_t < 0$
+  };
+
+  \draw[->,thick,deep] (5.25,1.66) -- node[above,font=\sffamily\tiny]{$(u_t,y_t,s_t)$} (6.65,1.66);
+  \draw[->,thick,deep] (12.05,1.66) -- node[above,font=\sffamily\tiny]{innovations} (13.45,1.66);
+  \draw[->,thick,ochre] (13.45,0.76) -- node[below,font=\sffamily\tiny]{ambiguity set} (12.05,0.76);
+  \draw[->,thick,ochre] (6.65,0.76) -- node[below,font=\sffamily\tiny]{safe job sequence} (5.25,0.76);
+\end{tikzpicture}%
+}
+\vspace{1pt}
+
+{\footnotesize\textbf{Figure 1.} Dual diagnostic-production loop: Aim 1 designs tolerance-safe job sequences and micro-probes to break closed-loop non-identifiability; Aim 2 performs sequential multi-fault attribution and tracks remaining recoverable margin; Aim 3 validates on TAMU milling and finishing cells.}
+\end{center}
+
+\newpage
+
+\section*{2. Preliminary Results by the Investigators}
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\topsep}{1pt}
+\item \textbf{Functional Surface Quality Testing \& Progressive Polishing Datasets (Bukkapatnam \& Tuo):} In Jin, Tuo, Tiwari, Bukkapatnam et al.\ (\emph{IISE Trans.} 2023; 346\,MB open dataset on Zenodo \texttt{6547002}) [2] and Jin, Bukkapatnam et al.\ (\emph{ASME JMSE} 2020, 2023; 42\,MB vibration dataset \texttt{8067479}) [5], we demonstrated across 22--26 polishing stages on Ti-6Al-4V and spherical shells that scalar average roughness $S_a$ stays flat or decreases even as pad wear introduces deep localized pits (``over-polishing''), whereas functional Bearing Area Curve (BAC) tail tests and spatial GP lengthscale drops ($\theta_x^{(t)} < 0.9\theta_x^{(t-1)}$) detect surface-integrity degradation early.
+\item \textbf{Fast Sequential Change-Point Detection \& E-Value Multiple Testing (Zhang):} Li and Zhang (\emph{J.\ Stat.\ Softw.} 2026; \emph{AISTATS} 2023) [6] developed \texttt{fastcpd}, coupling PELT pruning with recursive one-pass Sequential Gradient Descent (\texttt{SeGD}) and quasi-Newton Hessian updates to achieve near-linear $O(T)$ change-point segmentation across high-dimensional regression, ARMA/VAR, and custom non-Gaussian losses. Complementarily, Li and Zhang (\emph{Biometrika} 2025) [7] established exact FDR-preserving e-value aggregation across dependent hypothesis streams, and Li, Zhang, and Tuo (2026) [8] proved spectral functional goodness-of-fit guarantees (\texttt{FMMT}) for calibrated physical models.
+\item \textbf{RKHS Calibration Identifiability \& Multimodal Machine-Tool Sensing (Tuo \& Bukkapatnam):} Tuo's work on $L_2$/RKHS calibration [9], sequential BO uniform error bounds [10], and non-uniqueness in inverse mechanics (\emph{Extreme Mech.\ Lett.} 2025) provides the analytical machinery to characterize when distinct latent states produce indistinguishable macroscopic curves. On the hardware side, Bukkapatnam's laboratory operates the Sinumerik 828D hybrid milling/DED cell and an instrumented 3-axis CNC gantry testbed [11] synchronized to $0.1\text{ ms}$ across wideband AE, triaxial force/accelerometers, and motor-current sensors.
+\end{enumerate}
+
+\section*{3. Proposed Research Plan}
+
+\subsection*{Aim 1 $\cdot$ Identifiability-Aware Surrogates and Tolerance-Safe Active Probing (Lead: Tuo; Co-Lead: Bukkapatnam)}
+Consider a compensated manufacturing process over parts or stages $t = 1,2,\dots$, where $x_t \in \mathcal{X}$ denotes scheduled part/feature geometry (e.g., opposing vs.\ single-sided wall orientation, overhang, or surface curvature), $u_t \in \mathcal{U}_{\text{adm}}$ denotes controller actions (tool-radius/datum offsets or stage dwell times) governed by a feedback law $u_t = \Pi(y_{1:t-1}, u_{1:t-1})$, and $\xi_t = (\xi_{t,1},\dots,\xi_{t,K})^\top$ represents $K$ latent physical degradation states (e.g., thermal spindle drift $\xi_{t,1}$ vs.\ cutter flank wear $\xi_{t,2}$). Observed quality $y_t$ and high-frequency in-situ sensor features $s_t$ follow a coupled physics-GP state-space model:
+\begin{equation}
+  y_t = \mathcal{G}_\theta(x_t, u_t, \xi_t) + \delta_y(x_t, u_t) + \varepsilon_t, \qquad
+  s_t = \mathcal{H}_\phi(x_t, u_t, \xi_t) + \varepsilon_{s,t}, \qquad
+  \xi_{t+1} = A\xi_t + B(x_t,u_t) + \eta_t,
+\end{equation}
+where $\mathcal{G}_\theta$ encodes nominal cutting/abrasive mechanics and $\delta_y \in \mathcal{H}_K$ captures nonparametric model discrepancy [9].
+
+\textbf{Task 1.1 (Feedback-Induced Non-Identifiability Characterization):} Under a fixed geometry stream $x_t \equiv x_0$ and stabilizing R2R law $\Pi$ that drives $\mathbb{E}[y_t] \to y^*$, distinct fault trajectories $\xi^{(k)}$ and $\xi^{(m)}$ become locally indistinguishable from $(u_t, y_t)$ whenever the Jacobian contrast $(\partial_\xi \mathcal{G}_\theta)(\xi^{(k)}-\xi^{(m)})$ lies in the compensation subspace spanned by $\partial_u \mathcal{G}_\theta$. Using RKHS Fisher information operators, we will characterize this \emph{closed-loop identifiability nullspace} and quantify how multimodal side-channel streams $s_t$ (such as AE burst kurtosis or cutting-force ratios) and geometric diversity in $x_t$ lift the smallest singular value $\sigma_{\min}(\mathcal{I}_t)$ away from zero.
+
+\textbf{Task 1.2 (Dual Diagnostic-Production Job Sequencing \& Safe Micro-Probing):} Rather than halting the machine for dedicated test coupons, we will formulate a constrained dual-control policy over two low-cost operational levers: (i) \emph{informative sequencing} of already-released jobs/features $\{x_{\pi(t)}\}$ in a finite dispatch buffer (e.g., interleaving opposing datum walls or flat/curved features whose geometric Jacobian signs reverse between drift and wear), and (ii) \emph{tolerance-safe micro-perturbations} $\Delta u_t$ constrained with high probability inside the Uniform Error Bound safety margin [10] $|\hat{y}_t(x_t, u_t+\Delta u_t) - y^*| + \beta_t \sigma_t(x_t, u_t+\Delta u_t) \le \text{Tol}_{\text{draw}}$, plus selective intermediate 3D optical checks. We will prove regret and information-gain bounds quantifying the trade-off between immediate diagnostic separation and consumed actuator/stock margin.
+
+\newpage
+
+\subsection*{Aim 2 $\cdot$ Endogenous Sequential Attribution and Recoverable-Window Inference (Lead: Zhang; Co-Lead: Tuo)}
+Classical change-point detectors (including CUSUM and offline \texttt{fastcpd} [6]) assume observations are independent or follow exogenous time-series dynamics. In self-compensating lines, both controller adjustments $u_t$ and active diagnostic sequences $x_t$ depend endogenously on past noisy outputs, creating martingale-adapted dependence and confounding change localization with root-cause attribution.
+
+\textbf{Task 2.1 (Online Multivariate \& Functional Change-Point Attribution Under Feedback):} Extending \texttt{SeGD} recursive score/Hessian updates [6] to filtration-adapted state-space innovations $e_t = (y_t - \hat{y}_{t|t-1},\, s_t - \hat{s}_{t|t-1})$ and functional 3D BAC quantile profiles [2], we will develop an online change-point detection and multi-fault isolation procedure. For $K$ candidate degradation mechanisms $\mathcal{M}_1,\dots,\mathcal{M}_K$, we will construct pairwise and one-versus-rest likelihood-ratio / kernel-discrepancy e-processes $E_t^{(k)}$ [7, 8] that remain valid under arbitrary adaptive job sequencing and selective intermediate inspection (handling missing-at-random uninspected intermediate stages without selection bias). We will establish theoretical upper bounds on worst-case conditional detection delay $\mathbb{E}_\nu[(T - \nu)_+ \mid T \ge \nu]$ subject to simultaneous control of false-alarm rate and \emph{false-attribution probability} $\Pr(\hat{k}_T \neq k^* \mid k^* \text{ active}) \le \alpha$.
+
+\textbf{Task 2.2 (Anytime-Valid Confidence Lower Bounds on the Remaining Recoverable Window):} Detecting a fault is operationally useful only if maintenance can be completed \emph{before} compensation authority runs out or irreversible subsurface damage occurs. Let $\tau_{\text{sat}} = \inf\{t' > t : u_{t'} \notin \mathcal{U}_{\text{adm}} \text{ or } q_{\text{sub}}(t') > q_{\max}\}$ denote the random saturation horizon, and let $\tau_{\text{service}}(k)$ denote the intervention lead time (parts or minutes required to dress a pad, swap a tool, or thermally re-zero). Define the \emph{Remaining Recoverable Window} $W_t(k) = (\tau_{\text{sat}} - t) - \tau_{\text{service}}(k)$. Combining drift-rate confidence sequences with Task 1.2's probe-consumption accounting, we will construct a time-uniform lower confidence bound $\underline{W}_t(k)$ so the operator knows precisely when an active probe is worthwhile ($\underline{W}_t > \Delta w_{\text{probe}}$) versus when immediate line stoppage is mandatory.
+
+\subsection*{Aim 3 $\cdot$ Experimental Validation on Compensated Milling and Finishing Cells (Lead: Bukkapatnam; All PIs)}
+Bukkapatnam's group will validate the complete modeling, probing, and attribution framework across two physical Texas A\&M platforms where closed-loop compensation demonstrably masks degradation in standard QA metrics:
+
+\textbf{Task 3.1 (Platform 1 --- Closed-Loop Offset-Compensated CNC Milling):} Using the Sinumerik 828D milling spindle on the Optomec MTS 500 cell alongside the instrumented 3-axis CNC gantry testbed ($0.1\text{ ms}$ synchronized Physical Acoustics wideband AE, Kistler accelerometer, CNIC 3-axis force dynamometer, and motor-current sensors) [11], we will machine multi-feature 6061-T6 aluminum and 316L workpieces containing opposing datum bosses, pockets, and thin ribs under closed-loop run-to-run offset compensation. Controlled degradation episodes will cross (a) gradual fixture/spindle thermal drift, (b) progressive end-mill flank wear (accelerated via controlled hard-pass intervals and verified via optical tool microscopy), and (c) combined drift + wear. Independent post-process dimensional metrology and surface profilometry on held-out episodes will compare passive FIFO job ordering against Aim 1's informative feature sequencing and Aim 2's fault attribution.
+
+\textbf{Task 3.2 (Platform 2 --- Self-Adjusting Multistage Precision Surface Finishing):} Building directly on our open 3D polishing workflow [2, 5], we will run progressive multi-grit polishing episodes on 316L and Ti-6Al-4V specimens (Buehler EcoMet 300 + torsional pad-rheology cell + in-situ vibration/AE wrapper) governed by an industry-standard R2R dwell-time controller that extends fine-stage polishing whenever quick stylus/scalar $S_a$ checks lag target. Controlled faults cross (a) upstream coarse-grit deep scratch carryover (remediable by intermediate re-lapping) versus (b) fine-pad abrasive glazing and slurry agglomeration (which causes localized subsurface pitting if dwell time is extended). Selective Zygo ZeGage / Bruker ContourGT-K 3D BAC scans ($S_a$, $\text{BAC}_{0.05}$, $\text{BAC}_{0.95}$) and SEM microscopy provide independent physical ground truth.
+
+\newpage
+
+\section*{4. Evaluation Plan, Project Integration, Firewall, and Broader Impacts}
+
+\begin{table}[h!]
+\centering\sffamily\scriptsize
+\caption{\footnotesize\rmfamily\textbf{Master Experimental and Operational Evaluation Matrix Across Project Years 1--3.}}
+\vspace{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{3.95cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{2.55cm}@{}}
+\toprule
+\textbf{Testbed \& Timeline} & \textbf{Compensated Fault Modes} & \textbf{Experimental Episodes \& Sensing} & \textbf{Baselines at Matched Budget} & \textbf{Primary Endpoints} \\
+\midrule
+\textbf{P1: R2R CNC Milling Cell} (Y1 Q2 -- Y3 Q2; Bukkapatnam/Tuo) & Thermal/datum drift ($\xi_1$) vs.\ cutter flank wear ($\xi_2$) vs.\ joint drift+wear under R2R offset loop & 36 reset degradation episodes ($\sim 15$ parts/episode); $0.1\text{ ms}$ AE, 3-axis force, current, optical tool-wear \& CMM/gauge truth & (i) Passive R2R SPC on $(u_t,y_t)$; (ii) Open-loop HMM fusion [3]; (iii) Fixed periodic reference coupon cuts & Root-cause attribution accuracy; conforming parts saved prior to saturation; net spindle time \\
+\addlinespace[2pt]
+\textbf{P2: Multistage Finishing Cell} (Y1 Q3 -- Y3 Q3; Bukkapatnam/Zhang) & Upstream deep-scratch carryover vs.\ fine-pad glazing/pitting under $S_a$-targeted dwell control & 32 progressive multi-stage episodes; in-situ vibration/AE, pad rheology, selective Zygo/Bruker 3D BAC patches & (i) Scalar-$S_a$ R2R stopping; (ii) Fixed stage-6/stage-11 3D inspection [2]; (iii) Offline \texttt{fastcpd} replay [6] & Prevention of over-polished pitted parts ($\text{BAC}_{0.95}$); inspection downtime per good coupon \\
+\addlinespace[2pt]
+\textbf{P3: Multi-Stage Line Digital Twin} (Y2 Q2 -- Y3 Q4; Tuo/Zhang) & Calibrated 5-stage machining-finishing cascade parameterized by TAMU P1--P2 wear/drift laws & 1,000 Monte Carlo dispatch shifts varying buffer size, tolerance slack, and service lead time $\tau_{\text{service}}$ & Myopic FIFO dispatch + CUSUM; active system ID without recoverable-window bound & Empirical coverage of $\underline{W}_t$; scrap rate \& throughput under realistic shift queues \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Potential Risks and Constructive Alternatives:}
+(1) \emph{Tight customer tolerances leaving minimal room for micro-perturbations $\Delta u_t$:} When drawing tolerances are too tight to permit intentional offset dithering, Task 1.2 relies purely on \emph{zero-perturbation job/feature sequence ordering} within the existing dispatch queue plus high-frequency side-channel streams $s_t$ (force ratios and AE spectral entropy, which remain sensitive to flank rubbing even at zero dimensional error).
+(2) \emph{Simultaneous compound faults:} When thermal drift and tool wear occur concurrently, binary classification fails; Task 2.1 explicitly formulates factorized e-values over the $2^K$ fault-activation lattice so compound degradation is reported as a joint vector rather than forced into a single label.
+
+\textbf{Three-PI Synergy and Scope Firewall from Active/Prior Grants:}
+This project requires tight closed-loop integration across all three investigators: Bukkapatnam's machining and finishing mechanics define the physical fault operators and $0.1\text{ ms}$ sensor signatures (Aim 3); Tuo's RKHS identifiability analysis and dual-control design turn those models into safe, informative feature sequences and selective metrology triggers (Aim 1); and Zhang's endogenous sequential change-point and e-value theory converts the resulting dependent streams into rigorous root-cause calls and recoverable-window bounds (Aim 2). \emph{Scope Firewall:} None of the PIs' active or prior awards---including Tuo's static deep-GP theory grant \texttt{DMS-2312173} (ending July 2026), Zhang's retrospective batch segmentation grant \texttt{DMS-2113359}, or Texas A\&M's high-temperature alloy discovery FMRG \texttt{CNS-2328395} (ending Dec.\ 2027)---addresses closed-loop R2R identifiability, dual diagnostic scheduling, or compensated multistage machining and finishing.
+
+\textbf{Broader Impacts:}
+Modern factories invest heavily in closed-loop automation yet still suffer sudden, unexplained scrap cascades and costly diagnostic downtime. We will release an open-source \texttt{R}/\texttt{Python} package (\texttt{CompensatedDiag}, extending CRAN's \texttt{fastcpd} [6], which already has broad open-source adoption) alongside the first public multimodal dataset pairing closed-loop controller logs, $0.1\text{ ms}$ vibroacoustic streams, and 3D surface topography across controlled wear and thermal-drift episodes. Educational modules on diagnosability in automated manufacturing will be integrated into Texas A\&M's \texttt{ISEN 619}, \texttt{DAEN 321}, TEES IMS practitioner short courses for regional machine shops, and summer Cybermanufacturing REU projects.
+
+\subsection*{Selected References}
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\topsep}{1pt}\setlength{\parskip}{0pt}\scriptsize
+\item \href{https://doi.org/10.1088/2631-7990/ad5c7e}{Lee, J.\ et al.\ (2026). Roadmap on AI/ML for smart manufacturing: Stream-of-quality analytics and trustworthy control. \emph{Mach.\ Learn.: Eng.}}
+\item \href{https://doi.org/10.1080/24725854.2022.2089785}{Jin, S., Tuo, R., Tiwari, A., Bukkapatnam, S.\ T.\ S., et al.\ (2023). Hypothesis tests for surface quality comparison in progressive polishing. \emph{IISE Trans.}, 55(9), 940--956.}
+\item \href{https://www.nsf.gov/awardsearch/showAward?AWD_ID=2323082}{Zhou, S., Guo, Y.\ \& Chen, Y.\ (2024--2027). Fusion of siloed data for multistage manufacturing systems (NSF MSI Awards \texttt{2323082--2323084}).}
+\item \href{https://doi.org/10.1287/mnsc.2021.00160}{Vayanos, P., Georghiou, A.\ \& Yu, H.\ (2025). Robust optimization with decision-dependent information discovery. \emph{Management Science}.}
+\item \href{https://doi.org/10.1115/1.4045044}{Jin, S., Iquebal, A., Bukkapatnam, S.\ T.\ S., Gaynor, A.\ \& Ding, Y.\ (2020). Gaussian process model-guided surface polishing in additive manufacturing. \emph{ASME JMSE}, 142(1), 011003.}
+\item \href{https://www.jstatsoft.org/article/view/v116i06}{Li, X.\ \& Zhang, X.\ (2026). \texttt{fastcpd}: Fast change point detection in R. \emph{Journal of Statistical Software}, 116(6), 1--53.}
+\item \href{https://doi.org/10.1093/biomet/asae050}{Li, G.\ \& Zhang, X.\ (2025). On the equivalence of multiple testing procedures and the e-BH procedure. \emph{Biometrika}, 112(1), asae050.}
+\item \href{https://arxiv.org/abs/2604.17144v2}{Li, C., Zhang, X.\ \& Tuo, R.\ (2026). Global and subdomain validation of computer models (\texttt{FMMT}). \emph{arXiv:2604.17144v2}.}
+\item \href{https://doi.org/10.1080/01621459.2021.1962723}{Tuo, R., He, S., Pourhabib, A., Ding, Y.\ \& Huang, J.\ Z.\ (2023). A reproducing kernel Hilbert space approach to functional calibration of computer models. \emph{JASA}, 118(542), 920--934.}
+\item \href{https://proceedings.mlr.press/v151/tuo22a.html}{Tuo, R.\ \& Wang, W.\ (2022). Uncertainty quantification for Bayesian optimization. \emph{Proc.\ AISTATS}, PMLR 151, 2862--2884.}
+\item \href{https://ssrn.com/abstract=7243783}{Hanchate, A.\ et al.\ \& Bukkapatnam, S.\ T.\ S.\ (2026). Multimodal sensing and digital twin architecture for CNC milling kinematics; and Tiwari, A.\ (2023), \emph{Smart Hybrid Manufacturing}, TAMU.}
+\end{enumerate}
+
+\end{document}

@@ -95,7 +95,10 @@
 .manuscript h2,.manuscript h3 {line-height:1.22;margin:1.4rem 0 .65rem}
 .manuscript .draft-page p {font:1.08rem/1.64 Georgia,serif;margin:.75rem 0}
 .manuscript .draft-figure {margin:1.4rem 0}
-.manuscript .draft-figure img {display:block;width:100%;height:auto}
+.manuscript .draft-figure img,.manuscript .draft-figure svg {display:block;width:100%;height:auto}
+.manuscript .eq-block {margin:1rem 0;padding:.72rem 1rem;background:var(--sage);border-left:3px solid var(--green);border-radius:3px;font:1.03rem/1.5 Georgia,serif;text-align:center;overflow-x:auto}
+.choice h2 a {color:inherit;text-decoration:none}
+.choice h2 a:hover {color:var(--green);text-decoration:underline}
 .manuscript figcaption {font-size:.92rem;line-height:1.4;margin-top:.5rem}
 .manuscript ol {padding-left:1.6rem}
 @media print {

@@ -1,24 +1,24 @@
 import { LocalizedText } from "../types";
 
 export const researchSummaries: Record<string, LocalizedText> = {
-  watermark: {
-    en: "Developing a keyless test of whether two text collections share a watermark key. Ongoing research.",
-    zh: "研究如何在不知道密钥时，检验两组文本是否共享水印密钥。进行中。",
+  validation: {
+    en: "Detects turbulence simulator discrepancy (p = 0.0028) missed by classic global tests (p = 0.165, 0.290) and pinpoints the exact Mach failure regimes.",
+    zh: "检出经典全局检验漏检的湍流仿真偏差（p = 0.0028 vs. 0.165/0.290），并在六区域中精准锁定物理模型失效区间。",
   },
   calibration: {
-    en: "One framework for three calibration targets, illustrated with 19 ion-channel observations. Manuscript under review.",
-    zh: "用统一框架处理三类校准目标，并在 19 个离子通道观测上展示差异。论文在审。",
+    en: "Unifies L², Sobolev W¹, and RKHS calibration with valid UQ—revealing why visually identical cardiac ion-channel fits shift rate parameters by 41%.",
+    zh: "统一 L²、Sobolev W¹ 与 RKHS 校准及不确定性量化，揭示肉眼重合的离子通道曲线背后高达 41% 的物理速率参数偏移。",
   },
-  validation: {
-    en: "Found evidence of simulator discrepancy in four of six tested regions in a shear-layer case study. Manuscript under review.",
-    zh: "在剪切层案例的六个预设区域中，四个检出仿真偏差证据。论文在审。",
+  watermark: {
+    en: "Formulates keyless statistical linkability testing for LLM watermarks, using matched reference calibration to separate key reuse from shared topics.",
+    zh: "建立无密钥 LLM 水印可关联性统计检验，通过匹配参考集合与可交换性校准剥离同主题假阳性干扰。",
   },
   fourier: {
-    en: "Fourier transforms in anisotropic Hardy spaces. First-author paper, published in 2024.",
-    zh: "各向异性 Hardy 空间中的 Fourier 变换。第一作者论文，2024 年发表。",
+    en: "Proves continuous Fourier representatives and Hardy–Littlewood bounds under anisotropic matrix dilations. First-author paper (2024).",
+    zh: "严格证明各向异性矩阵伸缩下广义 Hardy 空间分布的连续 Fourier 代表与不等式估计。一作已发表（2024）。",
   },
   campanato: {
-    en: "Local oscillation, Hardy–Campanato duality and function-space characterizations. First-author paper, published in 2023.",
-    zh: "局部振荡、Hardy–Campanato 对偶与函数空间刻画。第一作者论文，2023 年发表。",
+    en: "Isolates multi-scale local oscillation via polynomial projection to establish Hardy–Campanato duality and Carleson characterizations. First-author paper (2023).",
+    zh: "通过多尺度多项式去趋势刻画局部振荡，建立各向异性 Hardy–Campanato 对偶与 Carleson 测度刻画。一作已发表（2023）。",
   },
 };

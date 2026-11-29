@@ -220,3 +220,82 @@ body { font-size: 17px; letter-spacing: -.015em; }
 .resume-heading h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); }
 .resume-help { color: var(--muted); font-size: 14px; margin: 16px 0 24px; }
 .resume-preview { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+
+/* Home Selected Research Funnel */
+.academic-links .home-primary-cta {
+  background: #1d5fa7;
+  color: #fff !important;
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.academic-links .home-primary-cta:hover {
+  background: #164b87;
+}
+.home-research-showcase {
+  border-top: 1px solid var(--line);
+  padding: 36px 0 48px;
+}
+.home-research-showcase .academic-section-heading {
+  padding: 0;
+  margin-bottom: 22px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.home-research-showcase .academic-section-heading h2 {
+  font-size: 28px;
+}
+.home-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.home-showcase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #fbfcfd;
+  text-decoration: none;
+  transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+}
+.home-showcase-card:hover {
+  border-color: #93b4d8;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  transform: translateY(-2px);
+}
+.hsc-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #1d5fa7;
+}
+.home-showcase-card strong {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.home-showcase-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: #515a66;
+}
+.hsc-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green);
+}
+@media (max-width: 860px) {
+  .home-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}

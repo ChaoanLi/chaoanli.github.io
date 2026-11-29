@@ -1,63 +1,239 @@
 import { LocalizedText } from "../types";
 
-export const researchOrder = ["watermark", "calibration", "validation", "fourier", "campanato"];
+export const researchOrder = [
+  "validation",
+  "calibration",
+  "watermark",
+  "fourier",
+  "campanato",
+] as const;
+
+export type ResearchId = (typeof researchOrder)[number];
 
 interface Overview {
   name: LocalizedText;
+  pillar: LocalizedText;
+  hookBadge: LocalizedText;
+  statusBadge: LocalizedText;
   why: LocalizedText;
   skills: LocalizedText;
   keywords: { term: LocalizedText; meaning: LocalizedText }[];
 }
 
 export const researchOverview: Record<string, Overview> = {
-  watermark: {
-    name: { en: "LLM watermarks", zh: "LLM 水印" },
-    why: { en: "Detecting a watermark and measuring source linkability are different tasks. A shared key does not identify a human author.", zh: "能检测出水印，不代表已经评估了来源关联风险。共享密钥也不等于同一个人写作。" },
-    skills: { en: "I lead the statistical formulation and theoretical analysis, implement the tests, and design and run the LLM experiments.", zh: "我主要负责统计问题的形式化与理论分析、检验方法的代码实现，以及 LLM 实验的设计与运行。" },
+  validation: {
+    name: { en: "Model Validation (FMMT)", zh: "仿真模型统计验证 (FMMT)" },
+    pillar: { en: "Simulator Reliability", zh: "仿真模型可靠性" },
+    hookBadge: {
+      en: "p = 0.0028 vs. baseline 0.165 · 6-region map",
+      zh: "检出经典方法漏检偏差 · 6 区域精准定位",
+    },
+    statusBadge: {
+      en: "Flagship · Technometrics (Under Review)",
+      zh: "代表作 · Technometrics 在审",
+    },
+    why: {
+      en: "Instead of a vague global pass/fail that dilutes localized physics errors, FMMT detects discrepancy with high power and tells domain scientists which operating regimes require model refinement.",
+      zh: "告别把局部误差稀释掉的单一全局“合格/不合格”判断：FMMT 兼具高功效全局检出与严格多重比较控制下的分区域定位，直接指出需要改进物理机理的工况区间。",
+    },
+    skills: {
+      en: "I lead the frequency-domain test derivation and asymptotic proofs, develop the open-source Python package (FMMT), and run all simulation studies and the turbulence benchmark.",
+      zh: "我主导频域最大模检验的理论推导与渐近分布证明，独立开发开源 Python 工具包 FMMT，并完成全部数值模拟与湍流剪切层实证分析。",
+    },
     keywords: [
-      { term: { en: "Text provenance", zh: "文本来源" }, meaning: { en: "What a text can reveal about the system that generated it.", zh: "文本能透露生成系统的哪些信息。" } },
-      { term: { en: "Linkability", zh: "可关联性" }, meaning: { en: "Whether two collections can be connected through a shared watermark key, without knowing that key.", zh: "不知道密钥时，能否判断两组文本共享同一水印密钥。" } },
-      { term: { en: "False-positive control", zh: "误报控制" }, meaning: { en: "Checking how often independent-key collections are incorrectly linked.", zh: "检查独立密钥的文本集合被错误关联的频率。" } },
+      {
+        term: { en: "Fourier Maximum Modulus", zh: "Fourier 最大模统计量" },
+        meaning: {
+          en: "Focusing test power on the strongest studentized low-frequency discrepancy coordinate rather than summing noisy high-frequency terms.",
+          zh: "聚焦最强的学生化低频偏差坐标，避免能量被高频噪声维度稀释。",
+        },
+      },
+      {
+        term: { en: "Subdomain Localization", zh: "子区域偏差定位" },
+        meaning: {
+          en: "Testing predefined physical regimes with family-wise error control to pinpoint where a simulator disagrees with reality.",
+          zh: "在控制整体误报率的前提下对预设物理工况分区检验，定位仿真失效位置。",
+        },
+      },
+      {
+        term: { en: "Residual KRR", zh: "残差核岭回归" },
+        meaning: {
+          en: "Nonparametric estimation of structured discrepancy between physical measurements and interpolated simulator outputs.",
+          zh: "从带噪物理观测与模拟器插值之差中非参数提取平滑系统偏差。",
+        },
+      },
     ],
   },
   calibration: {
-    name: { en: "Model calibration", zh: "模型校准" },
-    why: { en: "There is no universal “best parameter” when the model is imperfect. Choose what the model needs to match before interpreting its estimates.", zh: "模型不完美时，没有脱离目标的“最佳参数”。先明确希望模型匹配什么，再解释估计结果。" },
-    skills: { en: "I lead the derivation and theoretical analysis of the unified framework, its Python implementation, and evaluation through simulations and the ion-channel case study.", zh: "我主要负责统一框架的推导与理论分析、Python 实现，以及模拟研究和离子通道案例验证。" },
+    name: { en: "Unified Model Calibration", zh: "计算机模型统一校准框架" },
+    pillar: { en: "Simulator Reliability", zh: "仿真模型可靠性" },
+    hookBadge: {
+      en: "41% parameter shift across norms · Unified UQ",
+      zh: "揭示 41% 参数偏移 · 统一不确定性量化",
+    },
+    statusBadge: {
+      en: "IISE Transactions (Under Review)",
+      zh: "IISE Transactions 在审",
+    },
+    why: {
+      en: "When a simulator is an approximation of reality, “best parameter” has no meaning until you specify what physical behavior must match. Our unified Hilbert-space framework makes that target explicit and delivers valid frequentist confidence intervals.",
+      zh: "当物理模拟器存在结构性近似时，脱离匹配目标谈“最优参数”往往会造成虚假确定性。我们的统一 Hilbert 空间框架将幅值匹配与导数动力学匹配纳入同一理论，并给出可靠的频数派置信区间。",
+    },
+    skills: {
+      en: "I lead the unified Hilbert-space estimation theory and plug-in uncertainty quantification proofs, Python implementation, and the cardiac sodium ion-channel study.",
+      zh: "我主导统一 Hilbert 空间估计框架与插入式不确定性量化的理论推导、Python 算法实现，以及心脏钠离子通道实证研究。",
+    },
     keywords: [
-      { term: { en: "Parameter estimation", zh: "参数估计" }, meaning: { en: "Choosing simulator settings using observations.", zh: "用观测数据选择模拟器的参数。" } },
-      { term: { en: "Calibration target", zh: "校准目标" }, meaning: { en: "The parameter that minimizes the chosen measure of discrepancy.", zh: "使选定误差度量最小的参数。" } },
-      { term: { en: "Uncertainty quantification", zh: "不确定性量化" }, meaning: { en: "Describing estimation uncertainty, rather than reporting only one fitted value.", zh: "除了给出一个拟合值，还描述估计的不确定性。" } },
+      {
+        term: { en: "Sobolev W¹ Calibration", zh: "Sobolev W¹ 范数校准" },
+        meaning: {
+          en: "Choosing simulator parameters that match both response amplitude and rates of change (derivatives).",
+          zh: "同时惩罚响应幅值误差与一阶导数（变化率）误差的参数校准目标。",
+        },
+      },
+      {
+        term: { en: "Model Misspecification", zh: "模型设定偏差" },
+        meaning: {
+          en: "When no parameter setting makes the mathematical simulator identical to the true physical process.",
+          zh: "不存在任何一组参数能让数学模拟器与真实物理过程完全重合的情形。",
+        },
+      },
+      {
+        term: { en: "Plug-in UQ", zh: "插入式不确定性量化" },
+        meaning: {
+          en: "Asymptotically valid confidence intervals for norm-defined target parameters without Bayesian prior tuning.",
+          zh: "无需主观先验设定的、针对各范数目标参数的渐近有效置信区间构造。",
+        },
+      },
     ],
   },
-  validation: {
-    name: { en: "Model validation", zh: "模型验证" },
-    why: { en: "An overall test asks whether disagreement is detectable anywhere. Regional tests ask where the evidence points; non-rejection does not prove accuracy.", zh: "整体检验回答有没有可检出的偏差；区域检验帮助判断证据指向哪里。未检出不等于证明准确。" },
-    skills: { en: "I lead the test derivation and theoretical proofs, implement the method in Python, and conduct the simulation studies and real-data analysis.", zh: "我主要负责检验方法的推导与理论证明、Python 实现，以及模拟研究和真实数据分析。" },
+  watermark: {
+    name: { en: "LLM Watermark Linkability", zh: "LLM 文本水印无密钥关联检验" },
+    pillar: { en: "AI Text Privacy", zh: "AI 文本隐私与溯源" },
+    hookBadge: {
+      en: "Keyless privacy audit · Reference calibration",
+      zh: "无密钥隐私审计 · 匹配参考集控制误报",
+    },
+    statusBadge: {
+      en: "Ongoing Research",
+      zh: "前沿在研项目",
+    },
+    why: {
+      en: "Watermarks are built for authorized detection, yet reusing a key can unintentionally make anonymous text collections linkable to outsiders. Valid linkability testing requires matched reference calibration so shared topics are never mistaken for shared keys.",
+      zh: "水印原本服务于持有密钥的检测方，但复用密钥可能让无密钥外部观察者将不同文本集合关联起来。通过引入匹配参考集与可交换性校准，才能在剥离主题巧合的同时实现严格的统计推断。",
+    },
+    skills: {
+      en: "I lead the statistical problem formulation, exchangeability-based testing theory, algorithm implementation, and controlled LLM evaluation design.",
+      zh: "我主导无密钥可关联性的统计形式化、基于可交换性的参考集校准检验理论、代码实现与受控 LLM 实验设计。",
+    },
     keywords: [
-      { term: { en: "Model reliability", zh: "模型可靠性" }, meaning: { en: "Understanding where model outputs are supported or challenged by observations.", zh: "理解模型输出在哪些条件下得到观测支持，或受到观测质疑。" } },
-      { term: { en: "Local discrepancy", zh: "局部偏差" }, meaning: { en: "A systematic error confined to part of the input range.", zh: "只出现在部分输入范围内的系统误差。" } },
-      { term: { en: "Hypothesis testing", zh: "假设检验" }, meaning: { en: "Assessing evidence against agreement while accounting for noise and false alarms.", zh: "考虑噪声与误报，评估数据反对模型一致性的证据。" } },
+      {
+        term: { en: "Keyless Linkability", zh: "无密钥可关联性" },
+        meaning: {
+          en: "Testing whether two text collections share a generation watermark key without access to that secret key.",
+          zh: "在不掌握私有水印密钥的条件下，检验两组文本是否共享同一生成水印配置。",
+        },
+      },
+      {
+        term: { en: "Reference Calibration", zh: "参考集合校准" },
+        meaning: {
+          en: "Benchmarking target collision scores against matched independent-key corpora to cancel natural language overlap.",
+          zh: "利用同分布独立密钥参考语料建立基准，抵消自然语言习惯与同主题词汇带来的背景碰撞。",
+        },
+      },
+      {
+        term: { en: "Exchangeability", zh: "可交换性条件" },
+        meaning: {
+          en: "The probabilistic symmetry condition ensuring finite-sample false-positive control when ranking collision scores.",
+          zh: "保证基于参考集排序检验具备严格假阳性率控制的概率对称性假设。",
+        },
+      },
     ],
   },
   fourier: {
-    name: { en: "Fourier analysis", zh: "Fourier 分析" },
-    why: { en: "Stretching space compresses frequency in a corresponding geometry. The paper goes further: it proves regularity and bounds for Fourier transforms of much more general objects under its function-space assumptions.", zh: "空间中的伸缩与频域中的压缩有对应关系。论文更进一步：在函数空间假设下，证明更一般对象的 Fourier 变换具有的正则性与界。" },
-    skills: { en: "Abstract mathematical modeling, proof under explicit assumptions, and translating geometric structure between space and frequency.", zh: "抽象数学建模，在明确假设下证明结论，并在空间与频域之间理解几何结构。" },
+    name: { en: "Anisotropic Fourier Analysis", zh: "各向异性 Hardy 空间 Fourier 分析" },
+    pillar: { en: "Harmonic Analysis Foundation", zh: "调和分析理论基石" },
+    hookBadge: {
+      en: "Live space–frequency geometry · Published 2024",
+      zh: "空频对偶几何 · 2024 正式发表（一作）",
+    },
+    statusBadge: {
+      en: "Published · Acta Math. Appl. Sin. (2024)",
+      zh: "已发表 · 应用数学学报英文版 (2024)",
+    },
+    why: {
+      en: "Understanding how directional scaling reshapes frequency spectra provides sharp analytic control over singular distributions—and forms the pure-mathematical backbone behind my frequency-domain statistical methodology.",
+      zh: "刻画多方向非均匀伸缩如何重塑频谱结构，不仅解决了广义函数空间中 Fourier 变换的连续代表与不等式估计，也为我后续发展频域统计检验奠定了坚实的数学功底。",
+    },
+    skills: {
+      en: "First-author mathematical formulation and rigorous functional-analytic proofs in anisotropic ball quasi-Banach Hardy spaces.",
+      zh: "第一作者完成各向异性球拟 Banach Hardy 空间中 Fourier 正则性与不等式的构造与严格证明。",
+    },
     keywords: [
-      { term: { en: "Frequency domain", zh: "频域" }, meaning: { en: "Describing a function through its oscillations at different frequencies.", zh: "通过不同频率的振荡描述函数。" } },
-      { term: { en: "Anisotropy", zh: "各向异性" }, meaning: { en: "Different directions follow different scaling rules.", zh: "不同方向遵循不同的伸缩规律。" } },
-      { term: { en: "Hardy spaces", zh: "Hardy 空间" }, meaning: { en: "Function spaces that capture cancellation and behavior across scales.", zh: "刻画消失矩与多尺度行为的一类函数空间。" } },
+      {
+        term: { en: "Transpose Dilation", zh: "转置伸缩对偶" },
+        meaning: {
+          en: "Stretching space by matrix Aᵏ compresses frequency space inversely via (Aᵀ)ᵏ.",
+          zh: "空间域按矩阵 Aᵏ 拉伸时，频域按其转置矩阵 (Aᵀ)ᵏ 产生精确的逆向压缩。",
+        },
+      },
+      {
+        term: { en: "Anisotropic Hardy Spaces", zh: "各向异性 Hardy 空间" },
+        meaning: {
+          en: "Function spaces capturing cancellation and multi-scale singular behavior when axes scale at distinct rates.",
+          zh: "在坐标轴具有不同伸缩速率时刻画消失矩与多尺度奇异性的函数空间。",
+        },
+      },
+      {
+        term: { en: "Hardy–Littlewood Inequalities", zh: "Hardy–Littlewood 不等式" },
+        meaning: {
+          en: "Quantitative integrability and decay bounds linking a distribution’s Hardy norm to its Fourier spectrum.",
+          zh: "将分布的 Hardy 空间范数与其 Fourier 变换的衰减和可积性定量联系起来的经典不等式推广。",
+        },
+      },
     ],
   },
   campanato: {
-    name: { en: "Campanato spaces", zh: "Campanato 空间" },
-    why: { en: "What remains depends on the trend removed and the region examined. The paper connects this local oscillation to Hardy-space duality and equivalent function-space characterizations.", zh: "去掉什么趋势、观察哪个区域，决定了剩下怎样的振荡。论文将这种局部振荡与 Hardy 空间对偶及函数空间的等价刻画联系起来。" },
-    skills: { en: "Building a general function-space framework and proving connections between local oscillation, duality and multiscale characterizations.", zh: "建立一般函数空间框架，证明局部振荡、对偶关系与多尺度刻画之间的联系。" },
+    name: { en: "Campanato Spaces & Oscillation", zh: "各向异性 Campanato 空间与局部振荡" },
+    pillar: { en: "Harmonic Analysis Foundation", zh: "调和分析理论基石" },
+    hookBadge: {
+      en: "−98.6% local trend removal · Published 2023",
+      zh: "多尺度去趋势振荡刻画 · 2023 发表（一作）",
+    },
+    statusBadge: {
+      en: "Published · Anal. Math. Phys. (2023)",
+      zh: "已发表 · Anal. Math. Phys. (2023)",
+    },
+    why: {
+      en: "Projecting out local polynomials isolates intrinsic multi-scale roughness from smooth background trends—yielding exact Hardy–Campanato duality in pure mathematics and mirroring residual discrepancy extraction in statistics.",
+      zh: "在局部区域投影消去多项式趋势，能够精准剥离背景斜率、提炼内禀振荡——这一思想在纯数学中建立了 Hardy–Campanato 对偶刻画，在统计中则与残差偏差提取一脉相承。",
+    },
+    skills: {
+      en: "First-author development of anisotropic ball Campanato spaces, proving Hardy-space duality and Littlewood–Paley / Carleson measure characterizations.",
+      zh: "第一作者建立各向异性球 Campanato 型空间理论，证明其与 Hardy 空间的对偶关系及 Littlewood–Paley 与 Carleson 测度等价刻画。",
+    },
     keywords: [
-      { term: { en: "Local oscillation", zh: "局部振荡" }, meaning: { en: "Variation remaining after a polynomial trend is removed on a region.", zh: "在一个区域去掉多项式趋势后剩下的变化。" } },
-      { term: { en: "Scale", zh: "尺度" }, meaning: { en: "The size and geometry of the region on which variation is measured.", zh: "衡量变化时所用区域的大小和几何形状。" } },
-      { term: { en: "Duality", zh: "对偶性" }, meaning: { en: "Identifying all continuous linear measurements of one space through another space.", zh: "用另一个空间刻画某个空间上全部连续线性泛函。" } },
+      {
+        term: { en: "Polynomial Projection", zh: "局部多项式正交投影" },
+        meaning: {
+          en: "Removing the best L² polynomial trend up to degree d on region Bₖ so only higher-order oscillation remains.",
+          zh: "在局部区域 Bₖ 上减去最佳 d 次多项式逼近，仅保留无法被低阶趋势解释的振荡。",
+        },
+      },
+      {
+        term: { en: "Hardy–Campanato Duality", zh: "Hardy–Campanato 对偶" },
+        meaning: {
+          en: "Representing every continuous linear functional on an anisotropic Hardy space via local polynomial oscillation norms.",
+          zh: "用局部多项式振荡范数完整刻画各向异性 Hardy 空间上的全部连续线性泛函。",
+        },
+      },
+      {
+        term: { en: "Carleson Measures", zh: "Carleson 测度刻画" },
+        meaning: {
+          en: "Geometric time-scale energy characterizations connecting boundary oscillation to interior Littlewood–Paley square functions.",
+          zh: "连接多尺度小波/卷积能量分布与边界局部振荡的几何测度刻画。",
+        },
+      },
     ],
   },
 };

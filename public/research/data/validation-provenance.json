@@ -9,10 +9,17 @@
     "simulator_runs": 11
   },
   "related_preprint": "https://arxiv.org/abs/2604.17144",
-  "note": "This saved code-result snapshot may differ from earlier preprint figures. No experiments were rerun for the website.",
+  "note": "The original saved result snapshot is retained. On 2026-11-23, the shear-layer analysis was recomputed to export curve and coefficient intermediates, and all seven FMMT tests were checked against that snapshot. Simulation studies were not rerun.",
   "data_files": {
     "validation-observations.csv": "reproduce/data/shear_layer_physical.csv",
     "validation-simulator.csv": "reproduce/data/shear_layer_simulator.csv"
   },
-  "plot": "Physical observations are circles; simulator runs are squares joined by straight segments. No physical fit or new model fit is displayed. Shaded domains are taken from the saved Bonferroni-adjusted regional decisions at alpha=0.05."
+  "plot": "Three views share the same real observations: response with simulator kernel interpolant; observed residuals with actual residual-KRR discrepancy estimate; predefined regions with saved Bonferroni-adjusted decisions. Basis and integrand use the unit coordinates of the analysis; chart labels use original Mach coordinates.",
+  "story_export": {
+    "date": "2026-11-23",
+    "source_commit": "98d9533683826fefcf34e1ad3b2f253a3bbfd9e0",
+    "script": "scripts/export_validation_story.py",
+    "file": "validation-story.json",
+    "note": "Recomputed simulator interpolation, residual KRR, density and per-domain Fourier scores with the public FMMT implementation. All seven statistics and p-values verified against the saved CSV."
+  }
 }

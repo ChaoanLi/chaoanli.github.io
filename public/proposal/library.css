@@ -116,3 +116,93 @@
 
 .prior-selection {margin:1.5rem 0 2rem;border-bottom:1px solid var(--line);padding-bottom:1rem}
 .prior-selection>summary {cursor:pointer;color:var(--green);font-weight:650}
+
+/* Three-layer faculty briefing architecture */
+.briefing-home {padding-block:1.8rem 4rem}
+.hero-brief {padding:0.4rem 0 1.6rem;border-bottom:2px solid var(--green);max-width:64rem}
+.hero-brief h1 {font:400 clamp(2.3rem,4.6vw,3.6rem)/1.08 var(--serif);letter-spacing:-.03em;margin:.3rem 0 .8rem}
+.hero-lede {font:1.08rem/1.58 var(--serif);max-width:62rem;color:#233534;margin:0 0 1rem}
+.layer-jumps {display:flex;flex-wrap:wrap;gap:.55rem 1.1rem;font-size:.9rem;font-weight:600}
+.layer-jumps a {background:var(--sage);padding:.38rem .78rem;border-radius:4px;text-decoration:none;border:1px solid #c6d5ce}
+.layer-jumps a:hover {background:#dfe9e3;text-decoration:none}
+
+.layer-block {padding:2.2rem 0 1.8rem;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.layer-block:last-child {border-bottom:0}
+.layer-header {max-width:56rem;margin-bottom:1.4rem}
+.layer-pill {display:inline-block;font:700 .76rem/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--deep);background:var(--sage);padding:.28rem .6rem;border-radius:3px;margin-bottom:.45rem}
+.layer-header h2 {font:400 clamp(1.75rem,3.2vw,2.4rem)/1.14 var(--serif);margin:.15rem 0 .5rem}
+.layer-header p {margin:0;color:#354a47;font-size:.98rem;line-height:1.52}
+
+.candidate-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;align-items:stretch}
+.candidate-card {background:#fff;border:1px solid #c5d1ca;border-radius:6px;padding:1.4rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.candidate-card.recommended {border:2px solid var(--deep);box-shadow:0 4px 16px rgba(24,56,50,.06)}
+.card-badge-row {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.65rem;font-size:.8rem}
+.badge-lead {background:var(--deep);color:#fff;font-weight:650;padding:.24rem .58rem;border-radius:3px}
+.badge-alt {background:#e7eeea;color:var(--deep);font-weight:650;padding:.24rem .58rem;border-radius:3px}
+.badge-meta {color:var(--muted);font-weight:600}
+.candidate-card h3 {font:400 1.38rem/1.24 var(--serif);margin:.2rem 0 .75rem}
+.candidate-card h3 a {color:var(--ink);text-decoration:none}
+.candidate-card h3 a:hover {color:var(--green);text-decoration:underline}
+.candidate-premise {font-size:.95rem;line-height:1.54;margin:0 0 .85rem;color:#243735}
+.what-we-do {background:var(--surface);border-left:3px solid var(--green);padding:.75rem .95rem;margin:0 0 1.1rem;font-size:.9rem;line-height:1.48}
+.what-we-do ul {margin:.45rem 0 0;padding-left:1.2rem}
+.what-we-do li {margin:.32rem 0}
+.card-cta-row {margin:auto 0 .75rem}
+.btn-primary,.btn-secondary,.btn-outline {display:inline-block;border-radius:4px;padding:.56rem 1rem;font:600 .92rem/1.3 var(--sans);text-decoration:none}
+.btn-primary {background:var(--deep);color:#fff}
+.btn-primary:hover {background:#132d28;color:#fff;text-decoration:none}
+.btn-secondary {background:var(--sage);color:var(--deep);border:1px solid #9ab2a6}
+.btn-secondary:hover {background:#dce8e1;text-decoration:none}
+.btn-outline {border:1px solid var(--deep);color:var(--deep);background:#fff}
+.btn-outline:hover {background:var(--sage);text-decoration:none}
+.card-downloads {font-size:.84rem;color:var(--muted);border-top:1px solid #dfe6e1;padding-top:.65rem;margin:0}
+.card-downloads span {font-weight:600;margin-right:.25rem}
+
+.rationale-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-bottom:1.1rem}
+.rationale-card {background:#fff;border:1px solid #cdd7d1;border-radius:5px;padding:1.1rem 1.2rem}
+.rationale-card h3 {font:650 1.02rem/1.3 var(--sans);margin:0 0 .45rem;color:var(--deep)}
+.rationale-card p {font-size:.92rem;line-height:1.5;margin:0}
+.layer-more {margin:.9rem 0 0}
+
+.library-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
+.lib-card {background:#fff;border:1px solid #cdd7d1;border-radius:5px;padding:1.05rem 1.2rem;display:flex;flex-direction:column;justify-content:space-between}
+.lib-card h3 {font:650 1rem/1.32 var(--sans);margin:0 0 .4rem}
+.lib-card h3 a {text-decoration:none;color:var(--deep)}
+.lib-card h3 a:hover {text-decoration:underline}
+.lib-card p {font-size:.9rem;line-height:1.48;margin:0 0 .65rem;color:#2e423f}
+.lib-links {font-size:.84rem;margin:auto 0 0!important;padding-top:.5rem;border-top:1px solid #e6ece8}
+
+/* Two-step candidate walkthrough + D1-D9 manuscript view */
+.manuscript {max-width:58rem}
+.exec-walkthrough {background:var(--surface);border:1px solid #c5d2cb;border-top:3px solid var(--deep);border-radius:5px;padding:1.35rem 1.5rem;margin:1.3rem 0 2.2rem}
+.walkthrough-head h1 {font:400 clamp(1.85rem,3.8vw,2.65rem)/1.12 var(--serif);margin:.25rem 0 .65rem}
+.walkthrough-head .lede {font-size:1.02rem;line-height:1.55;margin:0 0 1.1rem;color:#1f3432}
+.walkthrough-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.walkthrough-card {background:#fff;border:1px solid #d3ddd7;border-radius:4px;padding:.95rem 1.05rem}
+.walkthrough-card h2 {font:650 .96rem/1.3 var(--sans);margin:0 0 .45rem;color:var(--deep)}
+.walkthrough-card p,.walkthrough-card li {font-size:.88rem;line-height:1.48}
+.walkthrough-card p {margin:0}
+.walkthrough-card ul {margin:0;padding-left:1.15rem}
+.walkthrough-card li {margin:.3rem 0}
+
+.d-template {background:#fff;border:1px solid #ccd6d0;border-radius:5px;padding:1.8rem 2.1rem;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.d-banner {text-align:center;border-bottom:1.5px solid #233836;padding-bottom:.9rem;margin-bottom:1.3rem}
+.d-doc-type {font:700 .8rem/1.2 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 .35rem}
+.d-banner h2 {font:600 1.38rem/1.28 Georgia,serif;margin:0 0 .4rem;color:#102422}
+.manuscript-meta {font-size:.86rem;color:#3d524f;margin:0}
+.d-template section {margin:1.35rem 0}
+.d-template h3 {font:700 1.08rem/1.3 Georgia,serif;color:#122926;margin:1.25rem 0 .45rem;border-bottom:1px solid #e5ebe7;padding-bottom:.22rem}
+.d-template h4 {font:700 .98rem/1.3 Georgia,serif;color:#1b365d;margin:.95rem 0 .35rem}
+.d-template p {font:1rem/1.62 Georgia,serif;margin:.55rem 0;color:#1d2e2c}
+.manuscript-figure {margin:1.1rem 0;padding:.75rem .9rem;background:#fbfcfb;border:1px solid #dce4df;border-radius:4px}
+.compact-refs {font-size:.87rem;line-height:1.42;padding-left:1.4rem}
+.compact-refs li {margin:.24rem 0}
+.dir-toc-extra {margin-top:1rem;padding-top:.8rem;border-top:1px solid #c7d5cd;font-size:.88rem}
+.dir-toc-extra h3 {font:650 .9rem/1.3 var(--sans);margin:0 0 .35rem}
+.dir-toc-extra ul {padding-left:1.2rem;margin:0}
+.dir-toc-extra li {margin:.25rem 0}
+
+@media(max-width:860px){
+  .candidate-grid,.rationale-grid,.library-grid,.walkthrough-grid {grid-template-columns:1fr}
+  .d-template {padding:1.2rem 1.1rem}
+}

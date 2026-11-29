@@ -1,42 +1,25 @@
-# AMDO Research Library
+# NSF AMDO Proposal Briefing & Evidence Library
 
-> Public-source research notes. Historical panels do not identify current reviewers. Planned work in an award abstract is distinct from measured outcomes. Historical archive snapshot: 2026-11-24. First-principles proposal redesign published 28 November 2026. Paths below resolve relative to this file.
+> Three-layer faculty proposal briefing and primary-source evidence library for NSF 26-515 (CMMI AMDO) at Texas A&M University. Paths resolve relative to this file.
 
-## Current proposal recommendations (Round 017)
+## Layer 1: Candidate Proposals (4-Page D1–D9 Drafts & LaTeX)
 
-- [#1 Lead 4-page proposal: Locally Trustworthy Multi-Fidelity Digital Twins](digital-twin-qualification.html) · [PDF](downloads/digital-twin-qualification.pdf) · [LaTeX](downloads/digital-twin-qualification.tex)
-- [1-Page NSF Project Summary for PD inquiry](amdo-project-summary.html) · [PDF](downloads/amdo-project-summary.pdf) · [LaTeX](downloads/amdo-project-summary.tex)
-- [#2 Alternative 4-page proposal: Self-Compensating Manufacturing Systems](compensated-manufacturing.html) · [PDF](downloads/compensated-manufacturing.pdf) · [LaTeX](downloads/compensated-manufacturing.tex)
-- [English first-principles strategy & portfolio matrix](proposal-strategy.html)
-- [Chinese PI presentation & decision overview](pi-decision-zh.html) · [Markdown](downloads/pi-decision-zh.md)
+- [Candidate A (Recommended Lead): Locally Trustworthy Multi-Fidelity Digital Twins](digital-twin-qualification.html) · [4-Page PDF](downloads/digital-twin-qualification.pdf) · [LaTeX](downloads/digital-twin-qualification.tex)
+- [1-Page NSF Project Summary for Program Director Inquiry](amdo-project-summary.html) · [1-Page PDF](downloads/amdo-project-summary.pdf) · [LaTeX](downloads/amdo-project-summary.tex)
+- [Candidate B (Operations Alternative): Self-Compensating Manufacturing Systems](compensated-manufacturing.html) · [4-Page PDF](downloads/compensated-manufacturing.pdf) · [LaTeX](downloads/compensated-manufacturing.tex)
 
-## Archived earlier explorations
+## Layer 2: Selection Rationale & Competitive Advantages
 
-- [Capability search](capability-search.html) · [Chinese comparison](capability-decision.html)
-- [Qualification dossier](qualification-dossier.html) · [Summary](qualification-project-summary.html) · [Editable manuscript](downloads/qualification-project-description.md) · [Review and disposition](qualification-disposition.html) · [Chinese walkthrough](qualification-discussion-zh.html)
+- [Why These Two Candidates? First-Principles Funnel & Active NSF Comparator Matrix](why-these-two.html)
 
-## Archived selections
+## Layer 3: Collected Evidence Library
 
-- [Team machining records and missing plate evidence](cnc-workpieces.html)
-- [Round 013 stock allocation project](stock-allocation.html) and [LaTeX source](downloads/stock-allocation.tex)
-- [Round 013 recycled-lot project](recycled-lot-blending.html) and [LaTeX source](downloads/recycled-lot-blending.tex)
-- [Three simulated lead-PI readings and revisions](lead-pi-review.html)
-- [Round 013 selection and complete review](question-reset.html) and [plain-text record](downloads/question-reset.md)
+- [Structured Evidence Library](collections.html) · [Markdown Copy](downloads/evidence-directory.md)
+- [Primary Source Index](sources.html) · [Structured JSON](downloads/library.json)
+- [1,655 Predecessor Awards](awards.html) · [Award Metadata JSON](downloads/awards.json)
+- [Background Guides](research.html)
 
-## Earlier selections
-
-- [Defect evolution draft](defect-evolution.html) and [LaTeX source](downloads/defect-evolution.tex)
-- [Machining distortion draft](machining-distortion.html) and [LaTeX source](downloads/machining-distortion.tex)
-- [Draft assessment and revisions](faculty-concepts.html#draft-assessment)
-
-## Collections
-
-- [Evidence directory and open questions](downloads/evidence-directory.md)
-- [Guides and sources](downloads/library-context.md)
-- [Structured source register](downloads/library.json)
-- [Institutional award records](downloads/awards.json)
-
-## Guides
+## Background Guides
 
 - [Evidence for a process change](downloads/guide-qualification-change.md): How to decide what a standard witness test establishes about another geometry.
 - [What AMDO funds](downloads/guide-program.md): Read the current call alongside the four older programs that shaped it. An AMDO question may begin with a material, an operator, a design choice or a production network.
@@ -51,5 +34,3 @@
 - [What historical reviewers’ public work can teach](downloads/guide-reviewer-expertise.md): Dated service entries establish past participation in named programs. Published research helps a team ask better questions about its own evidence. Neither identifies who will review a future application.
 - [How to link an award to a research result](downloads/guide-award-to-paper.md): An award abstract defines a funded plan. A publication can provide evidence about a method, a result and sometimes the specific award that supported it. Follow each link before assigning credit.
 - [Writing a multi-investigator NSF project](downloads/guide-multi-pi-writing.md): A useful work plan shows what each investigator hands to the next, how the recipient can accept it, and which conclusions remain possible if the handoff fails.
-- [An evidence-to-decision research workflow](downloads/guide-workflow.md): Start with a consequential decision and a public record of demand. The output is a reason to investigate, narrow or park a question, plus the observation that could change the choice.
-- [Test whether an AI-assisted review catches errors](downloads/guide-review-calibration.md): A confident review can miss a wrong funding total or a broken experimental comparison. A paired exercise makes both misses and false alarms observable.

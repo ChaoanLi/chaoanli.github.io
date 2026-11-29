@@ -1,8 +1,8 @@
-# AMDO Research Library
+# NSF AMDO Evidence Library
 
-Edition: 26 November 2026
+Edition: 2026-11-28
 
-Public-source research notes. Historical panels do not identify current reviewers. Planned work in an award abstract is distinct from measured outcomes.
+Three-layer faculty proposal briefing and primary-source evidence library for NSF 26-515 (CMMI AMDO) at Texas A&M University.
 
 # Evidence for a process change
 
@@ -348,60 +348,6 @@ Question for discussion: Build a handoff table from the public example: delivera
 
 ---
 
-# An evidence-to-decision research workflow
-
-Start with a consequential decision and a public record of demand. The output is a reason to investigate, narrow or park a question, plus the observation that could change the choice.
-
-## Find the nearest precedent and a counterexample
-
-GrantGuide illustrates retrieval of related funded work using NIH material. Adapt that practice to the relevant funder, retrieve stable identifiers and inspect original records. Search both the proposed approach and the simpler existing practice. Then record the strongest case in which the existing practice would suffice. A long reference list adds little if the counterexample remains unanswered.
-
-## Give readers different questions
-
-Bäckman’s grant-review workflow assigns distinct responsibilities to readers. Here a domain reader checks physical meaning, a methods reader checks the unit and comparison, and an operations reader checks the decision and resource commitments. Each returns a source locator, a precise concern and the evidence that could resolve it. Preserve disagreement. Multiple model sessions can share the same blind spot.
-
-## Hand back a decision someone can act on
-
-Record the source version, date, unit, measured outcome and permission to reuse it. Separate established facts, interpretations and unanswered questions. Ask the lead investigator for one bounded decision and give a condition for reopening it. In the multistage case, three award IDs already cover one integrated project. Finding repeated intervention episodes linked to final inspection would justify investigating a narrower action comparison.
-
-## Primary sources and references
-
-- GrantGuide software paper — https://doi.org/10.1016/j.softx.2024.101784
-- GrantGuide, fixed retrieval implementation — https://github.com/ElsevierSoftwareX/SOFTX-D-23-00668/blob/abca6f46bb76c40f6176ef26503b7544f205f7db/Grant_Guide/vector_databases.py
-- Bäckman, fixed review instructions — https://github.com/claesbackman/AI-research-feedback/blob/a64e0db1b794375299b4c38874c1c9f6369a48d7/Skills/review-grant/SKILL.md
-- Multistage award record — https://api.nsf.gov/services/v1/awards/2323082.json
-
-Question for discussion: Use only these sources to prepare a decision card. Include the affected user, substantiated need, closest precedent, simple alternative, independent data unit, counterexample, missing permission and one decision the lead investigator can make.
-
----
-
-# Test whether an AI-assisted review catches errors
-
-A confident review can miss a wrong funding total or a broken experimental comparison. A paired exercise makes both misses and false alarms observable.
-
-## Use a known defect and a correct control
-
-Take an authorized copy of a public or team-owned document. In one version change one consequential fact, such as treating three linked institutional awards as independent demonstrations. Retain a correct version. Give them neutral labels in a shuffled order and withhold the answer key. Ask for the exact disputed claim, primary evidence and its consequence. Keep test copies out of the live research record.
-
-## Count what the reader got right and wrong
-
-Report defects detected out of defects planted and false alarms out of correct claims. Keep unresolved cases and denominators. Thorne and colleagues compared reading strategies on six UK EPSRC proposals. Their section-level approach outperformed their tested full-proposal and simulated-panel methods on detecting seeded defects. That small study motivates testing a process locally. It supplies no AMDO award-probability model.
-
-## Leave feasibility and confidential material with accountable people
-
-A SAGES study sent one unedited model-generated application to two reviewers who were unaware of its origin. One rated it Good and one Unacceptable. Both appreciated the writing, while objections included recruitment and access to a costly treatment. Ask a domain expert to check the real operational constraints. NSF also distinguishes applicant use of generative AI from the confidentiality obligations of people officially reviewing NSF material.
-
-## Primary sources and references
-
-- Thorne et al., study and limitations — https://arxiv.org/html/2603.08281v1
-- Fixed defect-detection implementation — https://github.com/wrmthorne/grant-perturbation-analysis/blob/499aa48cd80b6c6e861f787353858e4d1a4d657b/scripts/perturbation_detection.py
-- SAGES grant-writing pilot — https://doi.org/10.1007/s44414-025-00007-x
-- NSF policy on generative AI and merit review — https://www.nsf.gov/policies/ai/merit-review
-
-Question for discussion: Design a blinded pair using one public award and a correct control. Define the answer key, unit, false-alarm rule and evidence required to accept a correction. State clearly whether anyone has actually taken the test.
-
----
-
 # Honeywell · delta qualification after a software change
 
 The plan compares a reduced test campaign with baseline qualification and JMADD results.
@@ -502,13 +448,13 @@ Original source: https://www.nsf.gov/funding/merit-review
 
 ---
 
-# NSF | Generative AI and merit review
+# White House OMB & OSTP | FY2028 R&D Priorities Memorandum
 
-NSF prohibits reviewers from uploading entrusted proposal or review information to unapproved generative AI tools. Applicants are responsible for accuracy and authenticity. NSF encourages disclosure of their use of AI.
+The July 2026 federal R&D memorandum prioritizes AI-enabled digital twins, resilient advanced manufacturing, and trustworthy physical modeling.
 
-Evidence limit: Distinguish applicant-side preparation from service as an NSF reviewer. Check for subsequent agency guidance.
+Evidence limit: High-level administration priorities motivate relevance; technical merit is evaluated under NSF 26-515.
 
-Original source: https://www.nsf.gov/policies/ai/merit-review
+Original source: https://www.whitehouse.gov/wp-content/uploads/2026/07/White-House-Fiscal-Year-2028-RD-Priorities-Memorandum.pdf
 
 ---
 
@@ -882,133 +828,63 @@ Original source: https://www.jstatsoft.org/article/view/v116i06
 
 ---
 
-# Philip Guo | Annotated 2018 CAREER proposal
+# Li & Zhang | Distribution-free rank and conformal transfer learning
 
-On PDF page 8 the author defines a substantive help session as at least ten back-and-forth exchanges. More than 6,547 such sessions supported the feasibility of voluntary real-time help on Python Tutor. NSF award 1845900 documents the award.
+Establishes distribution-free prediction and selective transfer guarantees across shifted source and target populations without parametric likelihood assumptions.
 
-Evidence limit: The unit is a session. Distinct users and learning gains require other measurements. The marginal comments were added after the award.
+Evidence limit: Manufacturing builds introduce spatial and batch correlation that must be modeled explicitly when borrowing across lots.
 
-Original source: https://www.sjsu.edu/research/docs/research-development/proposal-toolkits-and-document-templates/nsf/2018%20annotated%20version%20of%20funded%20CAREER%20proposal.pdf
+Original source: https://doi.org/10.1093/biomet/asaf012
 
 ---
 
-# Hamlington, Lovenduski & Niemeyer | Collaborative proposal
+# Hanchate, Bukkapatnam et al. | Optomec LENS coaxial melt-pool and CNC digital twin validation
 
-The authors share the summary and narrative of a funded two-university project. PDF pages 12–13 compare simulation configurations, and pages 15–16 connect computing resources to a three-year work plan.
+Documents Texas A&M's Optomec LENS MTS 500 coaxial thermal imaging, hybrid machining registration, and machine-tool digital twin experiments.
 
-Evidence limit: The posted material omits a formal itemized budget. Later changes to the institutions' NSF award end dates cannot reconstruct the original personnel or salary split.
+Evidence limit: Multi-feature qualification and closed-loop endurance runs require dedicated build campaigns matched to the chosen alloy and geometry.
+
+Original source: https://ssrn.com/abstract=7243783
+
+---
+
+# NISTIR 8620 | VVUQ framework for manufacturing digital twins
+
+The July 2026 NIST report identifies missing local validation standards, domain-of-validity tracking, and multi-source uncertainty propagation as core barriers to industrial digital twins.
+
+Evidence limit: The framework defines validation requirements and gaps rather than closed-form statistical stopping or borrowing algorithms.
+
+Original source: https://www.nist.gov/publications/verification-validation-and-uncertainty-quantification-manufacturing-digital-twins
+
+---
+
+# Hamlington, Lovenduski & Niemeyer | Collaborative NSF proposal
+
+The authors share the summary and narrative of a funded multi-investigator NSF project connecting simulation configurations and computing resources to a three-year work plan.
+
+Evidence limit: The posted material omits a formal itemized budget.
 
 Original source: https://doi.org/10.5281/zenodo.3460972
 
 ---
 
+# Philip Guo | Annotated funded NSF proposal
+
+Illustrates how concrete preliminary pilot counts and explicit baseline comparisons anchor an NSF research narrative (NSF award 1845900).
+
+Evidence limit: Marginal annotations reflect post-award commentary from a CISE CAREER project.
+
+Original source: https://www.sjsu.edu/research/docs/research-development/proposal-toolkits-and-document-templates/nsf/2018%20annotated%20version%20of%20funded%20CAREER%20proposal.pdf
+
+---
+
 # Friedland, Folt & Mercer | Writing Successful Science Proposals
 
-The third edition separates conceptual framework, anticipated and unexpected results, schedule and team science. Those chapters can be used to check whether each aim has a response to an unfavorable result.
+Separates conceptual framework, testable hypotheses, constructive fallback paths, and multi-PI role integration.
 
-Evidence limit: This is cross-funder writing advice. Mandatory documents and page limits come from the applicable solicitation and policy guide.
+Evidence limit: Mandatory formatting and page limits follow NSF 26-515 and the active PAPPG.
 
 Original source: https://yalebooks.yale.edu/book/9780300241181/writing-successful-science-proposals/
-
----
-
-# Grant Writers' Seminars & Workshops | NSF Research.gov workbook
-
-The May 2024 revision's public contents identify chapters on review principles, outlining a conceptual framework, broader impacts, final checks and the project summary.
-
-Evidence limit: This is an independent commercial workbook aligned to policy at publication. The publicly available contents are a guide to coverage.
-
-Original source: https://www.grantcentral.com/workbooks/national-science-foundation/
-
----
-
-# Joshua Schimel | Writing Science
-
-Chapters on framing a challenge, developing action and reporting outcomes support a reverse outline of an opening argument. Later chapters discuss compression, editing and limitations.
-
-Evidence limit: A coherent narrative still needs independent support for its scientific premise, proposed test and projected benefit.
-
-Original source: https://www.oupjapan.co.jp/en/products/detail/9759
-
----
-
-# GrantGuide | Retrieval and NIH drafting functions
-
-GrantGuide passes retrieved documents to its comparison function. Its separate aims-writing function takes the applicant's aims directly. The accompanying corpus contains funded summaries and public health statements.
-
-Evidence limit: A generated paragraph's evidentiary basis depends on which function produced it. Funded abstracts supply neither complete proposals nor declined controls.
-
-Original source: https://github.com/ElsevierSoftwareX/SOFTX-D-23-00668/blob/abca6f46bb76c40f6176ef26503b7544f205f7db/Grant_Guide/generate.py
-
----
-
-# GrantKit | Assemble a reproducible review packet
-
-The packet builder assembles grant metadata, rubric, section text, word counts and lint findings into JSON. No model call is needed for this step.
-
-Evidence limit: The associated tests cover packet structure. A separate bundled formatting file misstates the font minimum for Times New Roman. Verify rules against NSF.
-
-Original source: https://github.com/GrantKit/grantkit/blob/005b0bf087fa2faf3789a2dd0bc01455f2fb8384/grantkit/core/review.py
-
----
-
-# Claes Bäckman | Six-role internal grant review
-
-The instructions restrict each pass to current materials and divide review among writing, internal consistency, significance, methods, resources and an adversarial reader.
-
-Evidence limit: The role instructions come without a human-alignment benchmark. Multiple simulated readers can share a blind spot.
-
-Original source: https://github.com/claesbackman/AI-research-feedback/blob/a64e0db1b794375299b4c38874c1c9f6369a48d7/Skills/review-grant/SKILL.md
-
----
-
-# Thorne et al. | Testing grant review with planted defects
-
-Across six EPSRC proposals the researchers introduced 42 types of defects. Overall detection was 21.2%. Section-level review had a higher average detection score than the single-pass or council systems in their comparison.
-
-Evidence limit: Repeated evaluations generated 7,347 observations from six underlying applications. Transfer to NSF requires new testing.
-
-Original source: https://github.com/wrmthorne/grant-perturbation-analysis/blob/499aa48cd80b6c6e861f787353858e4d1a4d657b/scripts/perturbation_detection.py
-
----
-
-# GrantReview-Bench | Results and baseline comparisons
-
-On 166 Open Grants applications in the repository's comparison, the full multi-agent system had AUC 0.393, single-call full-document review 0.522 and retrieval-only prediction 0.609.
-
-Evidence limit: These are repository-reported estimates for a selected corpus and model. Voluntary disclosure and funder mix limit any interpretation as a funding forecast.
-
-Original source: https://github.com/grantagent-bench/grantreview-bench/blob/4361fbc4aabf0cb6c94e7a4320bace12592138b3/results/ogrants166/ablation_table.md
-
----
-
-# Qian et al. | LLM-assisted writing and grant outcomes
-
-Two US universities' applications and public award records supported comparisons of linguistic indicators of AI use with funding outcomes. In the reported analysis, the positive NIH association had no significant NSF counterpart.
-
-Evidence limit: Language-based exposure estimates are noisy. Observational associations cannot isolate the causal effect of a particular writing workflow.
-
-Original source: https://doi.org/10.1073/pnas.2601439123
-
----
-
-# Williams et al. | Model and human reviews of seed grants
-
-Three model families and three prompts were compared with four human reviewers on internal seed applications. Funding recommendations showed little agreement between models and people.
-
-Evidence limit: The sample was small, some applications served as prompt examples and the study did not evaluate outcomes after revision.
-
-Original source: https://doi.org/10.3389/feduc.2026.1856134
-
----
-
-# Chhabra et al. | Blinded review of a generated surgical grant
-
-Two blinded reviewers scored one generated application Good and Unacceptable, respectively. Concerns included recruitment, the sample-size calculation and access to an expensive study drug.
-
-Evidence limit: The application used fictional investigators and preliminary data. A single case cannot estimate how authentic human–AI collaboration changes funding outcomes.
-
-Original source: https://doi.org/10.1007/s44414-025-00007-x
 
 ---
 

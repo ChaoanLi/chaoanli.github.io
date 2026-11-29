@@ -1,181 +1,209 @@
-% Compile with pdflatex. Four-page proposal narrative in authentic NSF CMMI style.
+% Compile with pdflatex. Follows the CMMI Project Description (D1--D9) structure.
 \documentclass[10pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,tikz,hyperref,fancyhdr,booktabs,array,graphicx}
-\usetikzlibrary{arrows.meta,positioning,calc}
-\usepackage[margin=0.70in,top=0.72in,bottom=0.70in,headheight=13pt,headsep=9pt,footskip=16pt]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[margin=0.68in,top=0.64in,bottom=0.66in]{geometry}
 \usepackage[compact]{titlesec}
-\definecolor{ink}{HTML}{163A35}
-\definecolor{deep}{HTML}{1C4448}
-\definecolor{sage}{HTML}{E6EEE8}
-\definecolor{sand}{HTML}{F5EFE4}
-\definecolor{ochre}{HTML}{9E4229}
-\definecolor{linecol}{HTML}{AFC0B8}
-\hypersetup{colorlinks=true,urlcolor=deep,linkcolor=deep,citecolor=deep}
-\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{}
-\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{deep}}{}{0pt}{}
-\titlespacing*{\section}{0pt}{0.48em}{0.18em}
-\titlespacing*{\subsection}{0pt}{0.36em}{0.14em}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.25em}
-\setlength{\abovedisplayskip}{4pt}
-\setlength{\belowdisplayskip}{4pt}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{334E68}
+\definecolor{ice}{HTML}{F0F4F8}
+\definecolor{amber}{HTML}{FFF8EB}
+\definecolor{sage}{HTML}{EEF6F0}
+\definecolor{bordergray}{HTML}{BCCCDC}
+
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\small\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.65em}{0.25em}
+\titlespacing*{\subsection}{0pt}{0.45em}{0.18em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.16em}
 \setlength{\emergencystretch}{1.5em}
-\pagestyle{fancy}\fancyhf{}
-\lhead{\footnotesize\sffamily\color{deep} NSF 26-515 (CMMI AMDO) $\cdot$ Lead Proposal Concept}
-\rhead{\footnotesize\sffamily\color{deep} Zhang, Tuo \& Bukkapatnam (Texas A\&M University)}
-\rfoot{\footnotesize\sffamily\color{deep} Four-Page Technical Narrative $\cdot$ Page \thepage\ of 4}
-\renewcommand{\headrulewidth}{0.4pt}
+\pagestyle{plain}
 
 \begin{document}
 
-{\LARGE\bfseries\color{ink} Locally Trustworthy Multi-Fidelity Digital Twins: Subdomain Validation, Safe Information Borrowing, and Sequential Feature Qualification}\\[2pt]
-{\small\sffamily\color{deep} \textbf{PIs:} Xianyang Zhang (STAT), Rui Tuo (ISEN), and Satish T.\ S.\ Bukkapatnam (ISEN / TEES IMS), Texas A\&M University \quad|\quad \textbf{Est.\ Scope:} 3 Years, \$640K}
-
-\section*{1. Problem Statement and Motivating Manufacturing Mechanisms}
-Qualifying a manufacturing process window or adapting an established recipe from simple witness coupons to functional part geometries remains one of the costliest bottlenecks in domestic high-mix manufacturing [1]. To avoid exhaustive destructive testing, engineers rely on \emph{multi-fidelity digital twins}: fast analytical scaling laws (e.g., Rosenthal/Eagar--Tsai moving heat sources or Preston abrasive wear equations), intermediate finite element (FE) solvers, high-resolution multiphysics codes, and sparse physical builds. In practice, however, every physics-based simulator omits microscopic or boundary-coupled phenomena that become dominant in specific operating regimes or geometric features:
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{1pt}\setlength{\parsep}{0pt}
-\item \textbf{Thermal--fluid regime breakdown in laser metal processing:} A conduction-mode thermal model calibrated on straight, interior laser tracks predicts melt-pool width within $5\%$, yet severely underestimates penetration depth and keyhole pore formation when scan velocity drops, laser power rises past the vaporization threshold, or closely spaced scan turnarounds trap heat near thin walls and overhangs. Indeed, in NIST's \texttt{AMB2018-02} benchmark on Inconel 625 [2], two laser systems operating at $1{,}200\text{ mm/s}$ produced nearly identical melt-pool widths ($106$ vs.\ $100\,\mu\text{m}$) while melt-pool depth doubled ($30$ vs.\ $60\,\mu\text{m}$), illustrating how discrepancy is simultaneously \emph{regime-localized} and \emph{response-selective}.
-\item \textbf{Contact-mechanics breakdown in multistage precision finishing:} Uniform-pressure material-removal models calibrated on flat witness blocks fail systematically on curved or stepped components (such as spherical optical/fusion shells or contoured dies), where compliant polishing pads experience edge-stress concentration and abrasive glazing that reduce average roughness $S_a$ while inducing localized subsurface pits and tail scratches [3].
-\end{itemize}
-
-Existing calibration and active-learning methods fail under such localized physics breakdown for two foundational reasons. First, classical computer-model calibration---including $L_2$-consistent and Kennedy--O'Hagan formulations [4]---estimates global parameters $\theta^*$ that average error across the design space, masking dangerous bias inside critical subdomains. Second, when sequential Bayesian optimization (BO) or active qualification algorithms query an imperfect multi-fidelity twin and stop as soon as virtual bounds appear safe, \emph{selection bias and optional stopping} (``the optimizer's curse'') inflate false-safe certification rates from a nominal $5\%$ to over $30\%$ near tolerance boundaries. This project addresses three fundamental research questions:
-\textbf{Q1.} How can we sequentially certify where a calibrated simulator agrees with physical reality \emph{within engineering tolerances} $\delta_q(x)$ across subdomains and multiple quality responses under adaptive stopping?
-\textbf{Q2.} How should a multi-fidelity surrogate locally weight inexpensive physics solvers versus sparse physical measurements, while planning batch-clustered physical trials that account for build-plate and stage setup costs?
-\textbf{Q3.} How do thermal boundary accumulation in laser processing and contact-compliance transitions in curved-surface finishing govern the spatial boundary between valid coupon transfer and mandatory physical retesting?
-
 \begin{center}
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize, >=Latex]
-  \draw[fill=sand,draw=linecol,rounded corners=3pt,thick] (0,0) rectangle (5.15,2.76);
-  \node[anchor=north west,font=\sffamily\bfseries\scriptsize,text=ochre] at (0.15,2.62) {Aim 3: Physics \& Testbeds (Bukkapatnam)};
-  \node[anchor=north west,text width=4.82cm,align=left,text=ink] at (0.15,2.20) {
-    $\bullet$ \textbf{Solver Hierarchy:} Analytical laws $\to$ transient thermal/contact FE $\to$ PDE $y_\ell(x,\theta)$\\
-    $\bullet$ \textbf{TAMU Testbeds:} Optomec hybrid cell (50\,fps IR, 1\,MHz AE) \& curved 3D finishing
-  };
+{\large\textbf{Project Description}}\\[2pt]
+{\normalsize\textbf{Locally Trustworthy Multi-Fidelity Digital Twins: Subdomain Validation, Safe Information Borrowing, and Sequential Feature Qualification}}\\[2pt]
+{\footnotesize Target Program: NSF 26-515 (CMMI AMDO) \quad|\quad PIs: X.\ Zhang (STAT), R.\ Tuo (ISEN), and S.\ Bukkapatnam (ISEN), Texas A\&M University}
+\end{center}
+\vspace{-5pt}\hrule\vspace{5pt}
 
-  \draw[fill=sage,draw=linecol,rounded corners=3pt,thick] (6.55,0) rectangle (12.05,2.76);
-  \node[anchor=north west,font=\sffamily\bfseries\scriptsize,text=ink] at (6.70,2.62) {Aim 2: Local-Trust Surrogate \& Design (Tuo)};
-  \node[anchor=north west,text width=5.18cm,align=left,text=ink] at (6.70,2.20) {
-    $\bullet$ Spatially gated multi-fidelity surrogate:\\[1pt]
-    \hspace*{3pt}$f_q(x)=y_{1,q}(x,\hat{\theta})+\sum_{\ell=2}^L w_{\ell,q}(x)\delta_{\ell,q}(x)+r_q(x)$\\[1pt]
-    $\bullet$ Borrows PDE gradients where $w_{\ell,q}\!\approx\! 1$; prevents negative transfer where $w_{\ell,q}\!\to\! 0$\\
-    $\bullet$ Build-plate \& stage-clustered batch design
-  };
+\section*{D1\quad Research Objective and Significance}
+\noindent Digital twins are rapidly becoming a central decision technology across advanced manufacturing, linking physics-based simulation with in-situ sensing and post-build metrology to guide process window selection, toolpath planning, and part qualification. Both the FY2028 Federal R\&D Priorities Memorandum and the July 2026 NIST verification, validation, and uncertainty quantification (VVUQ) roadmap (\emph{NISTIR 8620}) identify manufacturing digital twins as a national priority, while pointing to a critical barrier to shop-floor adoption: \emph{missing standards and analytical guarantees for local model trustworthiness} [1,2].
 
-  \draw[fill=white,draw=deep,rounded corners=3pt,thick] (13.45,0) rectangle (18.85,2.76);
-  \node[anchor=north west,font=\sffamily\bfseries\scriptsize,text=deep] at (13.60,2.62) {Aim 1: Anytime Subdomain VVUQ (Zhang)};
-  \node[anchor=north west,text width=5.08cm,align=left,text=ink] at (13.60,2.20) {
-    $\bullet$ Tolerance-aware calibrated e-processes:\\[1pt]
-    \hspace*{3pt}$H_{0,i,q}: \sup_{x\in\Omega_i}|f_q(x)-y_{s,q}(x,\theta^*)| > \delta_{i,q}$\\[1pt]
-    $\bullet$ Time-uniform FWER/FDR control over subdomains $\Omega_i$ \& responses $q$ at stopping time $T$\\
-    $\bullet$ Verdicts: \textbf{Certified} / \textbf{Violated} / \textbf{Unresolved}
-  };
+In metal additive and hybrid manufacturing, high-resolution melt-pool and thermomechanical finite-element solvers require hours to days per geometry, whereas reduced-order analytical models execute in seconds by simplifying boundary heat loss, fluid convection, and phase evolution. Standard computer-model calibration [3,4] tunes unknown physical parameters by minimizing average discrepancy across benchmark coupons. Yet a simulator that is accurate \emph{on average} across thick bulk sections routinely underpredicts peak thermal gradients, residual distortion, or keyhole porosity in thin walls, acute overhangs, and toolpath turnarounds. Worse, when a shop encounters a practical process shift---such as a recycled powder lot, a laser optics adjustment, or a modified finishing allowance---engineers face an unresolved operational dilemma: \emph{on which geometric features does the existing digital twin and historical test archive remain trustworthy, and where must we run a fine-mesh simulation or cut open a physical part?} Repeating full destructive qualification from scratch is cost-prohibitive [5], yet naively pooling coarse simulations or pre-change data across selected features induces severe post-selection optimism.
 
-  \draw[->,thick,deep] (5.15,1.68) -- node[above,font=\sffamily\tiny]{data \& PDEs} (6.55,1.68);
-  \draw[->,thick,deep] (12.05,1.68) -- node[above,font=\sffamily\tiny]{residuals} (13.45,1.68);
-  \draw[->,thick,ochre] (13.45,0.78) -- node[below,font=\sffamily\tiny]{trust weights $w_{\ell,q}$} (12.05,0.78);
-  \draw[->,thick,ochre] (6.55,0.78) -- node[below,font=\sffamily\tiny]{next build batch} (5.15,0.78);
+\textbf{The proposed research aims to develop a unified statistical and physics-informed framework for locally trustworthy multi-fidelity digital twins that learns where simulators and historical measurements are valid, safely borrows low-cost information only where supported by residual evidence, and sequentially allocates simulations and physical tests with rigorous error guarantees.} Incorporating local validity into sequential manufacturing decisions presents two fundamental challenges: (1) characterizing spatially heterogeneous discrepancy across multi-fidelity solvers without assuming uniform model adequacy, and (2) controlling false feature certification under adaptive source selection and stopping. As shown in Fig.~1, we address these challenges by uniting subdomain physical validation, hierarchical Gaussian process (GP) surrogates, and hybrid laser-deposition/finishing experiments.
+
+\vspace{2pt}
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\scriptsize, >=Latex]
+  % Tier 1: Application driver
+  \draw[draw=bordergray, fill=amber, rounded corners=2pt] (0,3.15) rectangle (16.8,4.35);
+  \node[font=\sffamily\scriptsize\bfseries, text=navy] at (8.4,4.13) {Application Driver: Feature-Level Qualification in Metal Additive \& Hybrid Manufacturing};
+  \draw[draw=slate!60, fill=white, rounded corners=1.5pt] (0.30,3.28) rectangle (8.20,3.93);
+  \node[align=center] at (4.25,3.60) {\textbf{Multi-Scale Process Physics}\\[-1pt]Bulk vs.\ thin-wall thermal history \& overhang heat trapping};
+  \draw[draw=slate!60, fill=white, rounded corners=1.5pt] (8.60,3.28) rectangle (16.50,3.93);
+  \node[align=center] at (12.55,3.60) {\textbf{Qualification Bottleneck Under Process Change}\\[-1pt]Global calibration masks local defects; full re-test is costly};
+
+  % Tier 2: Methodological engines
+  \draw[draw=bordergray, fill=ice, rounded corners=2pt] (0,1.45) rectangle (16.8,2.92);
+  \node[font=\sffamily\scriptsize\bfseries, text=navy] at (8.4,2.70) {Methodological Engines: Subdomain Validation + Multi-Fidelity GP Surrogates + Sequential Inference};
+  \draw[draw=navy!70, fill=white, rounded corners=1.5pt] (0.35,1.60) rectangle (5.45,2.48);
+  \node[align=center] at (2.90,2.04) {\textbf{Aim 1: Subdomain Validation}\\[-1pt]Kernelized local discrepancy tests\\\& calibrated trust maps $\mathcal{T}_\alpha(\mathcal{X}_q)$};
+  \draw[draw=navy!70, fill=white, rounded corners=1.5pt] (5.85,1.60) rectangle (10.95,2.48);
+  \node[align=center] at (8.40,2.04) {\textbf{Aim 2: Safe Info Borrowing}\\[-1pt]Multi-level GPs + guarded transfer\\across fidelities \& prior builds};
+  \draw[draw=navy!70, fill=white, rounded corners=1.5pt] (11.35,1.60) rectangle (16.45,2.48);
+  \node[align=center] at (13.90,2.04) {\textbf{Aim 3: Sequential Qualification}\\[-1pt]Cost-aware $(x,s)$ acquisition\\\& anytime-valid stopping monitor};
+  \draw[->, thick, navy] (5.45,2.04) -- (5.85,2.04);
+  \draw[->, thick, navy] (10.95,2.04) -- (11.35,2.04);
+
+  % Tier 3: Outcomes
+  \draw[draw=bordergray, fill=sage, rounded corners=2pt] (0,0.0) rectangle (16.8,1.22);
+  \node[font=\sffamily\scriptsize\bfseries, text=navy] at (8.4,1.00) {Research Outcomes \& Physical Validation Testbeds};
+  \draw[draw=slate!60, fill=white, rounded corners=1.5pt] (0.30,0.13) rectangle (8.20,0.78);
+  \node[align=center] at (4.25,0.45) {\textbf{Certified Feature Passports \& Open Software}\\[-1pt]\emph{Certified / Violated / Unresolved} status with bounded risk};
+  \draw[draw=slate!60, fill=white, rounded corners=1.5pt] (8.60,0.13) rectangle (16.50,0.78);
+  \node[align=center] at (12.55,0.45) {\textbf{NIST AM-Bench \& TAMU LENS/Finishing Validation}\\[-1pt]Optomec LENS MTS 500 thermography + 3D optical profilometry};
+
+  \draw[->, thick, slate] (8.4,3.15) -- (8.4,2.92);
+  \draw[->, thick, slate] (8.4,1.45) -- (8.4,1.22);
 \end{tikzpicture}%
 }
-\vspace{1pt}
+\vspace{-2pt}
+{\footnotesize\noindent\textbf{Figure 1:} Positioning of the proposed research project, connecting multi-scale manufacturing qualification needs (top) to three methodological engines (middle) and physical validation on NIST and Texas A\&M testbeds (bottom).}
 
-{\footnotesize\textbf{Figure 1.} Closed-loop architecture uniting physical regime experiments (Aim 3, Bukkapatnam), local-trust multi-fidelity surrogates and build-clustered experimental design (Aim 2, Tuo), and tolerance-aware anytime-valid subdomain certification (Aim 1, Zhang).}
-\end{center}
+\section*{D2\quad Overview of Proposed Work}
+\noindent Rather than calibrating a digital twin once and attaching static error bars afterward, we construct the twin so that \emph{local physical validation, multi-fidelity borrowing, and sequential test allocation operate as a single closed loop}. For a part partitioned into critical geometric features $q \in \{1,\dots,Q\}$ (e.g., bulk web, thin fin, overhang corner, machined datum), the framework outputs an auditable status at each stage---\emph{certified}, \emph{violated}, or \emph{unresolved}---and, whenever unresolved, prescribes the next feature and fidelity source (coarse analytical solver, fine numerical solver, in-situ coaxial sensing, or destructive/profilometric inspection) that maximizes decision resolution per unit cost.
 
-\newpage
+\subsection*{D2.1\quad Intellectual Merit}
+\noindent\textbf{Why subdomain validation rather than global calibration?} In classical Kennedy--O'Hagan [3] and $L_2$-consistent Projected Kernel Calibration [4], calibration parameters $\hat{\theta}$ balance discrepancies globally across $\mathcal{X}$. In laser deposition and machining, missing physics (such as Marangoni convection or clamp release springback) acts locally on boundary-dominated subdomains $\mathcal{X}_q \subset \mathcal{X}$. Building on our recent subdomain validation theory [6], we test local physical adequacy directly on each $\mathcal{X}_q$, preventing bulk agreement from certifying biased thin-wall predictions.
 
-\section*{2. Preliminary Results by the Investigators}
-The three investigators bring directly linked theoretical breakthroughs and open experimental datasets that establish immediate feasibility while defining the open research frontier:
-\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\topsep}{1pt}
-\item \textbf{Offline Global \& Subdomain Validation of Calibrated Simulators (Zhang \& Tuo):} In Li, Zhang, and Tuo (2026) [5], we introduced the \emph{Fourier Maximum Modulus Test} (\texttt{FMMT}) for testing $H_{0,i}: f(x)=y_s(x,\theta^*)$ simultaneously across disjoint subdomains $\Omega_1,\dots,\Omega_N$. Using undersmoothed Mat\'ern kernel ridge regression ($\lambda_n \asymp n^{-1}$) and generalized Fourier basis projections, we proved weak $\ell^\infty$ Gaussian convergence, asymptotic independence across subdomains, minimax local power $(\log\log n/n)^{2m/(4m+d)}$, and an exact spectral diagonalization accounting for the rank-$2d_\theta$ covariance perturbation induced by $L_2$ parameter calibration $\hat{\theta}_n$. Crucially, \texttt{FMMT} currently tests \emph{static, fixed-sample point equality} ($f=y_s$); extending it to \emph{non-zero engineering tolerances} ($\|f-y_s\|_{L^\infty(\Omega_i)}\le \delta_i$) under \emph{sequential adaptive sampling} is the central mathematical target of Aim 1, leveraging Zhang's \emph{Biometrika} (2025) framework on e-values and arbitrary-dependence multiple testing [6].
-\item \textbf{Multi-Level Experimental Design \& Sequential BO Uncertainty Bounds (Tuo):} Chen and Tuo (\emph{JSPI} 2025) [7] established closed-form fixed-budget sample allocations (\texttt{MLGP}) across PDE mesh hierarchies $y_\ell = y_{\ell-1}+\delta_\ell$, proving strict cost-complexity gains over any single-fidelity design, while Tuo and Wang (\emph{AISTATS} 2022) [8] proved conditional residual independence and uniform frequentist error bounds for Gaussian process optimization at arbitrary random stopping times $T$. Both results assume globally stationary smoothness and unbiased high-fidelity convergence---assumptions violated when manufacturing simulators exhibit localized physics breakdown.
-\item \textbf{Multimodal Laser-Remelt \& Curved-Surface Finishing Benchmarks (Bukkapatnam \& Tuo):} In Jin, Tuo, Tiwari, Bukkapatnam et al.\ (\emph{IISE Trans.} 2023; 346\,MB open Zenodo dataset) [3], we developed functional Bearing Area Curve (BAC) inequality tests across both flat AM Ti-6Al-4V coupons and curved $1.688\text{-mm}$-radius diamond-coated spherical shells, demonstrating that scalar $S_a$ misses localized pitting and over-polishing. On the Texas A\&M Optomec LENS MTS 500 hybrid platform, Karthikeyan et al.\ (\emph{J.\ Manuf.\ Process.} 2025) [9] and Hanchate, Balhara, and Bukkapatnam (2026; open Zenodo dataset \texttt{21285367}) [10] established $0.1\text{ ms}$ synchronized $1\text{ MHz}$ acoustic emission (AE), $50\text{ fps}$ Stratonics ThermaViz coaxial melt-pool thermography, Zeiss SEM, and Bruker ContourGT-K 3D optical profilometry during 316L deposition and laser remelting.
-\end{enumerate}
+\textbf{Why multi-fidelity Gaussian processes with guarded borrowing?} Coarse models and pre-change historical builds contain valuable trend information in stable regimes but can severely bias inference where process mechanics shift. Standard multi-fidelity co-kriging assumes smooth cross-fidelity correlation everywhere. By coupling Multi-Level Gaussian Processes [7] with residual-gated shrinkage and distribution-free transfer diagnostics [8], low-cost sources sharpen posterior variance \emph{only} on subdomains where higher-fidelity residuals confirm compatibility, reverting gracefully to high-fidelity evidence elsewhere.
 
-\section*{3. Proposed Research Plan}
+\textbf{Why anytime-valid sequential feature qualification?} When engineers inspect candidate designs or features sequentially and stop as soon as intervals clear a specification $c_q$, fixed-sample $95\%$ GP credible intervals can suffer empirical false-certification rates exceeding $30\%$ (verified in our preliminary 200-round sequential simulation study). Using time-uniform martingale concentration [9], we decouple adaptive search efficiency from certification validity, guaranteeing familywise false-qualification risk $\le \alpha$ across all features and stopping times.
 
-\subsection*{Aim 1 $\cdot$ Tolerance-Aware, Anytime-Valid Subdomain Model Validation (Lead: Zhang; Co-Lead: Tuo)}
-Because every reduced physics simulator has non-zero approximation error, classical goodness-of-fit tests of exact equality ($H_0: f=y_s$) reject useful engineering twins as sample size grows, whereas heuristic residual thresholds lack Type-I false-clearance guarantees under adaptive sampling. Let $x \in \Omega \subset \mathbb{R}^d$ denote process and geometric feature descriptors (e.g., laser power, scan speed, wall thickness, local turnaround spacing, or surface curvature), $f_q(x)$ denote the true physical expectation of quality metric $q \in \{1,\dots,Q\}$, and $y_{s,q}(x,\theta^*)$ denote a physics simulator calibrated via $L_2$ projection $\theta^* = \arg\min_\theta \|f - y_s(\cdot,\theta)\|_{L^2(\Omega)}$. Partitioning the target operating domain into interpretable regime/feature cells $\Omega = \bigsqcup_{i=1}^N \Omega_i$, we formulate the composite tolerance-validation problem:
+\subsection*{D2.2\quad Preparation and Team Expertise}
+\noindent The project unites three tightly integrated Texas A\&M groups with established pairwise collaborations:
+\textbf{PI Xianyang Zhang (Statistics)} specializes in nonparametric hypothesis testing, change-point detection, distribution-free transfer learning [8], and subdomain computer-model validation [6,10]. Zhang will lead Aim 1 and the sequential error-control theory in Aim 3, and co-direct guarded borrowing in Aim 2.
+\textbf{Co-PI Rui Tuo (ISEN)} specializes in GP surrogate modeling, $L_2$-consistent computer-model calibration [4,11], Multi-Level GPs [7], and Bayesian sequential design [12]. Tuo will lead Aim 2 and the cost-aware acquisition algorithms in Aim 3, while co-developing kernelized discrepancy operators in Aim 1.
+\textbf{Co-PI Satish Bukkapatnam (ISEN, Director of TEES Institute for Manufacturing Systems)} specializes in metal additive and hybrid manufacturing physics, coaxial melt-pool thermography [13], and functional surface metrology [14]. Bukkapatnam will lead Aim 4 (physical experiments and benchmark validation) and ground Aims 1--3 in process mechanics. Notably, Zhang and Tuo jointly developed subdomain validation [6], while Tuo and Bukkapatnam jointly developed functional surface-quality testing for finishing processes [14].
+
+\section*{D3\quad Preliminaries and Preliminary Study}
+\noindent Let $x \in \mathcal{X} \subset \mathbb{R}^d$ index controllable process and local geometric descriptors (e.g., laser power, scan speed, wall thickness, overhang angle, tool feed), partitioned into $Q$ engineering feature subdomains $\{\mathcal{X}_q\}_{q=1}^Q$. Suppose information sources $s \in \{1,\dots,S\}$ are ordered from a fast reduced-order thermal solver ($s=1$, cost $c_1$) and a fine-mesh transient melt-pool/thermomechanical solver ($s=2$, cost $c_2$) to physical manufacture with metrology ($s=S$, cost $c_S \gg c_2 \gg c_1$). Physical observations at $x_i$ follow $Y_i = \eta(x_i) + \varepsilon_i$ with $\operatorname{Var}(\varepsilon_i)=\sigma_i^2$, where $\eta(x)$ is the true physical quality response (e.g., lack-of-fusion/keyhole defect metric, surface roughness $S_a$, or dimensional error) that must satisfy $\eta(x) \le \tau_q$ across $x \in \mathcal{X}_q$. We link sources hierarchically via
 \begin{equation}
-  H_{0,i,q}^{\text{safe}}:\ \sup_{x \in \Omega_i} \bigl|f_q(x) - y_{s,q}(x,\theta^*)\bigr| > \delta_{i,q}
-  \quad \text{versus} \quad
-  H_{1,i,q}^{\text{safe}}:\ \sup_{x \in \Omega_i} \bigl|f_q(x) - y_{s,q}(x,\theta^*)\bigr| \le \delta_{i,q},
+  f_1(x) \sim \mathcal{GP}(\mu_1(x), K_1),\qquad f_s(x) = \rho_{s-1}(x)\, f_{s-1}(x) + \delta_s(x)\quad (s=2,\dots,S),\qquad \eta(x) \equiv f_S(x),
 \end{equation}
-paired with the complementary model-violation test $H_{0,i,q}^{\text{viol}}: \sup_{x \in \Omega_i}|f_q(x)-y_{s,q}(x,\theta^*)| \le \delta_{i,q}$, where $\delta_{i,q}>0$ is a functional engineering tolerance (such as $\pm 15\,\mu\text{m}$ melt-pool depth or a $95\text{th}$-percentile BAC scratch ceiling).
+where $\delta_s \sim \mathcal{GP}(0, K_{\delta,s})$ captures inter-level model discrepancy in a reproducing kernel Hilbert space (RKHS) $\mathcal{H}_{K_{\delta,s}}$. Under a historical process baseline $h$ and modified condition $m$ (e.g., recycled powder lot or optics shift), feature shift is represented as $\eta^{(m)}(x) = \eta^{(h)}(x) + \Delta(x)$. Rather than assuming $\Delta(x)\equiv 0$ globally or $\delta_S(x)$ is stationary, we test subdomain validity $H_{0,q}: \|\delta_S(\cdot;\theta^*)\|_{L_2(\mathcal{X}_q)} \le \epsilon_q$ and shift equivalence $\|\Delta\|_{L_\infty(\mathcal{X}_q)} \le \gamma_q$.
 
-\textbf{Task 1.1 (Calibrated Tolerance Modulus Processes):} Reversing safety into the alternative $H_{1,i,q}^{\text{safe}}$ ensures that scarce data produce an honest \emph{Unresolved} status rather than a false clearance. Building on undersmoothed RKHS discrepancy estimators $\hat{d}_{t,q}(x) = \hat{f}_{t,q}(x) - y_{s,q}(x,\hat{\theta}_t)$ [5], we will construct studentized supremum and generalized Fourier modulus statistics shifted by the boundary offset $\delta_{i,q}$, deriving non-asymptotic concentration bounds under sub-Gaussian physical measurement noise and sequential design filtrations $\{\mathcal{F}_t\}_{t \ge 1}$ where sampling locations $x_t$ depend arbitrarily on past physical and virtual outcomes.
+\textbf{Preliminary findings.} Three completed team studies establish feasibility: (i) In Li, Zhang, and Tuo [6], we derived minimax-optimal subdomain validation tests comparing simulator outputs against noisy physical observations over targeted subsets $\mathcal{X}_q$, demonstrating high power against localized boundary discrepancies missed by global tests; (ii) In a 200,000-trial sequential design pilot over 200 adaptive rounds, ordinary $95\%$ GP intervals incurred a $35\%$ false-safe rate, whereas our prototype martingale monitor held empirical false-safe certification at $5.0\%$; and (iii) On Texas A\&M's Optomec LENS MTS 500 system, Bukkapatnam's group established synchronized coaxial melt-pool imaging, post-deposition end-milling, and 3D profilometric registration on 316L and IN625 coupons [13,14].
 
-\textbf{Task 1.2 (Anytime-Valid E-Processes \& Multi-Response Error Control):} Using supermartingale mixture constructions and our e-BH / convex e-value assembly theory [6], we will convert sequential subdomain discrepancy statistics into calibrated e-processes $\{E_{t,i,q}\}_{t \ge 1}$ satisfying $\sup_{\mathbb{P} \in H_{0,i,q}^{\text{safe}}} \mathbb{E}_{\mathbb{P}}[E_{T,i,q}] \le 1$ at any data-dependent stopping time $T$. Because destructive metallography or 3D profilometry on a single specimen reveals multiple correlated responses simultaneously (e.g., width, depth, and keyhole pore area; or multi-quantile BAC profiles), we will characterize cross-response covariance across $q=1,\dots,Q$ to maximize power while controlling both the familywise false-certification probability $\Pr(\exists (i,q) \in \mathcal{U}_{\text{unsafe}}: \text{certified by time } T) \le \alpha$ and false-discovery rate across fine feature grids.
+\section*{D4\quad Research Aim 1: Subdomain Physical Validation and Local Trust Mapping}
+\noindent\underline{\textbf{Goal:}} Formulate physics-informed RKHS discrepancy tests and calibrated local trust maps $\mathcal{T}_\alpha(\mathcal{X}_q)$ that identify where each simulator fidelity accurately predicts physical manufacturing responses and where missing boundary physics invalidates model predictions.
 
-\newpage
+\noindent\underline{\textbf{Proposed research:}}
+$\blacktriangleright$ \textit{Projected subdomain calibration and localized adequacy testing.} Extending Projected Kernel Calibration [4] and subdomain validation [6], we will construct an orthogonal RKHS projection that separates global parameter calibration $\hat{\theta}$ from irreducible local structural error $\delta_S(x;\hat{\theta})$ on each feature subdomain $\mathcal{X}_q$. Using localized U-statistics weighted over $\mathcal{X}_q$ while accounting for within-build spatial and thermal correlation, we will derive non-asymptotic critical values controlling Type-I false rejection of an adequate simulator and establish minimax local power rates under Mat\'ern smoothness classes.
 
-\subsection*{Aim 2 $\cdot$ Locally Calibrated Multi-Fidelity Surrogates and Build-Clustered Design (Lead: Tuo; Co-Leads: Zhang, Bukkapatnam)}
-Standard multi-fidelity surrogates assume that low-fidelity bias $f(x)-y_\ell(x)$ is a globally smooth Gaussian process, causing severe \emph{negative transfer} when a sharp physical transition (such as keyhole onset or pad edge lift-off) invalidates the low-fidelity PDE in part of $\Omega$. Conversely, discarding physics models globally wastes massive virtual information in benign regimes.
+$\blacktriangleright$ \textit{Physics-informed nonstationary covariance over geometric descriptors.} Standard Euclidean kernels treat bulk interiors and acute thin-wall edges identically. Collaborating across ISEN and Statistics, we will embed low-cost dimensionless thermal numbers---P\'eclet number, normalized enthalpy, and local heat-sink ratio computed rapidly from toolpath geometry---into nonstationary Mat\'ern kernels so discrepancy variance inflates naturally across boundary-dominated transitions without dense physical sampling.
 
-\textbf{Task 2.1 (Spatially Gated Multi-Fidelity Trust Operators):} Given an $L$-level solver hierarchy $y_1,\dots,y_L$ with per-run computational costs $c_1 < \dots < c_L \ll c_{\text{phys}}$, we will formulate a nonstationary, locally gated multi-fidelity surrogate:
+\section*{D5\quad Research Aim 2: Safe Multi-Fidelity Surrogates and Guarded Evidence Borrowing}
+\noindent\underline{\textbf{Goal:}} Develop scalable multi-fidelity GP surrogates and post-selection-valid borrowing rules that fuse coarse solvers, fine solvers, and pre-change build archives where locally compatible while guaranteeing immunity to negative transfer where mechanics diverge.
+
+\noindent\underline{\textbf{Proposed research:}}
+$\blacktriangleright$ \textit{Residual-gated multi-level Gaussian processes.} Building on our sample-optimal Multi-Level GP theory [7] and sparse Kernel Packets [15], we will parameterize spatially varying cross-fidelity scaling $\rho_{s-1}(x)$ and local shrinkage weights $w_{q,s} \in [0,1]$ governed by Aim 1 subdomain discrepancy statistics:
 \begin{equation}
-  f_q(x) = y_{1,q}(x,\hat{\theta}_1) + \sum_{\ell=2}^{L} w_{\ell,q}(x)\,\delta_{\ell,q}(x) + r_q(x), \qquad w_{\ell,q}(x) = \psi\!\bigl(\bar{E}_{t,\ell,q}(x),\, \widehat{\text{SNR}}_{\ell,q}(x)\bigr) \in [0,1],
+  \hat{\eta}_q^{\text{safe}}(x) = (1 - w_{q,1})\,\hat{\eta}_q^{\text{HF}}(x) + w_{q,1}\,\hat{\eta}_q^{\text{MF}}(x), \qquad w_{q,1} = \phi\!\left(\widehat{T}_q / \kappa_{q,\alpha}\right),
 \end{equation}
-where $\delta_{\ell,q} = y_{\ell,q} - y_{\ell-1,q}$ are inter-level PDE refinements represented via compactly supported Kernel Packets / Mat\'ern Markov bases [11], $r_q(x)$ captures simulator-to-reality discrepancy in an RKHS $\mathcal{H}_{\Phi_q}$, and $w_{\ell,q}(x)$ is a smooth spatial trust weight driven by Aim 1's subdomain evidence. We will prove a \emph{safe-borrowing oracle inequality}: on subdomains where PDE bias is certified below $\delta_q$, posterior contraction achieves the multi-level cost rate of \texttt{MLGP} [7]; on violated subdomains where $w_{\ell,q}(x)\to 0$, uniform error bounds degrade gracefully to the pure physical kriging rate [8] without contamination from biased virtual gradients.
+where $\widehat{T}_q$ measures standardized cross-source residual disagreement on $\mathcal{X}_q$ and $\phi(\cdot)$ vanishes smoothly once $\widehat{T}_q$ exceeds threshold $\kappa_{q,\alpha}$. We will prove a \emph{no-harm borrowing theorem}: under arbitrary misspecification of the coarse solver or historical lot, worst-case mean-squared error and coverage degradation relative to high-fidelity-only inference are bounded explicitly, while locally valid subdomains achieve multi-level sample-complexity gains.
 
-\textbf{Task 2.2 (Batch-Clustered Sequential Acquisition Under Manufacturing Setup Costs):} Unlike idealized one-point-at-a-time bandit formulations, physical manufacturing trials incur hierarchical setup costs: preparing one 316L substrate on the Optomec cell costs machine warm-up and powder/gas overhead $C_{\text{build}}$, after which printing $B$ tracks or thin-wall coupons on that plate adds modest marginal cost $c_{\text{track}}$, and wire-EDM sectioning reveals coupled responses $(q_1,\dots,q_Q)$ jointly. Crucially, tracks on the same plate share random build-level variation $\eta_b \sim \mathcal{N}(0,\Sigma_{\text{build}})$, so within-plate replicates cannot by themselves certify cross-build variance. Separating the certification monitor (Aim 1) from the acquisition policy so adaptive search never compromises statistical validity, we will formulate a cost-normalized Expected Decision-Uncertainty Reduction policy over joint batches $\mathcal{B}_t = \{(\text{fidelity }\ell,\, \text{plate }b,\, x_{b,1:m})\}$, establishing minimax build-and-compute budget bounds needed to resolve a target fraction of $\Omega$.
+$\blacktriangleright$ \textit{Selective historical borrowing after process changes.} When qualifying $Q$ features after a powder-lot or optics change, choosing to reuse historical data on whichever subset $\widehat{\mathcal{S}} \subseteq \{1,\dots,Q\}$ looks most consistent in small pilot builds introduces selection bias. Adapting distribution-free rank/conformal transfer [8] to mixed-effects build hierarchies, we will construct selective equivalence bounds guaranteeing $\mathbb{P}(\exists\, q \in \widehat{\mathcal{S}} : \|\Delta\|_{L_\infty(\mathcal{X}_q)} > \gamma_q) \le \alpha$.
 
-\subsection*{Aim 3 $\cdot$ Physical Validation of Coupon-to-Feature Qualification Across Dual Testbeds (Lead: Bukkapatnam; All PIs)}
-To test whether the proposed framework uncovers true physical breakdown boundaries and reduces physical qualification cost without false clearances, Bukkapatnam's group will execute prospective, blinded validation campaigns across two in-house Texas A\&M testbeds representing distinct thermal--fluid and mechanical-contact physics, supplemented by public NIST benchmarks:
+\section*{D6\quad Research Aim 3: Cost-Aware Sequential Qualification and Physical Validation}
+\noindent\underline{\textbf{Goal:}} Design joint $(x,s)$ sequential acquisition rules paired with anytime-valid certification monitors, and validate the complete framework on NIST AM-Bench archives and Texas A\&M hybrid LENS/finishing campaigns.
 
-\textbf{Task 3.1 (Testbed 1 --- Thermal Regime \& Feature Geometry Transitions on Hybrid Laser Cell):} Using the instrumented Optomec LENS MTS 500 (Siemens Sinumerik 828D controller, $50\text{ fps}$ coaxial ThermaViz IR pyrometer, $1\text{ MHz}$ wideband AE, and Bruker ContourGT-K 3D white-light optical profilometer) [9, 10], we will pair three open-source simulation fidelities---Level 1 analytical Rosenthal/Eagar--Tsai solutions ($<0.1\text{ s}$), Level 2 semi-analytical transient heat accumulation in ORNL \texttt{3DThesis} ($\sim 10\text{ s}$, capturing scan path turnarounds), and Level 3 finite-element thermo-fluid modeling in \texttt{adamantine} ($\sim 20\text{ min}$)---against physical 316L single-track witness pads, thin-wall fins (varying wall thickness $0.8\text{--}3.0\text{ mm}$), and acute turnaround corners across conduction, transition, and keyhole energy densities. Independent ground truth comprises 3D surface track morphology ($S_a$, crown/undercut) and metallographic cross-sections (melt-pool width, penetration depth, and keyhole/lack-of-fusion pore area on Zeiss EVO MA10 SEM) across independent build plates.
+\noindent\underline{\textbf{Proposed research:}}
+$\blacktriangleright$ \textit{Decision-directed multi-source acquisition and martingale stopping.} Rather than minimizing global integrated variance, at round $t$ our policy selects the feature condition $x_{t+1}$ and fidelity source $s_{t+1} \in \{1,\dots,S\}$ maximizing expected reduction in unresolved feature volume per dollar/hour $c_s$:
+\begin{equation}
+  (x_{t+1}, s_{t+1}) \in \arg\max_{(x,s)\in\mathcal{X}_{\text{unres},t}\times\{1,\dots,S\}} \frac{1}{c_s}\,\mathbb{E}_t\!\left[\sum_{q=1}^Q \operatorname{Vol}\!\big(\mathcal{U}_{q,t} \setminus \mathcal{U}_{q,t+1}\big) \,\Big|\, (x,s)\right].
+\end{equation}
+Certification is governed by an independent supermartingale confidence sequence $U_{q,t}(x)$ [9]: feature $q$ is declared \emph{certified} once $\sup_{x\in\mathcal{X}_q} U_{q,t}(x) \le \tau_q$, \emph{violated} once $\inf_{x\in\mathcal{X}_q} L_{q,t}(x) > \tau_q$, and \emph{unresolved} otherwise. Crucially, learned acquisition heuristics accelerate evidence collection but cannot override the statistical stopping rule.
 
-\textbf{Task 3.2 (Testbed 2 --- Flat-to-Curved Multistage Surface Finishing):} Building directly on our joint progressive-polishing studies [3], we will test multi-stage abrasive finishing (Buehler EcoMet 300 and instrumented curved-specimen polishing fixtures with Zygo ZeGage / Bruker 3D optical profilometry and torsional pad-rheology characterization) across flat witness coupons versus convex/stepped 316L and Ti-6Al-4V features. Level 1 models use classical uniform-pressure Preston wear + stationary GP transitions; Level 2 incorporates Hertzian/compliant pad pressure distribution and viscoelastic pad-glazing decay. Ground truth is evaluated via functional 3D Bearing Area Curve (BAC) upper-peak and lower-pit quantiles ($q \in \{S_a, \text{BAC}_{0.05}, \text{BAC}_{0.95}\}$) and Hysitron TI-950 nanoindentation surface integrity.
+$\blacktriangleright$ \textit{Multi-tier computational and physical validation (Aim 4 integration).} As summarized in Table~1, we will evaluate all methods under pre-registered budgets across three tiers:
+(1) \textbf{Open multi-fidelity thermal benchmark} (2D/3D steady-state analytical vs.\ transient finite-difference solvers with controlled local Biot-number discrepancy);
+(2) \textbf{Sealed replay on NIST AM-Bench IN718/IN625 datasets} (coupling fast analytical Rosenthal/Eagar--Tsai models, open-source transient finite-element solver \texttt{adamantine}, and sealed NIST thermography/cross-section melt-pool measurements); and
+(3) \textbf{Physical campaigns on Texas A\&M's Optomec LENS MTS 500 and finishing testbed} (multi-feature 316L/IN625 coupons combining bulk webs, thin walls, and overhang corners under controlled virgin-vs.-reused powder and laser-power shifts, pairing coaxial IR imaging with 3D optical profilometry $S_a$/geometry scans and reserved metallographic sections).
 
-\textbf{Task 3.3 (External Cross-Machine \& Multi-Physics Benchmark Replay):} To evaluate external generalizability beyond Texas A\&M equipment without requiring a second in-house metal printer, we will run sealed sequential replay benchmarks on NIST \texttt{AMB2018-02} (cross-machine IN625 width vs.\ depth divergence) [2] and \texttt{AMB2022-01/03} (IN718 4D thermography, residual strain, and melt-pool geometry).
-
-\newpage
-
-\section*{4. Evaluation Plan, Project Management, Firewall, and Broader Impacts}
-
-\begin{table}[h!]
-\centering\sffamily\scriptsize
-\caption{\footnotesize\rmfamily\textbf{Master Experimental, Computational, and Evaluation Matrix Across Project Years 1--3.}}
 \vspace{2pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{3.95cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{2.55cm}@{}}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize\textbf{Table 1:} Planned benchmark comparisons across identical simulation + destructive-inspection budgets.\\[2pt]
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.42in} >{\raggedright\arraybackslash}p{2.32in} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Campaign \& Timeline} & \textbf{Fidelity Hierarchy \& Inputs} & \textbf{Physical Specimens \& Metrology} & \textbf{Baselines at Equal Budget} & \textbf{Primary Metrics} \\
+\textbf{Testbed Tier} & \textbf{Baseline Comparators} & \textbf{Primary Quantitative Metrics} \\
 \midrule
-\textbf{C1: Laser Regime \& Thin-Wall Transfer} (Y1 Q2 -- Y3 Q1; Bukkapatnam/Tuo) & L1: Eagar--Tsai ($0.05\text{ s}$); L2: \texttt{3DThesis} ($10\text{ s}$); L3: \texttt{adamantine} FE ($20\text{ m}$); Power, speed, wall thickness, turnaround gap & 18 independent 316L plates ($\sim 14$ features/plate) on Optomec MTS 500; 50\,fps IR, 1\,MHz AE, Bruker 3D profile, SEM sections & (i) Space-filling physical GP; (ii) Stationary KOH/MLGP [7]; (iii) Pointwise safe-BO; (iv) Static batch \texttt{FMMT} [5] & Empirical false-safe rate vs.\ $\alpha\!=\!0.05$; certified safe volume; plates \& CPU-hrs to target coverage \\
-\addlinespace[2pt]
-\textbf{C2: Flat-to-Curved Finishing} (Y1 Q3 -- Y3 Q2; Bukkapatnam/Zhang) & L1: Uniform Preston + stationary GP; L2: Compliant-contact FE + pad-glazing state; Grit, pressure, speed, curvature $\kappa$ & 24 flat \& contoured 316L / Ti-6Al-4V coupons ($\times 12$ stages); Zygo/Bruker 3D BAC ($M\!=\!32$ patches), TI-950 indent & (i) Fixed recipe transfer from flat witness; (ii) Scalar-$S_a$ stopping [3]; (iii) Schuirmann TOST + Holm on grids & Subsurface pit escape rate ($\text{BAC}_{0.95}$); stages \& profiler scans saved per certified part \\
-\addlinespace[2pt]
-\textbf{C3: NIST AM-Bench Replay \& Release} (Y2 Q2 -- Y3 Q4; Tuo/Zhang) & Multi-fidelity thermal solvers vs.\ sealed \texttt{AMB2018-02} \& \texttt{AMB2022} physical tables & 4D thermography, cross-section width/depth, and synchrotron strain benchmarks & Multi-fidelity best-arm ID [12] \& transfer GP without local trust gating & Calibration coverage under regime shift; reproducible \texttt{LocalTwinVVUQ} benchmark score \\
+Tier 1: Synthetic multi-fidelity thermal suite & Global Kennedy--O'Hagan [3]; $L_2$ calibration [4]; unguarded co-kriging; SafeOpt & Empirical familywise false-certification rate (target $\le 5\%$); cost to certify safe subdomains \\
+Tier 2: NIST AM-Bench IN718 / IN625 replay & High-fidelity-only GP; standard multi-fidelity BO; static split-sample holdout & Out-of-sample melt-pool error on thin/turnaround scans; $\%$ reduction in fine-FEM \& physical queries \\
+Tier 3: TAMU LENS MTS 500 + 3D finishing & Fresh-build-only TOST equivalence; naive full pooling; global linear shift adjustment & False-pass rate on reserved sectioned builds; destructive coupons saved ($\ge 30\%$ target) \\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabularx}
+\end{minipage}
 
-\textbf{Potential Risks and Constructive Alternatives:}
-(1) \emph{Tightness of sequential concentration bounds at modest plate counts ($B \le 18$):} Purely nonparametric supremum bounds can be conservative in moderate dimensions. We mitigate this by combining variance-adaptive Satterthwaite-corrected Fourier moduli [5] with physics-informed Lipschitz envelope priors learned on Level 2--3 solvers, guaranteeing validity on pre-registered candidate grids even if continuous off-grid extrapolation remains conservatively unresolved.
-(2) \emph{Within-plate thermal cross-talk on Optomec builds:} Closely spaced features on one substrate can thermally perturb neighbors; Bukkapatnam's group will randomize feature positions with $\ge 8\text{ mm}$ inter-feature thermal buffers verified continuously via coaxial ThermaViz IR thermography, modeling residual plate effects explicitly through $\Sigma_{\text{build}}$ in Task 2.2.
+\section*{D7\quad Broader Impacts}
+\noindent\underline{\textbf{Technological Impacts:}} High qualification and re-certification costs remain a primary bottleneck preventing small and medium U.S.\ manufacturers from adopting metal additive and hybrid processes for low-volume defense, energy, and tooling components [2,5]. Delivering open-source Python/R software for feature-level qualification passports directly supports NIST's VVUQ standardization effort while cutting scrap and destructive testing.
+\underline{\textbf{Texas Digital Twin Symposium:}} Building directly on the inaugural \emph{Texas Digital Twin Symposium} organized by the PI team at Texas A\&M on April 24, 2026 (with TAMIDS and the Texas A\&M Energy Institute; 75 attendees and 18 research posters from academia and regional industry), we will host annual manufacturing-focused sessions showcasing benchmark datasets, live LENS digital-twin demonstrations, and practitioner tutorials.
+\underline{\textbf{Education and Training:}} Methodologies and NIST/LENS case studies will be integrated into TAMU courses \texttt{DAEN 321} (\emph{Quantitative Models for Statistical and Machine Learning}) and \texttt{ISEN 619} (\emph{Analysis and Prediction}), alongside cross-disciplinary training for two Ph.D.\ students and undergraduate REU researchers across Statistics and Industrial Engineering.
 
-\textbf{Three-PI Integration and Distinction from Active/Prior NSF Support:}
-Each group's output is an indispensable input to the others: Zhang's tolerance e-processes (Aim 1) define the trust weights $w_{\ell,q}(x)$ and stopping rule for Tuo's multi-fidelity surrogate and batch designer (Aim 2), which select the build plates and finishing stages executed by Bukkapatnam's lab (Aim 3), whose observed physical failure modes refine the discrepancy operators. \emph{Scope Firewall:} PI Tuo's ending award \texttt{DMS-2312173} (2023--2026) developed static variational inference for deep Markov GPs on wireless emulators, with no physical validation or sequential stopping. Texas A\&M award \texttt{CNS-2328395} (FMRG, ending Dec.\ 2027; PI P.\ R.\ Kumar, with Bukkapatnam former PI and Tuo senior personnel) focused on autonomous materials discovery of $>1400^\circ\text{C}$ high-entropy alloy compositions during deposition; this AMDO project uses standard structural alloys and develops fundamentally new tolerance-aware subdomain VVUQ, local-trust multi-fidelity surrogates, and coupon-to-feature qualification across laser and finishing processes.
+\section*{D8\quad Project Timeline \quad\&\quad D9\quad Relation to Prior and Active NSF Support}
+\noindent\begin{minipage}[t]{0.46\textwidth}
+\scriptsize\textbf{Table 2:} Three-year project schedule.\\[2pt]
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Aim / Activity} & \textbf{Y1a} & \textbf{Y1b} & \textbf{Y2a} & \textbf{Y2b} & \textbf{Y3a} & \textbf{Y3b} \\
+\midrule
+Aim 1: Subdomain tests \& kernels & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & & & \\
+Aim 2: Guarded MF-GP \& transfer & & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & & \\
+Aim 3: Sequential $(x,s)$ monitor & & & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & \\
+NIST \& LENS physical campaigns & $\blacksquare$ & & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ \\
+Software \& Digital Twin Symposium & & $\blacksquare$ & & $\blacksquare$ & & $\blacksquare$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}
+\scriptsize\textbf{Prior \& Active NSF Boundaries:}
+\textbf{Tuo:} \emph{DMS-1914636} (\$142K, 2019--2023, kriging error bounds \& projected calibration [4,15]).
+\textbf{Zhang \& Tuo:} \emph{DMS-2312173} (2023--2026, general statistical foundations for static model validation [6]); establishes mathematical building blocks but addresses neither multi-fidelity manufacturing physics, post-change feature borrowing, nor sequential physical qualification.
+\textbf{Bukkapatnam:} \emph{CNS-2328395} (FMRG, ending 2027, autonomous high-entropy alloy discovery); varies alloy composition to discover new materials, whereas the present project fixes alloy and part drawing to qualify geometric features and digital twins.
+\end{minipage}
 
-\textbf{Broader Impacts and Technology Translation:}
-Aligned with the July 2026 NIST Digital Twin Roadmap (\texttt{NISTIR 8620}) [1], this project gives small and medium-sized manufacturers (SMMs) a low-cost, statistically rigorous alternative to brute-force trial-and-error qualification. All methods and registered datasets will be released in the open-source \texttt{LocalTwinVVUQ} (\texttt{R}/\texttt{Python}) library. Leveraging Bukkapatnam's leadership of TEES IMS and Tuo's co-organization of the Texas Digital Twin Symposium, the team will host annual qualification clinics for regional SMM engineers, embed benchmark labs into \texttt{ISEN 619}, \texttt{DAEN 321}, and \texttt{STAT} courses, and mentor undergraduate researchers via Texas A\&M's Cybermanufacturing NSF REU.
-
-\subsection*{Selected References}
-\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\topsep}{1pt}\setlength{\parskip}{0pt}\scriptsize
-\item \href{https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8620.pdf}{NIST (2026). \emph{Digital Twins for Manufacturing: Workshop Summary and Research Roadmap}, NISTIR 8620.}
-\item \href{https://doi.org/10.1007/s40192-020-00169-1}{Lane, B.\ et al.\ (2020). Melt pool geometry and cooling rates of single tracks on two LPBF machines (\texttt{AMB2018-02}). \emph{Integr.\ Mater.\ Manuf.\ Innov.}, 9, 16--33.}
-\item \href{https://doi.org/10.1080/24725854.2022.2089785}{Jin, S., Tuo, R., Tiwari, A., Bukkapatnam, S.\ T.\ S., et al.\ (2023). Hypothesis tests for surface quality comparison in progressive polishing. \emph{IISE Trans.}, 55(9), 940--956.}
-\item \href{https://doi.org/10.1214/14-AOS1279}{Tuo, R.\ \& Wu, C.\ F.\ J.\ (2015). Efficient calibration for imperfect computer models. \emph{Ann.\ Stat.}, 43(6), 2331--2352;} \href{https://doi.org/10.1080/01621459.2021.1962723}{Tuo, R.\ et al.\ (2023). RKHS calibration. \emph{JASA}, 118, 920--934.}
-\item \href{https://arxiv.org/abs/2604.17144v2}{Li, C., Zhang, X.\ \& Tuo, R.\ (2026). Global and subdomain validation of computer models (\texttt{FMMT}). \emph{arXiv:2604.17144v2}.}
-\item \href{https://doi.org/10.1093/biomet/asae050}{Li, G.\ \& Zhang, X.\ (2025). On the equivalence of multiple testing procedures and the e-BH procedure. \emph{Biometrika}, 112(1), asae050.}
-\item \href{https://doi.org/10.1016/j.jspi.2025.106286}{Chen, G.\ \& Tuo, R.\ (2025). Fixed-budget optimal designs for multi-fidelity computer experiments (\texttt{MLGP}). \emph{J.\ Stat.\ Plan.\ Inference}, 239, 106286.}
-\item \href{https://proceedings.mlr.press/v151/tuo22a.html}{Tuo, R.\ \& Wang, W.\ (2022). Uncertainty quantification for Bayesian optimization. \emph{Proc.\ AISTATS}, PMLR 151, 2862--2884.}
-\item \href{https://doi.org/10.1016/j.jmapro.2025.10.080}{Karthikeyan, A.\ et al.\ \& Bukkapatnam, S.\ T.\ S.\ (2025). In-situ surface porosity prediction in hybrid-DED via multimodal sensor fusion. \emph{J.\ Manuf.\ Process.}, 134, 812--826.}
-\item \href{https://zenodo.org/records/21285367}{Hanchate, A., Balhara, H.\ \& Bukkapatnam, S.\ T.\ S.\ (2026). Multimodal laser-DED melt-pool thermography, SEM, and 3D profilometry benchmark. Zenodo \texttt{21285367}.}
-\item \href{https://jmlr.org/papers/v23/21-1232.html}{Chen, H., Ding, L.\ \& Tuo, R.\ (2022). Kernel Packet: Exact and scalable Gaussian process regression with Mat\'ern correlations. \emph{JMLR}, 23, 1--32.}
-\item \href{https://arxiv.org/abs/2406.03033}{Poiani, R.\ et al.\ (2024). Best-arm identification in multi-fidelity bandits. \emph{NeurIPS};} \href{https://doi.org/10.1287/ijoc.2023.0252}{He, L., Rhodes-Leader, L.\ \& Song, E.\ (2024). Digital twin validation over time.}
+\vspace{3pt}
+\section*{References Cited}
+\begin{enumerate}[leftmargin=1.5em,itemsep=0pt,topsep=1pt,parsep=0pt]\scriptsize
+\item OMB \& OSTP, \emph{FY2028 Administration R\&D Priorities Memorandum}, White House, July 2026.
+\item NIST, \emph{Framework for VVUQ of Manufacturing Digital Twins (NISTIR 8620)}, U.S.\ Dept.\ of Commerce, July 2026.
+\item M.\ C.\ Kennedy and A.\ O'Hagan, ``Bayesian calibration of computer models,'' \emph{J.\ R.\ Stat.\ Soc.\ B}, 63(3):425--464, 2001.
+\item R.\ Tuo and C.\ F.\ J.\ Wu, ``Efficient calibration for imperfect computer models,'' \emph{Ann.\ Stat.}, 43(6):2331--2352, 2015; R.\ Tuo, \emph{SIAM/ASA JUQ}, 7(2):553--578, 2019.
+\item America Makes \& ANSI, \emph{Additive Manufacturing Standardization Collaborative Roadmap \& Delta Qualification Scope}, 2026.
+\item C.\ Li, X.\ Zhang, and R.\ Tuo, ``Statistical validation of physical models over global and local subdomains,'' \emph{arXiv:2604.17144}, 2026.
+\item J.\ Chen and R.\ Tuo, ``Sample-optimal multi-level Gaussian processes for multi-fidelity computer experiments,'' \emph{Technometrics}, 2025.
+\item J.\ Li and X.\ Zhang, ``Distribution-free rank and conformal transfer learning,'' \emph{Biometrika}, 2025.
+\item S.\ R.\ Howard, A.\ Ramdas, J.\ McAuliffe, and J.\ Sekhon, ``Time-uniform, nonparametric, nonasymptotic confidence sequences,'' \emph{Ann.\ Stat.}, 49(2):1055--1080, 2021.
+\item J.\ Li and X.\ Zhang, ``\texttt{fastcpd}: Fast change point detection in R,'' \emph{J.\ Stat.\ Softw.}, 116(6):1--38, 2026.
+\item W.\ Wang, R.\ Tuo, and C.\ F.\ J.\ Wu, ``On prediction properties of kriging: Uniform error bounds and robustness,'' \emph{JASA}, 115:920--930, 2020.
+\item R.\ Tuo and W.\ Wang, ``Uncertainty quantification for Bayesian optimization,'' \emph{AISTATS (PMLR)}, pp.\ 2862--2884, 2022.
+\item A.\ Hanchate, S.\ Bukkapatnam, et al., ``Coaxial melt-pool sensing and machine-tool digital twin validation on Optomec LENS,'' \emph{Preprint / Mendeley Data}, 2026.
+\item S.\ Jin, R.\ Tuo, A.\ Tiwari, S.\ Bukkapatnam, et al., ``Hypothesis tests with functional data for surface quality change detection in surface finishing,'' \emph{IISE Trans.}, 55:752--766, 2023.
+\item H.\ Chen, L.\ Ding, and R.\ Tuo, ``Kernel packet: Exact and scalable GP regression with Mat\'ern correlations,'' \emph{JMLR}, 23(127):1--32, 2022.
 \end{enumerate}
 
 \end{document}

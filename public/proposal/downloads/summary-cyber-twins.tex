@@ -1,0 +1,34 @@
+% Compile with pdflatex. Exact 1-page NSF 26-515 Project Summary.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.80in]{geometry}
+\usepackage[compact]{titlesec}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.75em}{0.25em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.28em}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\large\textbf{NSF Project Summary}}\\[3pt]
+{\normalsize\textbf{Cyber-Resilient and Privacy-Preserving Digital Twins for Distributed Smart Manufacturing}}\\[2pt]
+{\footnotesize Target Program: NSF 26-515 (CMMI AMDO) \quad|\quad PIs: R.\ Tuo (ISEN), S.\ Bukkapatnam (ISEN), X.\ Zhang (STAT), Texas A\&M University}
+\end{center}
+\vspace{-4pt}\hrule\vspace{6pt}
+
+\section*{Overview}
+\noindent Distributed aerospace, defense, and energy supply chains increasingly share calibrated process and controller digital twins between original equipment manufacturers (OEMs) and contract additive and CNC machining shops. Networked twin sharing enables remote conformance verification and adaptive compensation, yet creates two coupled security vulnerabilities. Outbound, black-box queries to an unprotected surrogate can allow an untrusted party to invert confidential laser power-velocity windows, heat treatments, or proprietary toolpath offsets. Inbound, stealthy manipulations of G-code dwell times, scan spacings, or single-channel thermal telemetry can inject subsurface porosity or localized residual stresses into load-bearing metal components while passing exterior dimensional checks.
+
+This project establishes a unified mathematical, computational, and experimental framework for cyber-resilient and privacy-preserving manufacturing digital twins across four aims: (Aim 1) multi-output inferential-privacy Gaussian process (GP) surrogates formulated via semidefinite programming (SDP) and low-rank subspace projection on Texas A\&M High Performance Research Computing (HPRC) GPU clusters, (Aim 2) multimodal side-channel intrusion detection and active physical watermarking across acoustic emission, triaxial cutting force, vibration, and coaxial thermal video streams, (Aim 3) poisoning-resilient federated surrogate calibration and automated mid-layer controller quarantine rules, and (Aim 4) live red-team and blue-team physical validation with X-ray micro-CT and 3D interferometric forensics across Texas A\&M's Optomec LENS MTS 500 hybrid cell and networked CNC finishing stations.
+
+\section*{Intellectual Merit}
+\noindent This work advances foundational methodology at the intersection of engineering statistics, optimization, and cyber-physical manufacturing. First, we extend scalar inferential-privacy GP regression to multi-modal, sequential-query manufacturing digital twins, deriving composition bounds across repeated queries and developing sparse inducing kernel (\texttt{SIKA-GP}) and Kernel-Packet first-order conic solvers scaling to $10^6$ observations on HPRC GPUs. Second, we establish non-asymptotic detection-delay and false-alarm guarantees for stealthy G-code and sensor-replay attacks by coupling multi-output operator GP physical invariants with online quasi-Newton change-point segmentation (\texttt{fastcpd}) and matched-filter physical micro-modulations. Third, we prove breakdown-point bounds for federated twin calibration under Byzantine build-log poisoning and demonstrate experimentally how multimodal side-channel physics exposes internal defect sabotage hidden from post-build dimensional gauges.
+
+\section*{Broader Impacts}
+\noindent Protecting distributed manufacturing networks against trade-secret extraction and stealthy physical sabotage strengthens the resilience and competitiveness of domestic small and medium contract manufacturers. The project will release open-source Python and R software for privacy-preserving surrogate sharing and side-channel intrusion monitoring, alongside public red-team/blue-team multimodal manufacturing datasets paired with micro-CT ground truth. Educational and outreach activities include a dedicated manufacturing cybersecurity track at Texas A\&M's annual \emph{Texas Digital Twin Symposium}, curriculum modules in \texttt{DAEN 321} and \texttt{ISEN 619}, and undergraduate mentoring through Texas A\&M's NSF Cybermanufacturing REU site.
+
+\end{document}

@@ -115,4 +115,34 @@
     byId('next').addEventListener('click', () => changePage(1));
     show();
   }
+
+  const catalogTable = byId('tuo-catalog-body');
+  if (catalogTable) {
+    const searchInput = byId('tuo-search');
+    const agencySelect = byId('tuo-agency');
+    const statusSelect = byId('tuo-status');
+    const countLabel = byId('tuo-count');
+    const rows = Array.from(catalogTable.querySelectorAll('tr'), tr => ({
+      tr,
+      agency: tr.dataset.agency || '',
+      status: tr.dataset.status || '',
+      text: normalize(tr.textContent)
+    }));
+    function filterCatalog() {
+      const words = searchTerms(searchInput.value);
+      const ag = agencySelect.value;
+      const st = statusSelect.value;
+      let shown = 0;
+      for (const r of rows) {
+        const ok = (!ag || r.agency === ag) && (!st || r.status === st) && words.every(w => r.text.includes(w));
+        r.tr.hidden = !ok;
+        if (ok) shown++;
+      }
+      countLabel.textContent = shown + (shown === 1 ? ' proposal shown (of 100 audited)' : ' proposals shown (of 100 audited)');
+    }
+    searchInput.addEventListener('input', filterCatalog);
+    agencySelect.addEventListener('change', filterCatalog);
+    statusSelect.addEventListener('change', filterCatalog);
+    filterCatalog();
+  }
 })();

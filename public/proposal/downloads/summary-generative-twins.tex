@@ -1,0 +1,34 @@
+% Compile with pdflatex. Exact 1-page NSF 26-515 Project Summary.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.80in]{geometry}
+\usepackage[compact]{titlesec}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.75em}{0.25em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.28em}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\large\textbf{NSF Project Summary}}\\[3pt]
+{\normalsize\textbf{Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing}}\\[2pt]
+{\footnotesize Target Program: NSF 26-515 (CMMI AMDO) \& DCL 26-023 (Genesis Mission) \quad|\quad PIs: R.\ Tuo, S.\ Bukkapatnam, X.\ Zhang (TAMU)}
+\end{center}
+\vspace{-4pt}\hrule\vspace{6pt}
+
+\section*{Overview}
+\noindent Hybrid additive-subtractive manufacturing combines laser directed energy deposition (DED) and multi-axis computer numerical control (CNC) machining inside one chamber to fabricate complex internal passages, graded interfaces, and precision functional surfaces. Autonomous hybrid control requires a digital twin capable of predicting transient melt-pool temperature fields, solidification porosity, and machined surface topography within milliseconds between layers. While modern generative video diffusion models and neural operators synthesize realistic spatio-temporal fields offline, they require seconds of iterative denoising per frame on graphics processing units (GPUs), lack calibrated predictive covariance, and carry no online statistical monitor to detect when evolving thermal or tool conditions invalidate the learned prior.
+
+This project establishes the mathematical, computational, and experimental foundations for real-time, uncertainty-quantified generative digital twins in closed-loop hybrid manufacturing through four integrated aims: (Aim 1) Deep Gaussian Process (DGP) prior construction and Sparse Inducing Kernel Approximation (\texttt{SIKA-GP}) distillation of physics-conditioned diffusion surrogates on Texas A\&M High Performance Research Computing (HPRC) GPU clusters, (Aim 2) online regional functional validation and multivariate change-point localization across streaming coaxial thermal video, acoustic emission, and cutting-force channels, (Aim 3) risk-constrained stochastic model predictive control coordinating laser energy modulation with selective in-chamber CNC remachining, and (Aim 4) physical fabrication, precision polishing, 3D white-light interferometry, and X-ray micro-computed tomography (micro-CT) validation in Texas A\&M's Smart Manufacturing Lab and Institute for Manufacturing Systems.
+
+\section*{Intellectual Merit}
+\noindent The project advances foundational science across probabilistic machine learning, statistical inference, and advanced manufacturing. First, by linking Empirical Orthogonal Function expansions of Deep Gaussian Processes with score-based diffusion training and \texttt{SIKA-GP} last-layer Bayesian compression, we replace slow iterative generative sampling with single-pass field predictors that evaluate closed-form posterior means and covariances in sub-milliseconds with provable uniform error bounds. Second, we extend static subdomain simulator validation and sequential quasi-Newton change-point segmentation (\texttt{fastcpd}) to high-rate correlated video and acoustic streams, controlling familywise false-intervention probabilities under dynamic region selection. Third, we formulate and physically validate a two-timescale hybrid controller on an instrumented Optomec LENS MTS 500 system that uses calibrated subsurface and surface uncertainty maps to mill away emerging defects prior to sealing subsequent layers.
+
+\section*{Broader Impacts}
+\noindent Self-correcting hybrid manufacturing reduces material scrap, energy consumption, and lead times for domestic aerospace, energy, and tooling production. All GPU-accelerated \texttt{SIKA-GP}, Kernel-Packet, and \texttt{fastcpd} software modules and synchronized multimodal hybrid manufacturing datasets will be released open-source and deployed on Texas A\&M's HPRC ACES composable accelerator system for nationwide access via NSF ACCESS. Research outcomes will anchor annual industry workshops at the \emph{Texas Digital Twin Symposium} at Texas A\&M, enrich graduate and undergraduate courses (\texttt{DAEN 321} and \texttt{ISEN 619}), and provide hands-on cyber-physical manufacturing research experiences for undergraduate students through Texas A\&M's NSF Cybermanufacturing REU site.
+
+\end{document}

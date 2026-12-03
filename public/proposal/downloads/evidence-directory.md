@@ -4,12 +4,13 @@ Structured reference background supporting the two candidate proposals for Profs
 
 ## 1. NSF 26-515 Program Remit, Rules & Merit Criteria
 
-NSF 26-515 merged four predecessor CMMI programs—Advanced Manufacturing (AM), Manufacturing Systems Integration (MSI), Engineering Design and Systems Engineering (EDSE), and Operations Engineering (OE)—into Advanced Manufacturing, Design, and Operations (AMDO). Proposals are accepted anytime, and program directors encourage emailing a one-page Project Summary to cmmi-amdo@nsf.gov prior to full submission.
+NSF 26-515 merged four predecessor CMMI programs (Advanced Manufacturing, Manufacturing Systems Integration, Engineering Design and Systems Engineering, and Operations Engineering) into Advanced Manufacturing, Design, and Operations (AMDO). Proposals are accepted anytime, and program directors encourage emailing a one-page Project Summary to cmmi-amdo@nsf.gov prior to full submission.
 
 ### Primary sources
 
 - [NSF AMDO official program page](https://www.nsf.gov/funding/opportunities/amdo-advanced-manufacturing-design-operations)
 - [CMMI core solicitation · NSF 26-515](https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation)
+- [NSF 26-023 · AI-Enabled Scientific Discovery (Genesis Mission DCL)](https://www.nsf.gov/funding/information/dcl-unleashing-new-age-ai-enabled-scientific-discovery-through)
 - [NSF September 2026 CMMI webinar briefing](https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/updates/121088)
 - [NSF Merit Review principles & criteria](https://www.nsf.gov/funding/merit-review)
 - [FY2028 White House OMB/OSTP R&D Priorities Memorandum](https://www.whitehouse.gov/wp-content/uploads/2026/07/White-House-Fiscal-Year-2028-RD-Priorities-Memorandum.pdf)
@@ -36,7 +37,7 @@ Because AMDO (code 361Y00) launched in late 2026, public award search reflects p
 
 ## 3. Historical Panelists & Methodological Perspectives
 
-Public CVs document eleven researchers with prior panel service across AM, MSI, EDSE, and OE—including Qing Li (AM/MSI), Phebe Vayanos (OE), Sinan Müftü (AM), Katherine Fu (EDSE), Prahalada Rao (AM), and Sarah Ryan (MES/SMOR). Their research highlights recurring panel questions: physical mechanism interpretability, decision-dependent observation bias, and rigorous baseline comparisons.
+Public CVs document eleven researchers with prior panel service across AM, MSI, EDSE, and OE, including Qing Li (AM/MSI), Phebe Vayanos (OE), Sinan Müftü (AM), Katherine Fu (EDSE), Prahalada Rao (AM), and Sarah Ryan (MES/SMOR). Their research highlights recurring panel questions: physical mechanism interpretability, decision-dependent observation bias, and rigorous baseline comparisons.
 
 ### Primary sources
 
@@ -50,39 +51,39 @@ Public CVs document eleven researchers with prior panel service across AM, MSI, 
 
 Historical panel service illustrates disciplinary breadth across an interdisciplinary AMDO panel, though future panelist assignments remain confidential.
 
-## 4. Federal Roadmaps, NIST VVUQ Standards & Public Benchmarks
+## 4. HPRC Supercomputing, Manufacturing Cybersecurity & Qualification Scope
 
-NIST's July 2026 Digital Twin VVUQ roadmap (NISTIR 8620), America Makes' Delta Qualification scope, and NIST Smart Manufacturing Test Bed reports identify local simulator trustworthiness, cost-effective re-qualification after process shifts, and closed-loop sensor integration as critical bottlenecks. Public NIST AM-Bench IN625/IN718 thermography and cross-section datasets enable immediate Tier-2 validation.
+Texas A&M High Performance Research Computing (HPRC) operates the NSF-funded ACES composable accelerator cluster (NVIDIA GH200 Grace Hopper Superchips and H100 GPUs over 400 Gbps InfiniBand), enabling GPU-scale generative surrogate training and semidefinite privacy optimization. Peer-reviewed surveys on digital manufacturing cybersecurity and industry delta-qualification scopes motivate outbound IP protection, side-channel sabotage detection, and rapid hybrid process control.
 
 ### Primary sources
 
-- [NISTIR 8620 · VVUQ framework for manufacturing digital twins (July 2026)](https://www.nist.gov/publications/verification-validation-and-uncertainty-quantification-manufacturing-digital-twins)
+- [Texas A&M HPRC · ACES composable GH200 & H100 cluster](https://hprc.tamu.edu/kb/User-Guides/ACES/)
+- [Gupta, Tiwari, Bukkapatnam & Karri (2020) · AM supply-chain cybersecurity](https://doi.org/10.1109/ACCESS.2020.2978815)
+- [Mahesh, Tiwari, Bukkapatnam, Karri et al. (2021) · Digital manufacturing cybersecurity](https://doi.org/10.1109/JPROC.2020.3032074)
 - [America Makes · Delta Qual 2.0 technical scope (2026)](https://www.americamakes.us/wp-content/uploads/2026/04/Delta-Qual-2.0-RFP-FINAL-Rev-2.pdf)
-- [NIST AM-Bench 2022 · IN718 laser track thermography & cross-sections](https://doi.org/10.18434/mds2-2718)
-- [NIST AM-Bench 2018 · IN625 multi-machine single tracks](https://www.nist.gov/ambench/amb2018-02-description)
-- [NIST Smart Manufacturing Systems Test Bed report](https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.200-2.pdf)
-- [CCAM & NIST · Digital thread roadmap](https://doi.org/10.6028/NIST.GCR.24-057)
 
 ### Scope note
 
-Public NIST datasets capture single-plate or benchmark geometries; build-to-build feature qualification and closed-loop compensation require dedicated physical runs on Texas A&M equipment.
+Cluster-scale offline training must be paired with sub-20 ms edge inference and dedicated physical validation campaigns on Texas A&M hybrid manufacturing hardware.
 
 ## 5. Team Publications & Verified Texas A&M Platforms
 
-The three PIs hold directly complementary, peer-reviewed strengths: Zhang & Tuo on subdomain physical model validation (2026) and GP calibration; Tuo on Multi-Level GPs (2025), Kernel Packets (2022), and Bayesian optimization UQ (2022); Zhang on conformal transfer learning (Biometrika 2025) and fastcpd (JSS 2026); and Bukkapatnam & Tuo on functional surface metrology (IISE Trans. 2023) alongside Bukkapatnam's instrumented Optomec LENS MTS 500 and CNC/3D-profilometry testbeds.
+The three PIs hold directly complementary, peer-reviewed strengths: Tuo on SIKA-GP Bayesian deep learning (ICML 2026), privacy-aware GP regression (Technometrics 2026), sparse Deep GPs (2024), and Kernel Packets (2022); Bukkapatnam on Optomec LENS MTS 500 powder-fed DED + hybrid end-milling (2023), synchronized 50 fps thermal/SEM/3D-profilometry (2026), physics-conditioned video diffusion (2026), G-code controller twins (2024), and AM cybersecurity (2020–2021); and Zhang on subdomain validation (2026), e-value testing (Biometrika 2025), and fastcpd (JSS 2026).
 
 ### Primary sources
 
-- [Li, Zhang & Tuo (2026) · Global and subdomain validation of computer models](https://arxiv.org/abs/2604.17144v2)
-- [Chen & Tuo (2025) · Fixed-budget multi-fidelity computer experiments](https://doi.org/10.1016/j.jspi.2025.106286)
-- [Li & Zhang (2025) · Distribution-free rank and conformal transfer learning](https://doi.org/10.1093/biomet/asaf012)
+- [Zhao, Tuo & Tian (ICML 2026) · SIKA-GP sparse inducing kernel approximations](https://proceedings.mlr.press/v306/zhao26at.html)
+- [Tuo, Chen & Bhattacharya (Technometrics 2026) · Privacy-aware GP regression](https://doi.org/10.1080/00401706.2025.2580637)
+- [Karthikeyan, Balhara, Nakkina & Bukkapatnam (2023) · DED SS316L + hybrid end-milling](https://arxiv.org/abs/2304.08658)
+- [Hanchate, Balhara & Bukkapatnam (2026) · Multimodal LENS MTS 500 benchmark](https://arxiv.org/abs/2607.07965)
+- [Hanchate, Tiwari & Bukkapatnam (2024) · Machine-controller G-code digital twin](https://doi.org/10.1016/j.mfglet.2024.09.088)
 - [Jin, Tuo, Bukkapatnam et al. (2023) · Functional surface quality change detection](https://par.nsf.gov/servlets/purl/10353327)
-- [Hanchate, Bukkapatnam et al. (2026) · Optomec LENS & machine-tool digital twin](https://ssrn.com/abstract=7243783)
+- [Li, Zhang & Tuo (2026) · Global and subdomain validation of computer models](https://arxiv.org/abs/2604.17144v2)
 - [Li & Zhang (2026) · fastcpd sequential change-point package](https://www.jstatsoft.org/article/view/v116i06)
 
 ### Scope note
 
-Final confirmation of target alloy coupon geometry (316L vs. IN625) and graduate student co-supervision assignments should be locked during the PI meeting.
+Target benchmark coupon dimensions (316L stainless steel and Inconel 625) and Year-1 HPRC ACES allocation requests can be finalized directly during the PI meeting.
 
 ## 6. Collaborative NSF Proposal Structure & Review Precedents
 

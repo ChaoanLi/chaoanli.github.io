@@ -1,0 +1,195 @@
+% Compile with pdflatex. Standard CMMI Project Description (D1--D8) format.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[margin=0.69in,top=0.65in,bottom=0.66in]{geometry}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{111111}
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{linegray}{HTML}{66788A}
+\definecolor{boxbg}{HTML}{F8FAFC}
+
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\small\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.68em}{0.25em}
+\titlespacing*{\subsection}{0pt}{0.45em}{0.18em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.20em}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+{\large\textbf{Project Description}}\\[2pt]
+{\normalsize\textbf{Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing}}\\[2pt]
+{\footnotesize Target Solicitation: NSF 26-515 (CMMI AMDO) \& DCL 26-023 (Genesis Mission) \quad|\quad PIs: R.\ Tuo, S.\ Bukkapatnam, X.\ Zhang (TAMU)}
+\end{center}
+\vspace{-5pt}\hrule\vspace{5pt}
+
+\section*{D1\quad Research Objective and Significance}
+\noindent Hybrid additive-subtractive manufacturing integrates laser directed energy deposition (DED) and multi-axis computer numerical control (CNC) machining inside a single build chamber. This architecture enables the fabrication of internal cooling passages, functionally graded metal interfaces, and ultra-precision functional surfaces that cannot be produced by casting or standalone powder-bed fusion. Realizing autonomous, defect-free hybrid production requires a digital twin that predicts the full spatio-temporal evolution of melt-pool temperature fields, solidification porosity, and machined surface topography fast enough to adjust laser power and cutting toolpaths between layers.
+
+Recent advances in generative artificial intelligence, particularly score-based video diffusion models and neural operators, make it possible to synthesize high-resolution thermal videos and three-dimensional surface fields directly from process recipes [1,2]. Applying generative AI models to control physical manufacturing equipment, however, faces three fundamental scientific barriers. First, iterative denoising in diffusion models requires hundreds of neural network evaluations per frame, taking seconds on a graphics processing unit (GPU) when machine controllers require predictions within 5 to 20 milliseconds. Second, standard generative models produce point realizations without calibrated predictive covariance, and they can generate visually plausible surfaces that conceal subsurface keyhole pores or tool-chatter instabilities. Third, as powder conditions, thermal boundary layers, or cutting-edge geometry evolve over multi-hour builds, offline-trained generative priors encounter out-of-distribution regimes without an online statistical test to detect local model breakdown.
+
+\textbf{The objective of this project is to establish the mathematical, algorithmic, and experimental foundations for real-time, uncertainty-quantified generative digital twins that couple GPU-scale physics-conditioned training on high-performance computing clusters with millisecond closed-loop control on hybrid manufacturing hardware.} We bridge probabilistic machine learning, sequential statistical inference, and physical manufacturing dynamics through four integrated aims: (1) Deep Gaussian Process (DGP) prior construction and sparse-kernel Bayesian compression of diffusion surrogates on Texas A\&M High Performance Research Computing (HPRC) clusters, (2) online functional validation and multivariate change-point detection across streaming sensor fields, (3) stochastic model predictive control for interleaved deposition and machining, and (4) full-scale physical validation on Texas A\&M's instrumented Optomec LENS MTS 500 hybrid cell and ultra-precision finishing platforms.
+
+\vspace{2pt}
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Latex]
+  \draw[draw=linegray, fill=boxbg, line width=0.6pt] (0,0) rectangle (5.1,2.30);
+  \node[align=left, anchor=north west] at (0.16,2.16) {\textbf{Offline HPRC Training (ACES)}\\[2pt]Coupled thermal-fluid PDE runs\\Coaxial IR video streams $Y_t(s)$\\DGP-guided diffusion prior (Aim 1)};
+
+  \draw[draw=navy, fill=white, line width=0.8pt] (5.95,0) rectangle (11.35,2.30);
+  \node[align=left, anchor=north west] at (6.11,2.16) {\textbf{Millisecond Edge Twin (50--200 Hz)}\\[2pt]\texttt{SIKA-GP} Bayesian last-layer head\\Posterior field $(\hat{\mu}_t(s), \hat{\Sigma}_t(s,s'))$\\Kernel-Packet state update $O(n)$};
+
+  \draw[draw=linegray, fill=boxbg, line width=0.6pt] (12.15,1.24) rectangle (18.95,2.30);
+  \node[align=left, anchor=north west] at (12.31,2.16) {\textbf{Online Statistical Monitor (Aim 2)}\\[1pt]Regional $L_2$ test \& \texttt{fastcpd} drift statistic $T_t$};
+
+  \draw[draw=linegray, fill=boxbg, line width=0.6pt] (12.15,0.0) rectangle (18.95,1.02);
+  \node[align=left, anchor=north west] at (12.31,0.90) {\textbf{Hybrid LENS MTS 500 \& Finishing (Aims 3--4)}\\[1pt]Laser $(P_t, v_t)$ + CNC milling + AE/IR/Force};
+
+  \draw[->, line width=0.7pt, navy] (5.1,1.15) -- node[above, font=\tiny]{Distill} (5.95,1.15);
+  \draw[->, line width=0.7pt, navy] (11.35,1.77) -- (12.15,1.77);
+  \draw[->, line width=0.7pt, navy] (11.35,0.51) -- (12.15,0.51);
+  \draw[->, line width=0.7pt, ink] (15.20,1.24) -- node[right, font=\tiny]{Gate} (15.20,1.02);
+  \draw[->, line width=0.6pt, dashed, ink] (15.20,0.0) -- (15.20,-0.32) -- (8.65,-0.32) -- node[right, font=\tiny]{Live telemetry $(Y_t, Z_t)$} (8.65,0.0);
+\end{tikzpicture}%
+}
+\vspace{-2pt}
+{\footnotesize\noindent\textbf{Figure 1:} Dataflow of the proposed generative digital twin, linking offline physics-conditioned training on Texas A\&M HPRC ACES GPUs with millisecond Bayesian field inference, online statistical drift monitoring, and interleaved DED-machining control.}
+
+\section*{D2\quad Overview of Proposed Work and Intellectual Merit}
+\noindent Our central mathematical idea is to represent spatio-temporal manufacturing fields through an Empirical Orthogonal Function (EOF) expansion of Deep Gaussian Processes [3] coupled with score-based Gaussian diffusion during offline HPRC training, and then project the learned representation onto a Sparse Inducing Kernel Approximation last-layer Bayesian neural network (\texttt{SIKA-GP}) [4,5] for real-time edge inference. This architecture combines the expressiveness of modern generative video models with exact analytical expressions for predictive mean and covariance.
+
+\textbf{Intellectual Merit.} First, in probabilistic machine learning, we establish a theoretical link between score-based diffusion models and hierarchical Mat\'ern Gaussian process priors, deriving posterior contraction bounds and fast variational inference on multi-GPU architectures. Second, in statistical inference for computer models, we extend static subdomain validation [6] and sequential change-point segmentation [7] to high-rate functional and video streams, providing non-asymptotic false-alarm control under strong spatial and temporal autocorrelation. Third, in advanced manufacturing science, we formulate the first closed-loop hybrid control policy that uses calibrated subsurface and surface uncertainty maps to coordinate additive laser energy input with selective in-chamber CNC remachining so emerging defects are removed mid-build prior to sealing subsequent layers.
+
+\textbf{Team Integration and Facilities.} PI Rui Tuo (ISEN) leads Aims 1 and 3, building on his work on $L_2$ calibration [8], Kernel Packets [9], sparse Deep GPs [3], and \texttt{SIKA-GP} [5]. Co-PI Satish Bukkapatnam (Regents Professor and Department Head of ISEN, Director of the TEES Institute for Manufacturing Systems) leads Aim 4 and co-leads Aim 3, contributing his hybrid Optomec LENS MTS 500 platform, ultra-precision polishing testbeds, and recent physics-conditioned video diffusion framework [1,10,11]. Co-PI Xianyang Zhang (Professor of Statistics) leads Aim 2, contributing subdomain validation [6], high-dimensional dependence testing [12], and sequential change-point software (\texttt{fastcpd}) [7]. Large-scale model training will run on Texas A\&M HPRC's \textbf{ACES} composable cluster (NVIDIA GH200 Grace Hopper Superchips and H100 GPUs interconnected over 400 Gbps NDR InfiniBand).
+
+\section*{D3\quad Preliminaries and Preliminary Results}
+\noindent Let $u_t \in \mathcal{U} \subset \mathbb{R}^p$ denote the controllable process trajectory at layer or pass $t$ (laser power $P_t$, scan speed $v_t$, powder feed rate, or milling axial depth and feed), and let $Y_t(s)$ denote the spatio-temporal physical field over spatial domain $\Omega \subset \mathbb{R}^2$ (coaxial melt-pool radiance temperature or 3D surface height map). Secondary high-frequency side-channel signals $Z_t \in \mathbb{R}^m$ record broadband acoustic emission (AE) and triaxial cutting/stage forces. Using truncated Karhunen-Lo\`eve basis functions $\{\psi_k(s)\}_{k=1}^M$ learned from multi-physics PDE ensembles and historical runs, we represent the latent field evolution as
+\begin{equation}
+  Y_t(s) = \mu(s; u_t) + \sum_{k=1}^M \xi_{t,k}(u_t)\,\psi_k(s) + \varepsilon_t(s), \qquad \xi_t(u) = \Phi_\theta(u)\,\beta + \delta_t(u),
+\end{equation}
+where $\Phi_\theta(u) \in \mathbb{R}^{M\times r}$ is a deep physics-conditioned feature extractor, $\beta \sim \mathcal{N}(0, K_{\text{ind}})$ carries an induced sparse Mat\'ern kernel prior [4,5], and $\delta_t(u)$ captures structured model discrepancy in a reproducing kernel Hilbert space (RKHS) [8]. Conditioned on streaming observations $D_t = \{(u_i, Y_i, Z_i)\}_{i=1}^t$, the \texttt{SIKA-GP} posterior mean and covariance at $u_{t+1}$ admit sub-millisecond evaluation:
+\begin{equation}
+  \hat{\xi}_{t+1} = \Phi_\theta(u_{t+1})\,\Sigma_t\,\Psi_t^\top V_t^{-1}\tilde{Y}_{1:t}, \qquad \operatorname{Cov}(\xi_{t+1} \mid D_t) = \Phi_\theta(u_{t+1})\,\Sigma_t\,\Phi_\theta(u_{t+1})^\top + K_\delta(u_{t+1}, u_{t+1}),
+\end{equation}
+where $\Sigma_t^{-1} = K_{\text{ind}}^{-1} + \Psi_t^\top V_t^{-1}\Psi_t$ is updated in $O(r^2)$ operations per frame without full retraining, targeting sub-5 ms edge latency.
+
+\textbf{Preliminary Studies.} Four completed team results establish immediate readiness. First, Bukkapatnam's group demonstrated powder-fed 316L DED with in-chamber hybrid end-milling and surface porosity prediction on the Optomec LENS MTS 500 [10], released a 50 fps coaxial thermal video benchmark spatially registered with SEM and Bruker ContourGT-K 3D height maps [17], and developed physics-conditioned video diffusion surrogates for precision capsule polishing [1]. Second, Tuo and collaborators developed sparse EOF expansions for Deep GPs [3] and \texttt{SIKA-GP} sparse inducing kernel approximations (ICML 2026) [5], accelerating Bayesian deep inference by over $20\times$. Third, Jin, Tuo, Bukkapatnam, and coauthors established functional GP hypothesis testing on 3D surface-finishing bearing-area curves with 388 MB of open replication data [11]. Fourth, Li, Zhang, and Tuo established minimax subdomain validation tests for physical simulators [6].
+
+\section*{D4\quad Research Aim 1: DGP-Guided Generative Surrogates and Bayesian Compression on HPRC}
+\noindent\underline{\textbf{Goal:}} Train physics-conditioned generative spatio-temporal surrogates on Texas A\&M HPRC GPU clusters and distill them into millisecond-latency Bayesian predictors with provable uniform error bounds.
+
+\noindent\underline{\textbf{Research Tasks:}}
+$\blacktriangleright$ \textit{Task 1.1: Coupled PDE-video diffusion training with Deep GP priors on HPRC ACES.} We will generate multi-resolution transient melt-pool and thermomechanical finite-element ensembles on HPRC ACES (H100 and GH200 nodes) across varying wall thicknesses, overhang angles, and scan turnarounds. Using our sparse EOF expansion of Deep GPs [3], we will structure the latent score network of a conditional video diffusion model so generated thermal trajectories respect energy balance and solid-liquid phase boundaries.
+
+$\blacktriangleright$ \textit{Task 1.2: Fast Bayesian distillation via SIKA-GP and Kernel Packets.} To eliminate iterative sampling latency during live fabrication, we will distill multi-step diffusion rollouts into a single-pass neural operator equipped with a \texttt{SIKA-GP} last-layer Gaussian process head [4,5] and structured temporal Kernel Packets [9], achieving exact $O(n)$ temporal filtering along scan tracks at 50 to 200 Hz.
+
+$\blacktriangleright$ \textit{Task 1.3: Approximation rates and misspecification robustness.} Extending uniform kriging error bounds [13] and $L_2$ calibration theory [8], we will prove non-asymptotic bounds on predictive mean error and covariance calibration when the underlying PDE simulator exhibits localized boundary-condition misspecification.
+
+\section*{D5\quad Research Aim 2: Online Spatio-Temporal Validation and Multimodal Drift Localization}
+\noindent\underline{\textbf{Goal:}} Construct real-time statistical validation monitors fusing coaxial thermal video, acoustic emission, and cutting forces to detect local twin invalidation and regime shifts with bounded false-alarm probability.
+
+\noindent\underline{\textbf{Research Tasks:}}
+$\blacktriangleright$ \textit{Task 2.1: Streaming subdomain validation on functional fields.} Extending Li, Zhang, and Tuo [6] from static observations to streaming 2D thermal and height fields, we will construct localized RKHS discrepancy statistics over critical geometric regions $\Omega_q \subset \Omega$ (thin fins, sharp corners, interlayer boundaries) that account for within-track spatial and temporal correlation.
+
+$\blacktriangleright$ \textit{Task 2.2: Multimodal change-point segmentation across AE, force, and thermal streams.} Subsurface keyhole collapse, lack-of-fusion spatter, and milling chatter produce synchronized signatures across acoustic emission (100 kHz to 1 MHz), triaxial force, and IR radiance. Combining distance-covariance cross-channel dependence [12] with sequential quasi-Newton change-point updates (\texttt{fastcpd}) [7] and time-uniform martingale thresholds, we will localize anomaly onset online while controlling familywise false alarms below $\alpha = 0.05$.
+
+$\blacktriangleright$ \textit{Task 2.3: Selective inference and sample-size calibration across builds.} Because anomalous spatial zones are identified dynamically from live thermal frames, post-selection bias can inflate false remachining interventions. Building on e-value multiple testing [16], we will derive selective error bounds over adaptively flagged regions and establish variance-component power formulas sizing the number of independent coupons and layers needed in Aim 4.
+
+\section*{D6\quad Research Aim 3: Uncertainty-Aware Interleaved Additive-Subtractive Control}
+\noindent\underline{\textbf{Goal:}} Co-optimize layer-wise laser deposition recipes and selective in-chamber CNC remachining passes under calibrated predictive uncertainty.
+
+\noindent\underline{\textbf{Research Tasks:}}
+$\blacktriangleright$ \textit{Task 3.1: Risk-constrained stochastic MPC and mid-build corrective milling.} Standard DED controllers adjust laser power alone and cannot remove geometric bulges or porous surface crusts once solidified. Using the fast Bayesian posterior (2), we formulate a hybrid receding-horizon decision rule selecting continuous recipe $u_{t+1}$ and binary milling indicator $m_{t+1} \in \{0,1\}$:
+\begin{equation}
+  \min_{u_{t+1} \in \mathcal{U},\, m_{t+1}\in\{0,1\}} \mathbb{E}_t\!\left[\|\hat{Y}_{t+1} - Y^*\|_{L_2(\Omega)}^2 + c_{\text{mill}}\,m_{t+1}\right] \quad \text{s.t.}\quad \mathbb{P}_t\!\left(\sup_{s\in\Omega_q} D_{t+1}(s) \le \tau_q\right) \ge 1 - \beta,
+\end{equation}
+where $D_{t+1}(s)$ predicts post-layer surface irregularity or subsurface pore risk and $c_{\text{mill}}$ reflects spindle tool-change and machining cycle time. When Aim 2 detects local surrogate breakdown, the controller falls back to conservative experimentally verified laser bounds and schedules a shallow corrective CNC pass.
+
+$\blacktriangleright$ \textit{Task 3.2: Active experimental design across novel part geometries.} Building on uncertainty quantification for Bayesian optimization [14] and fixed-budget multi-fidelity design [15], we will design sequential exploration policies that select informative scan-speed and milling-allowance combinations to rapidly adapt the twin to new alloys with minimal sacrificial coupons.
+
+\section*{D7\quad Research Aim 4: Physical Validation on TAMU Hybrid LENS and Precision Finishing Platforms}
+\noindent\underline{\textbf{Goal:}} Execute comprehensive physical fabrication, sensor-fusion, and destructive/non-destructive characterization campaigns in Co-PI Bukkapatnam's laboratories at Texas A\&M.
+
+\noindent\underline{\textbf{Research Tasks:}}
+$\blacktriangleright$ \textit{Task 4.1: Multi-feature hybrid builds on the Optomec LENS MTS 500 and Haas 5-axis CNC.} In the Smart Manufacturing Lab and TEES Institute for Manufacturing Systems, we will fabricate paired sibling 316L stainless steel and Inconel 625 benchmark parts featuring thin walls (0.8 to 2.5 mm), $35^\circ$ overhangs, and internal channels using powder-fed laser DED, in-chamber hybrid CNC end-milling on the LENS MTS 500, and precision multi-axis finishing on an IMS Haas 5-axis CNC mill. Years 1 and 2 evaluate Aims 1 and 2 offline on held-out tracks before closing the control loop in Year 3 across matched coupons comparing deposition-only, fixed-schedule milling, and uncertainty-triggered corrective milling. Every build logs 50 to 200 fps coaxial IR/optical video, broadband AE, accelerometer vibration, and 3-axis cutting forces via a CNIC MFS15050 dynamometer.
+
+$\blacktriangleright$ \textit{Task 4.2: Multi-scale 3D surface, microstructural, and micro-CT validation.} Between interleaved deposition and finishing stages, surface bearing-area curves and roughness topography will be measured non-destructively on a \textbf{Zygo ZeGage} and \textbf{Bruker ContourGT-K} 3D optical interferometer [11]. Reserved coupons will undergo volumetric void mapping on Texas A\&M's \textbf{Bruker SkyScan 1272 X-ray micro-CT} (resolving pores down to 5--10 $\mu$m), grain/composition imaging on a \textbf{Zeiss EVO MA10 SEM/EDS}, and local hardness mapping on a \textbf{Hysitron TI-950 nanoindenter}.
+
+$\blacktriangleright$ \textit{Task 4.3: Generalization to ultra-precision kinematic polishing and closed-loop benchmarking.} To test cross-process generality, we will also evaluate the compressed diffusion twin on Bukkapatnam's instrumented precision polishing platform [1,11]. Table~1 summarizes quantitative benchmarks across four control baselines.
+
+\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize\textbf{Table 1:} Physical experimental matrix in Co-PI Bukkapatnam's laboratories (equal machine-time and material budgets).\\[2pt]
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.50in} >{\raggedright\arraybackslash}p{2.25in} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Experimental Campaign} & \textbf{Baseline Methods Compared} & \textbf{Measured Physical Endpoints} \\
+\midrule
+Campaign 1: LENS MTS 500 thin-wall \& overhang DED & Open-loop G-code, proportional-integral pyrometer control, deterministic UNet/FNO surrogate & Coaxial melt-pool width RMSE, volumetric porosity $\%$ via SkyScan micro-CT, false-alarm rate \\
+Campaign 2: Interleaved DED + 5-axis CNC milling & Fixed-layer periodic milling, post-build-only finish machining, static kriging MPC & Final dimensional error, Zygo 3D bearing-area $S_a / S_{pk}$, total build + machining cycle time \\
+Campaign 3: Precision batch/kinematic polishing & Fixed-time recipe, scalar vibration threshold, uncompressed offline video diffusion [1] & Inference latency (ms/frame on edge GPU), scratch/pit defect count, nanometric $S_a$ uniformity \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+\section*{D8\quad Broader Impacts, Project Schedule, and Prior NSF Support}
+\noindent\textbf{Broader Impacts.} Autonomous, self-correcting hybrid manufacturing directly strengthens domestic low-volume production of aerospace, energy, and tooling components while substantially reducing scrap metal and energy waste. All \texttt{SIKA-GP}, Kernel-Packet, and \texttt{fastcpd} hybrid digital-twin modules and synchronized LENS multimodal datasets will be released open-source and deployed on Texas A\&M HPRC ACES (accessible nationwide via NSF ACCESS). Building on our April 2026 \emph{Texas Digital Twin Symposium} at Texas A\&M (75 academic and industry participants, 18 posters), we will host annual industry workshops, integrate modules into TAMU courses \texttt{DAEN 321} and \texttt{ISEN 619}, and recruit undergraduate researchers through Co-PI Bukkapatnam's NSF Cybermanufacturing REU site.
+
+\vspace{2pt}
+\noindent\begin{minipage}[t]{0.45\textwidth}
+\scriptsize\textbf{Table 2:} Three-year project schedule.\\[2pt]
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Research Aim / Task} & \textbf{Y1a} & \textbf{Y1b} & \textbf{Y2a} & \textbf{Y2b} & \textbf{Y3a} & \textbf{Y3b} \\
+\midrule
+Aim 1: HPRC DGP-diffusion \& SIKA-GP & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & & & \\
+Aim 2: Streaming validation \& \texttt{fastcpd} & & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & & \\
+Aim 3: Interleaved DED-CNC MPC & & & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & \\
+Aim 4: LENS, micro-CT \& polishing runs & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ \\
+ACCESS software \& Twin Symposium & & $\blacksquare$ & & $\blacksquare$ & & $\blacksquare$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}
+\scriptsize\textbf{Prior \& Active NSF Support:}
+\textbf{Tuo:} \emph{DMS-2312173} (\$360K, 2023--2026, \emph{Sparsely Activated Bayesian Neural Networks from Deep GPs}, producing static \texttt{SIKA-GP} [4,5] and multifidelity design [15]). That concluded award studied static vision/wireless datasets and did not address physics-conditioned PDE-video operator distillation, streaming subdomain/\texttt{fastcpd} drift detection, or closed-loop manufacturing control.
+\textbf{Bukkapatnam:} \emph{CNS-2328395} (\$3.05M, 2024--2027, FMRG \emph{Material-on-Demand Manufacturing} [10,17], with Tuo as senior personnel). That project focuses on high-entropy alloy discovery and passive porosity prediction without compressed \texttt{SIKA-GP} video distillation, selective streaming inference, or closed-loop corrective CNC remachining.
+\end{minipage}
+
+\vspace{2pt}
+\section*{References Cited}
+\begin{enumerate}[leftmargin=1.5em,itemsep=0pt,topsep=1pt,parsep=0pt]\scriptsize
+\item S.\ Galla, A.\ Hanchate, M.\ Biener, S.\ Bhandarkar, and S.\ Bukkapatnam, ``Physics-conditioned video diffusion with kinematic priors for fusion capsule polishing,'' \emph{Adv.\ Neural Inf.\ Process.\ Syst.\ (NeurIPS)}, 2026.
+\item Z.\ Li, N.\ Kovachki, K.\ Azizzadenesheli, et al., ``Fourier neural operator for parametric partial differential equations,'' \emph{ICLR}, 2021.
+\item L.\ Ding, R.\ Tuo, and S.\ Shahrampour, ``A sparse expansion for deep Gaussian processes,'' \emph{IISE Trans.}, 56(5):559--572, 2024.
+\item W.\ Zhao, H.\ Chen, T.\ Liu, R.\ Tuo, and C.\ Tian, ``From deep additive kernel learning to last-layer Bayesian neural networks via induced prior approximation,'' \emph{AISTATS (PMLR)}, pp.\ 4231--4239, 2025.
+\item W.\ Zhao, R.\ Tuo, and C.\ Tian, ``SIKA-GP: Accelerating Gaussian process inference with sparse inducing kernel approximations for Bayesian deep learning,'' \emph{ICML}, 2026.
+\item C.\ Li, X.\ Zhang, and R.\ Tuo, ``Statistical validation of physical models over global and local subdomains,'' \emph{arXiv:2604.17144}, 2026.
+\item X.\ Li and X.\ Zhang, ``\texttt{fastcpd}: Fast change point detection in R,'' \emph{J.\ Stat.\ Softw.}, 116(6):1--38, 2026.
+\item R.\ Tuo and C.\ F.\ J.\ Wu, ``Efficient calibration for imperfect computer models,'' \emph{Ann.\ Stat.}, 43(6):2331--2352, 2015.
+\item H.\ Chen, L.\ Ding, and R.\ Tuo, ``Kernel packet: Exact and scalable GP regression with Mat\'ern correlations,'' \emph{JMLR}, 23(127):1--32, 2022.
+\item A.\ Karthikeyan, H.\ Balhara, A.\ Hanchate, A.\ K.\ Lianos, and S.\ Bukkapatnam, ``In-situ surface porosity prediction in hybrid-DED process using explainable multimodal sensor fusion,'' \emph{J.\ Manuf.\ Process.}, 156:106080, 2025.
+\item S.\ Jin, R.\ Tuo, A.\ Tiwari, S.\ Bukkapatnam, et al., ``Hypothesis tests with functional data for surface quality change detection in surface finishing processes,'' \emph{IISE Trans.}, 55:752--766, 2023.
+\item S.\ Yao, X.\ Zhang, and X.\ Shao, ``Testing mutual independence in high dimension via distance covariance,'' \emph{J.\ R.\ Stat.\ Soc.\ B}, 80(3):455--480, 2018.
+\item W.\ Wang, R.\ Tuo, and C.\ F.\ J.\ Wu, ``On prediction properties of kriging: Uniform error bounds and robustness,'' \emph{JASA}, 115:920--930, 2020.
+\item R.\ Tuo and W.\ Wang, ``Uncertainty quantification for Bayesian optimization,'' \emph{AISTATS (PMLR)}, pp.\ 2862--2884, 2022.
+\item G.\ Chen and R.\ Tuo, ``Optimal design for fixed-budget multifidelity computer experiments,'' \emph{J.\ Stat.\ Plan.\ Inference}, 2025.
+\item G.\ Li and X.\ Zhang, ``Multiple testing and e-value evidence aggregation,'' \emph{Biometrika}, 112(1):asae050, 2025.
+\item A.\ Hanchate, H.\ Balhara, and S.\ Bukkapatnam, ``Multimodal thermal, SEM, and 3D profilometry dataset on Optomec LENS MTS 500,'' \emph{Zenodo / arXiv:2607.07965}, 2026.
+\end{enumerate}
+
+\end{document}

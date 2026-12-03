@@ -1,16 +1,19 @@
-# NSF AMDO Proposal Briefing & Evidence Library
+# NSF AMDO Proposal Briefing, Dr. Rui Tuo Top-20 Portfolio & Evidence Library
 
 > Three-layer faculty proposal briefing and primary-source evidence library for NSF 26-515 (CMMI AMDO) at Texas A&M University. Paths resolve relative to this file.
 
-## Layer 1: Candidate Proposals (4-Page D1–D9 Drafts & LaTeX)
+## Layer 1: Flagship NSF 26-515 AMDO Candidates (4-Page D1-D8 Drafts & LaTeX)
 
-- [Candidate A (Recommended Lead): Locally Trustworthy Multi-Fidelity Digital Twins](digital-twin-qualification.html) · [4-Page PDF](downloads/digital-twin-qualification.pdf) · [LaTeX](downloads/digital-twin-qualification.tex)
-- [1-Page NSF Project Summary for Program Director Inquiry](amdo-project-summary.html) · [1-Page PDF](downloads/amdo-project-summary.pdf) · [LaTeX](downloads/amdo-project-summary.tex)
-- [Candidate B (Operations Alternative): Self-Compensating Manufacturing Systems](compensated-manufacturing.html) · [4-Page PDF](downloads/compensated-manufacturing.pdf) · [LaTeX](downloads/compensated-manufacturing.tex)
+- [Candidate A (Recommended Lead): Generative Spatio-Temporal Digital Twins for Closed-Loop Hybrid Manufacturing](generative-hybrid-twins.html) · [4-Page PDF](downloads/generative-hybrid-twins.pdf) · [LaTeX](downloads/generative-hybrid-twins.tex) · [1-Page Summary PDF](downloads/summary-generative-twins.pdf) · [1-Page Web Summary](summary-generative-twins.html)
+- [Candidate B (Cybermanufacturing Alternative): Cyber-Resilient and Privacy-Preserving Digital Twins](cyber-resilient-twins.html) · [4-Page PDF](downloads/cyber-resilient-twins.pdf) · [LaTeX](downloads/cyber-resilient-twins.tex) · [1-Page Summary PDF](downloads/summary-cyber-twins.pdf) · [1-Page Web Summary](summary-cyber-twins.html)
 
-## Layer 2: Selection Rationale & Competitive Advantages
+## Multi-Agency Portfolio for Dr. Rui Tuo (Top 20 from 100 Cross-Validated Concepts)
 
-- [Why These Two Candidates? First-Principles Funnel & Active NSF Comparator Matrix](why-these-two.html)
+- [Cross-Validated Top 20 Proposals & 100-Concept Explorer](tuo-portfolio.html) · [Top-20 Report Markdown](downloads/tuo-top-20-report.md) · [All 100 Audited JSON](downloads/tuo-portfolio-validated.json)
+
+## Layer 2: Selection Rationale & Lab Plan with Prof. Satish Bukkapatnam
+
+- [Why These Two & Satish Bukkapatnam Experimental Discussion Guide](why-these-two.html)
 
 ## Layer 3: Collected Evidence Library
 

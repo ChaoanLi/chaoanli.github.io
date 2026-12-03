@@ -1,6 +1,6 @@
 # NSF AMDO Evidence Library
 
-Edition: 2026-11-28
+Edition: 2026-12-03
 
 Three-layer faculty proposal briefing and primary-source evidence library for NSF 26-515 (CMMI AMDO) at Texas A&M University.
 
@@ -126,7 +126,7 @@ Follow a workpiece through two stages to final inspection, recording material lo
 - Wisconsin award 2323082 — https://api.nsf.gov/services/v1/awards/2323082.json
 - Rutgers award 2323083 — https://api.nsf.gov/services/v1/awards/2323083.json
 - Iowa award 2323084 — https://api.nsf.gov/services/v1/awards/2323084.json
-- NIST-hosted CCAM digital-thread roadmap — https://doi.org/10.6028/NIST.GCR.24-057
+- Digital manufacturing cybersecurity survey (Proc. IEEE) — https://doi.org/10.1109/JPROC.2020.3032074
 
 Question for discussion: Starting from these three records, count the collaboration and reconcile the obligated funding. Then describe a data trace and a counterexample that distinguish upstream maintenance from downstream compensation. Separate verified facts from the open decision.
 
@@ -179,7 +179,7 @@ Give a simple inventory threshold or rerouting rule the same information and lea
 - Disruption propagation, NSF 2548575 — https://api.nsf.gov/services/v1/awards/2548575.json
 - Network reconfiguration, NSF 2609644 — https://api.nsf.gov/services/v1/awards/2609644.json
 - U.S. Census restricted economic microdata — https://www.census.gov/topics/research/guidance/restricted-use-microdata/economic-data.html
-- CCAM roadmap — https://doi.org/10.6028/NIST.GCR.24-057
+- AM supply-chain cyber-physical risks (IEEE Access) — https://doi.org/10.1109/ACCESS.2020.2978815
 
 Question for discussion: Choose one disruption. Make a timeline of what the planner knew before each action, identify the independent event, and test whether a simple threshold policy had access to the same information.
 
@@ -698,43 +698,43 @@ Original source: https://www.ozalpozer.com/pdf/OzerCVonline.pdf
 
 ---
 
-# NIST AM-Bench 2018 | IN625 single tracks on two machines
+# Texas A&M HPRC | ACES composable GH200 & H100 cluster
 
-The experiment compared three nominal single-track conditions on two machines. At the fastest condition mean widths were 106 and 100 micrometers, while mean depths were 30 and 60 micrometers.
+NSF-funded composable accelerator platform at Texas A&M featuring NVIDIA GH200 Grace Hopper Superchips, H100 GPUs, PCIe composable fabrics, and 400 Gbps NDR InfiniBand.
 
-Evidence limit: Actual power, beam size, atmosphere and thermal imaging differed. A machine effect cannot be isolated by treating the two processes as identical.
+Evidence limit: Cluster allocations follow Texas A&M HPRC and NSF ACCESS review procedures; edge machine-tool inference still requires local deterministic latency budgets.
 
-Original source: https://www.nist.gov/ambench/amb2018-02-description
-
----
-
-# NIST AM-Bench 2022 | IN718 track cross-sections
-
-The cross-section table comprises seven settings, three tracks per setting and two cuts per track, all on one plate. Its 42 measurements retain the track-level grouping.
-
-Evidence limit: Two cuts from one track are subsamples. This plate cannot independently validate build-to-build variability or performance across a continuous design space.
-
-Original source: https://doi.org/10.18434/mds2-2718
+Original source: https://hprc.tamu.edu/kb/User-Guides/ACES/
 
 ---
 
-# NIST | Smart Manufacturing Systems Test Bed
+# NSF 26-023 | Dear Colleague Letter: AI-Enabled Scientific Discovery (Genesis Mission)
 
-The technical report documents how a physical manufacturing test bed collects and exposes machine and production data. It can help specify the event identifiers and timestamps needed for a research question.
+Invites foundational AI and scientific surrogate proposals submitted through participating NSF core programs with access to national high-performance computing resources.
 
-Evidence limit: An acquisition architecture alone does not guarantee linked part identities, maintenance actions or independent quality measurements.
+Evidence limit: A Dear Colleague Letter is not a standalone funding pot; proposals must satisfy all scope and formatting rules of the target parent solicitation.
 
-Original source: https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.200-2.pdf
+Original source: https://www.nsf.gov/funding/information/dcl-unleashing-new-age-ai-enabled-scientific-discovery-through
 
 ---
 
-# CCAM and NIST | Digital thread roadmap
+# Gupta, Tiwari, Bukkapatnam & Karri | Additive manufacturing supply-chain cybersecurity
 
-The roadmap documents industry input about exchanging and reusing information throughout manufacturing, including barriers to adoption and opportunities for research.
+Catalogs attack vectors across CAD, STL, G-code, controller firmware, and feedstock in networked additive manufacturing systems, demonstrating how physical side channels reflect hidden tampering.
 
-Evidence limit: A named industry need supplies motivation. Access to a supplier network or its transaction-level data requires separate evidence.
+Evidence limit: Taxonomy and attack demonstrations establish threat realism; sequential false-alarm bounds require explicit statistical change-point guarantees.
 
-Original source: https://doi.org/10.6028/NIST.GCR.24-057
+Original source: https://doi.org/10.1109/ACCESS.2020.2978815
+
+---
+
+# Mahesh, Tiwari, Bukkapatnam, Karri et al. | Cybersecurity of digital manufacturing
+
+Proceedings of the IEEE survey linking distributed CNC/hybrid manufacturing workflows, intellectual-property inversion threats, and physical-sensor intrusion detection.
+
+Evidence limit: Cross-organization privacy and live sabotage attribution require quantitative surrogate-release bounds and matched forensic ground truth.
+
+Original source: https://doi.org/10.1109/JPROC.2020.3032074
 
 ---
 
@@ -838,23 +838,53 @@ Original source: https://doi.org/10.1093/biomet/asaf012
 
 ---
 
-# Hanchate, Bukkapatnam et al. | Optomec LENS coaxial melt-pool and CNC digital twin validation
+# Hanchate, Balhara & Bukkapatnam | Multimodal thermal, SEM & 3D profilometry on LENS MTS 500
 
-Documents Texas A&M's Optomec LENS MTS 500 coaxial thermal imaging, hybrid machining registration, and machine-tool digital twin experiments.
+Documents Texas A&M's Optomec LENS MTS 500 50 fps coaxial thermal imaging, SEM imaging, and Bruker ContourGT-K 3D optical profilometry registration.
 
-Evidence limit: Multi-feature qualification and closed-loop endurance runs require dedicated build campaigns matched to the chosen alloy and geometry.
+Evidence limit: Laser-remelt benchmark tracks support initial surrogate training; multi-feature powder-fed builds and closed-loop CNC remachining require dedicated campaigns.
 
-Original source: https://ssrn.com/abstract=7243783
+Original source: https://arxiv.org/abs/2607.07965
 
 ---
 
-# NISTIR 8620 | VVUQ framework for manufacturing digital twins
+# Karthikeyan, Balhara, Nakkina & Bukkapatnam | DED SS316L porosity with hybrid end-milling
 
-The July 2026 NIST report identifies missing local validation standards, domain-of-validity tracking, and multi-source uncertainty propagation as core barriers to industrial digital twins.
+Demonstrates powder-fed 316L stainless steel directed energy deposition followed by in-chamber hybrid end-milling and surface porosity characterization on the Optomec LENS MTS 500.
 
-Evidence limit: The framework defines validation requirements and gaps rather than closed-form statistical stopping or borrowing algorithms.
+Evidence limit: Establishes hybrid DED-plus-milling feasibility at Texas A&M; active layer-by-layer closed-loop remachining policies remain new research.
 
-Original source: https://www.nist.gov/publications/verification-validation-and-uncertainty-quantification-manufacturing-digital-twins
+Original source: https://arxiv.org/abs/2304.08658
+
+---
+
+# Zhao, Tuo & Tian | SIKA-GP sparse inducing kernel approximations (ICML 2026)
+
+Introduces sparse inducing kernel approximations for last-layer Bayesian deep learning, accelerating predictive mean and covariance evaluation by more than 20x.
+
+Evidence limit: Extending SIKA-GP from static benchmarks to physics-conditioned spatio-temporal fields and millisecond machine control is an open research task.
+
+Original source: https://proceedings.mlr.press/v306/zhao26at.html
+
+---
+
+# Tuo, Chen & Bhattacharya | Privacy-aware Gaussian process regression (Technometrics 2026)
+
+Formulates semidefinite and subspace-projection mechanisms that bound posterior variance reduction at confidential inputs while preserving predictive accuracy over public query regions.
+
+Evidence limit: Single-output static GP privacy must be generalized to multi-output spatio-temporal twins and sequential adaptive queries.
+
+Original source: https://doi.org/10.1080/00401706.2025.2580637
+
+---
+
+# Hanchate, Tiwari & Bukkapatnam | Machine-controller G-code digital twin
+
+Builds a digital twin of machine-controller G-code execution linking programmed toolpaths to physical machine trajectories.
+
+Evidence limit: Provides the controller-level anchor needed for automated mid-layer quarantine and corrective CNC toolpath scheduling.
+
+Original source: https://doi.org/10.1016/j.mfglet.2024.09.088
 
 ---
 

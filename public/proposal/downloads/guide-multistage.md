@@ -16,9 +16,9 @@ Follow a workpiece through two stages to final inspection, recording material lo
 
 ## Primary sources and references
 
-- Wisconsin award 2323082 — https://api.nsf.gov/services/v1/awards/2323082.json
-- Rutgers award 2323083 — https://api.nsf.gov/services/v1/awards/2323083.json
-- Iowa award 2323084 — https://api.nsf.gov/services/v1/awards/2323084.json
-- Digital manufacturing cybersecurity survey (Proc. IEEE) — https://doi.org/10.1109/JPROC.2020.3032074
+- Wisconsin award 2323082 : https://api.nsf.gov/services/v1/awards/2323082.json
+- Rutgers award 2323083 : https://api.nsf.gov/services/v1/awards/2323083.json
+- Iowa award 2323084 : https://api.nsf.gov/services/v1/awards/2323084.json
+- Digital manufacturing cybersecurity survey (Proc. IEEE) : https://doi.org/10.1109/JPROC.2020.3032074
 
 Question for discussion: Starting from these three records, count the collaboration and reconcile the obligated funding. Then describe a data trace and a counterexample that distinguish upstream maintenance from downstream compensation. Separate verified facts from the open decision.

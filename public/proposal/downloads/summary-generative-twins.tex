@@ -1,34 +1,33 @@
-% Compile with pdflatex. Exact 1-page NSF 26-515 Project Summary.
+% Compile with pdflatex. 1-page internal NSF Project Summary; reflow to >=1.0in margins for Research.gov upload.
 \documentclass[10pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
 \usepackage[margin=0.80in]{geometry}
 \usepackage[compact]{titlesec}
 \titleformat{\section}{\normalfont\normalsize\bfseries}{}{0pt}{}
-\titlespacing*{\section}{0pt}{0.75em}{0.25em}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{0.28em}
+\titlespacing*{\section}{0pt}{0.72em}{0.24em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0.26em}
 \pagestyle{empty}
 
 \begin{document}
 
 \begin{center}
 {\large\textbf{NSF Project Summary}}\\[3pt]
-{\normalsize\textbf{Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing}}\\[2pt]
+{\normalsize\textbf{Genesis Mission: Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing}}\\[2pt]
 {\footnotesize Target Program: NSF 26-515 (CMMI AMDO) \& DCL 26-023 (Genesis Mission) \quad|\quad PIs: R.\ Tuo, S.\ Bukkapatnam, X.\ Zhang (TAMU)}
 \end{center}
 \vspace{-4pt}\hrule\vspace{6pt}
 
 \section*{Overview}
-\noindent Hybrid additive-subtractive manufacturing combines laser directed energy deposition (DED) and multi-axis computer numerical control (CNC) machining inside one chamber to fabricate complex internal passages, graded interfaces, and precision functional surfaces. Autonomous hybrid control requires a digital twin capable of predicting transient melt-pool temperature fields, solidification porosity, and machined surface topography within milliseconds between layers. While modern generative video diffusion models and neural operators synthesize realistic spatio-temporal fields offline, they require seconds of iterative denoising per frame on graphics processing units (GPUs), lack calibrated predictive covariance, and carry no online statistical monitor to detect when evolving thermal or tool conditions invalidate the learned prior.
-
-This project establishes the mathematical, computational, and experimental foundations for real-time, uncertainty-quantified generative digital twins in closed-loop hybrid manufacturing through four integrated aims: (Aim 1) Deep Gaussian Process (DGP) prior construction and Sparse Inducing Kernel Approximation (\texttt{SIKA-GP}) distillation of physics-conditioned diffusion surrogates on Texas A\&M High Performance Research Computing (HPRC) GPU clusters, (Aim 2) online regional functional validation and multivariate change-point localization across streaming coaxial thermal video, acoustic emission, and cutting-force channels, (Aim 3) risk-constrained stochastic model predictive control coordinating laser energy modulation with selective in-chamber CNC remachining, and (Aim 4) physical fabrication, precision polishing, 3D white-light interferometry, and X-ray micro-computed tomography (micro-CT) validation in Texas A\&M's Smart Manufacturing Lab and Institute for Manufacturing Systems.
+\noindent When building an Inconel 625 or 316L stainless steel part with 1 mm thin walls, $30^\circ$--$35^\circ$ inclinations, and internal channels inside a hybrid laser directed energy deposition (DED) and 3-axis CNC end-milling chamber, reduced heat conduction along thin features causes melt-pool widening, 50--200 $\mu$m lack-of-fusion or turnaround pores, and raised bead slumping within tens of milliseconds. Once later layers cover an affected zone, subsurface voids cannot be reached by cutting tools, whereas pausing for cooldown, datum probing, and skim milling after every layer substantially increases machine time and tool wear. This project determines when in-situ measurements from an active layer justify modulating analog laser power, holding for on-machine optical height inspection, or executing a corrective 3-axis skim cut, and tests whether uncertainty-guided decisions improve final dimensional conformance at matched machine time. Building on our 316L hybrid DED-milling sensor platform, offline surface-finishing video diffusion, and induced sparse Gaussian process heads, we link offline multi-GPU training on Texas A\&M High Performance Research Computing (HPRC ACES) clusters with live two-timescale hybrid machine control.
 
 \section*{Intellectual Merit}
-\noindent The project advances foundational science across probabilistic machine learning, statistical inference, and advanced manufacturing. First, by linking Empirical Orthogonal Function expansions of Deep Gaussian Processes with score-based diffusion training and \texttt{SIKA-GP} last-layer Bayesian compression, we replace slow iterative generative sampling with single-pass field predictors that evaluate closed-form posterior means and covariances in sub-milliseconds with provable uniform error bounds. Second, we extend static subdomain simulator validation and sequential quasi-Newton change-point segmentation (\texttt{fastcpd}) to high-rate correlated video and acoustic streams, controlling familywise false-intervention probabilities under dynamic region selection. Third, we formulate and physically validate a two-timescale hybrid controller on an instrumented Optomec LENS MTS 500 system that uses calibrated subsurface and surface uncertainty maps to mill away emerging defects prior to sealing subsequent layers.
+\noindent The research advances probabilistic machine learning, sequential engineering statistics, and hybrid manufacturing across four aims. First, we bound the field forecast error and interval calibration gap incurred when distilling multi-step, PDE-conditioned diffusion teachers into a single-pass state-conditioned operator with low-rank Bayesian spatial covariance running in under 5 ms per GPU pass. Second, moving beyond offline i.i.d.\ equality tests, we construct predictable time-uniform confidence sequences for area-normalized root-mean-square bias under state-dependent control actions: an upper bound below engineering tolerance authorizes continued deposition, a lower bound above tolerance flags excess error, and an interval straddling tolerance triggers optical height inspection, while cross-sensor change detectors test whether acoustic and force channels reduce false holds after surface finish changes. Third, we formulate a constrained two-timescale policy coupling intra-track analog laser modulation with feasible inter-layer 3-axis skim cuts (accounting for $<220^\circ$C substrate cooldown, Z-datum thermal contraction, and stock allowance) and evaluate it on $N = 36$ build-day- and lot-blocked sibling coupons against fixed-interval milling at matched machine time using blinded 3D interferometry, thin-section X-ray micro-CT, and serial metallography.
 
 \section*{Broader Impacts}
-\noindent Self-correcting hybrid manufacturing reduces material scrap, energy consumption, and lead times for domestic aerospace, energy, and tooling production. All GPU-accelerated \texttt{SIKA-GP}, Kernel-Packet, and \texttt{fastcpd} software modules and synchronized multimodal hybrid manufacturing datasets will be released open-source and deployed on Texas A\&M's HPRC ACES composable accelerator system for nationwide access via NSF ACCESS. Research outcomes will anchor annual industry workshops at the \emph{Texas Digital Twin Symposium} at Texas A\&M, enrich graduate and undergraduate courses (\texttt{DAEN 321} and \texttt{ISEN 619}), and provide hands-on cyber-physical manufacturing research experiences for undergraduate students through Texas A\&M's NSF Cybermanufacturing REU site.
+\noindent Self-correcting hybrid manufacturing reduces superalloy scrap, cutting-tool wear, and lead times for low-volume domestic aerospace and energy components. Open-source software and registered sibling-build thermal, acoustic, force, and inspection datasets will be published on Zenodo and GitHub, paired with containerized workflows on Texas A\&M HPRC ACES for researchers holding NSF ACCESS allocations. At Texas A\&M's annual \emph{Texas Digital Twin Symposium}, in courses \texttt{DAEN 321} and \texttt{ISEN 619}, and in Texas A\&M's NSF Cybermanufacturing REU site, participants will use blinded build records to choose continue, inspect, or mill, and we will evaluate their decision accuracy against registered physical inspection results alongside external dataset and workflow adoption.
 
 \end{document}

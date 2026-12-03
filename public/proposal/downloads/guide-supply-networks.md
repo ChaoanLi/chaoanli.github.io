@@ -16,9 +16,9 @@ Give a simple inventory threshold or rerouting rule the same information and lea
 
 ## Primary sources and references
 
-- Disruption propagation, NSF 2548575 — https://api.nsf.gov/services/v1/awards/2548575.json
-- Network reconfiguration, NSF 2609644 — https://api.nsf.gov/services/v1/awards/2609644.json
-- U.S. Census restricted economic microdata — https://www.census.gov/topics/research/guidance/restricted-use-microdata/economic-data.html
-- AM supply-chain cyber-physical risks (IEEE Access) — https://doi.org/10.1109/ACCESS.2020.2978815
+- Disruption propagation, NSF 2548575 : https://api.nsf.gov/services/v1/awards/2548575.json
+- Network reconfiguration, NSF 2609644 : https://api.nsf.gov/services/v1/awards/2609644.json
+- U.S. Census restricted economic microdata : https://www.census.gov/topics/research/guidance/restricted-use-microdata/economic-data.html
+- AM supply-chain cyber-physical risks (IEEE Access) : https://doi.org/10.1109/ACCESS.2020.2978815
 
 Question for discussion: Choose one disruption. Make a timeline of what the planner knew before each action, identify the independent event, and test whether a simple threshold policy had access to the same information.

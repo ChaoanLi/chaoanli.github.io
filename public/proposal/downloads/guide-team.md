@@ -16,10 +16,10 @@ A process investigator can specify a physical outcome and its measurement units.
 
 ## Primary sources and references
 
-- Yang et al., multistage assembly line — https://doi.org/10.1080/0951192X.2012.719085
-- Jin et al., surface finishing study — https://doi.org/10.1080/24725854.2022.2113481
-- Prakash et al., wind-turbine curve comparison — https://doi.org/10.1080/00401706.2021.1905073
-- Li and Zhang, fastcpd and replication files — https://www.jstatsoft.org/article/view/v116i06
-- Li, Zhang and Tuo, model-validation preprint — https://arxiv.org/abs/2604.17144
+- Yang et al., multistage assembly line : https://doi.org/10.1080/0951192X.2012.719085
+- Jin et al., surface finishing study : https://doi.org/10.1080/24725854.2022.2113481
+- Prakash et al., wind-turbine curve comparison : https://doi.org/10.1080/00401706.2021.1905073
+- Li and Zhang, fastcpd and replication files : https://www.jstatsoft.org/article/view/v116i06
+- Li, Zhang and Tuo, model-validation preprint : https://arxiv.org/abs/2604.17144
 
 Question for discussion: Identify one result each group has already demonstrated, a specific artifact another group could use and a resource or permission that still requires confirmation. Link each historical claim to its paper.

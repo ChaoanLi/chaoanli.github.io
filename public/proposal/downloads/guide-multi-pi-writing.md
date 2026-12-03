@@ -16,10 +16,10 @@ NSF’s Project Summary uses Overview, Intellectual Merit and Broader Impacts un
 
 ## Primary sources and references
 
-- Authors’ openly deposited proposal — https://doi.org/10.5281/zenodo.3460972
-- Colorado award 1924636 — https://api.nsf.gov/services/v1/awards/1924636.json
-- Oregon State award 1924658 — https://api.nsf.gov/services/v1/awards/1924658.json
-- NSF PAPPG, proposal preparation — https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation
-- Current PAPPG and supplements — https://www.nsf.gov/policies/pappg
+- Authors’ openly deposited proposal : https://doi.org/10.5281/zenodo.3460972
+- Colorado award 1924636 : https://api.nsf.gov/services/v1/awards/1924636.json
+- Oregon State award 1924658 : https://api.nsf.gov/services/v1/awards/1924658.json
+- NSF PAPPG, proposal preparation : https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation
+- Current PAPPG and supplements : https://www.nsf.gov/policies/pappg
 
 Question for discussion: Build a handoff table from the public example: deliverable, sending and receiving group, acceptance test, resource, time dependency and consequence of delay. Mark which entries come from the authors and which are your suggestions.

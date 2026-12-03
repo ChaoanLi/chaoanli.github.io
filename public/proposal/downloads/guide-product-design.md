@@ -16,8 +16,8 @@ Name a material, component or performance feature that a designer can actually c
 
 ## Primary sources and references
 
-- Lifecycle inventory and acquisition, NSF 2412472 — https://api.nsf.gov/services/v1/awards/2412472.json
-- Competitive design teams, NSF 2419423 — https://api.nsf.gov/services/v1/awards/2419423.json
-- Two-stage automotive choice study — https://doi.org/10.1007/s11067-021-09526-9
+- Lifecycle inventory and acquisition, NSF 2412472 : https://api.nsf.gov/services/v1/awards/2412472.json
+- Competitive design teams, NSF 2419423 : https://api.nsf.gov/services/v1/awards/2419423.json
+- Two-stage automotive choice study : https://doi.org/10.1007/s11067-021-09526-9
 
 Question for discussion: Compare two feasible designs. Identify the single missing attribute most likely to reverse their ordering and give a counterexample. State whether the available evidence measures technical performance, user preference or both.

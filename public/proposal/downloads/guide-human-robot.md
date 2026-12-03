@@ -16,8 +16,8 @@ Compare against the existing assignment rule on the same task mix. Where people 
 
 ## Primary sources and references
 
-- Human–robot teams, NSF 2338767 — https://api.nsf.gov/services/v1/awards/2338767.json
-- Robot perception, journal article — https://doi.org/10.1109/TASE.2025.3565191
-- HA4M dataset and annotations — https://doi.org/10.1038/s41597-022-01843-z
+- Human–robot teams, NSF 2338767 : https://api.nsf.gov/services/v1/awards/2338767.json
+- Robot perception, journal article : https://doi.org/10.1109/TASE.2025.3565191
+- HA4M dataset and annotations : https://doi.org/10.1038/s41597-022-01843-z
 
 Question for discussion: Compare an action recognizer and a task-allocation policy. For each, identify an independent test unit, a baseline and an outcome. Which observations in HA4M support each comparison?

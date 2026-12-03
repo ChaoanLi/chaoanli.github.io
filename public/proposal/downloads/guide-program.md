@@ -16,8 +16,8 @@ At 08:47–09:20 in the September 2026 CMMI webinar, NSF identifies Advanced Man
 
 ## Primary sources and references
 
-- AMDO program description — https://www.nsf.gov/funding/opportunities/amdo-advanced-manufacturing-design-operations
-- NSF 26-515, Sections II, III and V — https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation
-- CMMI webinar and recording — https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/updates/121088
+- AMDO program description : https://www.nsf.gov/funding/opportunities/amdo-advanced-manufacturing-design-operations
+- NSF 26-515, Sections II, III and V : https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation
+- CMMI webinar and recording : https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/updates/121088
 
 Question for discussion: Read the current call and one neighboring predecessor award. Identify the decision maker, the unknown relationship and a result that would matter to a second user. Quote the section that supports program fit.

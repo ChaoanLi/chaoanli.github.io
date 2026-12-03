@@ -1,27 +1,31 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Why These Two &amp; Lab Plan · NSF AMDO Proposal Briefing</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="library.css"></head><body><a href="#content" class="skip-link">Skip to content</a><header class="mast"><div class="shell mast-inner"><a class="brand" href="index.html">AMDO <span>Proposal Briefing</span></a><nav aria-label="Main"><a href="index.html">AMDO Candidates</a><a href="why-these-two.html" aria-current="page">Why These Two</a><a href="tuo-portfolio.html">Dr. Tuo Top 20</a><a href="collections.html">Evidence Library</a><a href="sources.html">Source Index</a><a href="awards.html">1,655 Awards</a></nav></div></header><div id="content"><main class="shell article">
   <p class="back"><a href="index.html">&larr; Back to Proposal Candidates</a></p>
   <div class="page-intro">
-    <p class="kicker">Layer 2 &middot; Selection Rationale &amp; Faculty Discussion Guide</p>
+    <p class="kicker">Layer 2 &middot; First-Principles Rationale &amp; Faculty Discussion Guide</p>
     <h1>Why These Two Proposals &amp; Experimental Plan with Prof. Bukkapatnam</h1>
-    <p class="lede">How we designed both flagship candidates for foundational NSF discovery, anchored them on Texas A&amp;M HPRC supercomputing and Prof. Satish Bukkapatnam's laboratory platforms, and separated them cleanly from active NSF grants.</p>
+    <p class="lede">How both flagship candidates connect concrete shop-floor manufacturing decisions to new mathematical theory, align with funded NSF exemplars, and map directly onto Texas A&amp;M HPRC supercomputing and Prof. Satish Bukkapatnam's laboratory platforms.</p>
+  </div>
+
+  <div class="actions" style="display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.4rem">
+    <a class="btn-outline" download href="downloads/grant-writing-workflow.md">Download First-Principles Grant Workflow Notes (Markdown) &darr;</a>
   </div>
 
   <div class="prose" style="max-width:64rem">
     <section id="nsf-positioning">
-      <h2>1. Positioning for Foundational NSF Discovery</h2>
-      <p>NSF <code>26-515</code> (CMMI Advanced Manufacturing, Design, and Operations) acts as an early-stage scientific discovery funder. Panels reward proposals that open a genuinely new capability at the intersection of mathematical/computational methodology and physical manufacturing mechanics, distinct from incremental standardization or compliance testing of mature workflows.</p>
+      <h2>1. First-Principles Narrative &amp; Published-Method Demarcation</h2>
+      <p>Benchmarked against funded NSF collaborative exemplars (<em>Hamlington et al., OCE-1924636</em>; <em>Guo, IIS-1845900</em>) and classic science-writing principles (<em>Schimel's OCAR structure</em>; <em>Friedland, Folt &amp; Mercer</em>), NSF panels reward proposals that lead with a concrete physical decision, state falsifiable questions with explicit scope conditions, and draw a transparent boundary between published tools being reused and new results charged to the grant:</p>
       <ul>
-        <li><strong>Frontier AI + HPRC Compute Grounded in Published Team Theory:</strong> Both proposals leverage Texas A&amp;M's NSF-funded <strong>HPRC ACES</strong> composable accelerator cluster (NVIDIA GH200 Grace Hopper Superchips and H100 GPUs over 400 Gbps NDR InfiniBand) alongside Dr. Tuo's newest peer-reviewed breakthroughs: <code>SIKA-GP</code> sparse inducing kernel approximations (<em>ICML 2026</em>), sparse Deep GP EOFs (<em>IISE Trans. 2024</em>), <em>O(n)</em> <code>Kernel Packets</code> (<em>JMLR 2022</em>), and inferential-privacy GP regression (<em>Technometrics 2026</em>).</li>
-        <li><strong>High Task Density &amp; Concrete Deliverables:</strong> Each 4-page draft is structured into <strong>4 Research Aims and 11 concrete tasks</strong> spanning offline HPRC algorithm development, mathematical error/leakage theorems, online streaming monitors (<code>fastcpd</code> + subdomain RKHS statistics), and multi-stage physical validation campaigns.</li>
+        <li><strong>Decision-First Framing:</strong> Candidate A centers on one irreversible hybrid manufacturing decision: when active-layer measurements justify continuing deposition, holding for optical height inspection, or executing a 3-axis skim cut at matched machine time. Candidate B centers on one cross-shop workflow: refreshing a near-net DED preform-to-CNC-finisher surrogate across <em>T</em> batches without breaching a protected response floor, paired with phase-separated shop-floor integrity holds.</li>
+        <li><strong>Published Reuse vs. Newly Funded Science:</strong> Already-completed team results, including i.i.d. prespecified-subdomain equality testing (<code>FMMT</code>, <em>Li, Zhang &amp; Tuo, arXiv:2604.17144v2</em>), static <code>SIKA-GP</code> heads (<em>ICML 2026</em>), single-release scalar GP privacy (<em>Bhattacharya, Chen &amp; Tuo, Technometrics 2025</em>), offline capsule-polishing diffusion (<em>Galla et al., NeurIPS 2026</em>), and offline <code>fastcpd</code> segmentation (<em>JSS 2026</em>), are cited strictly in <code>D3</code> as reused foundations or historical labeling tools, never re-proposed as research tasks.</li>
       </ul>
     </section>
 
     <section id="satish-synergy">
       <h2>2. Discussion Guide &amp; Hardware Plan for Meeting with Prof. Satish Bukkapatnam</h2>
-      <p>Theoretical derivations and HPRC GPU compute are inexpensive compared with physical metal builds, cutting tools, sensor instrumentation, and 3D/volumetric characterization. Both candidates therefore place Prof. Bukkapatnam's group at the center of Aims 3 and 4, justified directly by his recent publications and laboratory assets:</p>
+      <p>Physical metal builds, cutting tools, sensor commissioning, and blinded 3D/volumetric forensics carry the primary experimental cost and scientific proof in both candidates. Aims 3 and 4 are tailored to the exact capabilities, controller interfaces, and physical limits of Prof. Bukkapatnam's Smart Manufacturing Lab and TEES IMS:</p>
       <div class="template-table">
         <table>
-          <caption>Alignment between Prof. Bukkapatnam's published capabilities, laboratory hardware, and proposed experimental tasks.</caption>
+          <caption>Alignment between Prof. Bukkapatnam's published capabilities, laboratory hardware physics, and proposed campaigns.</caption>
           <thead>
             <tr>
               <th>Laboratory Asset / Prior Work</th>
@@ -31,24 +35,24 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Optomec LENS MTS 500 &amp; Haas 5-Axis CNC</strong><br><small>Powder-fed laser DED + hybrid CNC mill (<em>Karthikeyan et al., 2025</em>; <em>Hanchate et al., 2026</em>)</small></td>
-              <td>Paired sibling 316L &amp; IN625 builds (thin walls, 35&deg; overhangs, internal passages) comparing open-loop DED, periodic milling, and uncertainty-triggered mid-build CNC remachining.</td>
-              <td>Controlled red-team G-code void-injection (micro-dwell / scan-gap perturbations) and mid-layer CNC quarantine remediation, plus OEM/supplier two-machine sharing across LENS MTS 500 and Haas 5-axis CNC.</td>
+              <td><strong>Optomec LENS MTS 500 (3-Axis DED-Mill) &amp; IMS Haas 5-Axis CNC</strong><br><small>Powder-fed 316L DED + end-milling (<em>Karthikeyan et al., 2025</em>); Langmuir MR-1 CNC</small></td>
+              <td>Year-1b interface pilot + <em>N</em> = 36 day/lot-blocked 316L &amp; IN625 sibling builds (0-10 V analog intra-track laser control + Sinumerik 828D inter-layer 3-axis skim cuts), followed by datum-transferred Haas 5-axis finishing.</td>
+              <td>LENS MTS 500 produces near-net preforms and refreshes enclave surrogates consumed by IMS's standalone Haas 5-axis CNC / Langmuir MR-1 finisher, plus <em>N</em> = 32 blinded nominal-vs.-anomalous coupons.</td>
             </tr>
             <tr>
-              <td><strong>Multimodal Machine Sensing</strong><br><small>50-200 fps coaxial IR/optical video, broadband AE, 3-axis CNIC MFS15050 dynamometer, wireless MEMS</small></td>
-              <td>Provides high-rate training videos for HPRC diffusion distillation and live streaming telemetry for Aim 2 regional RKHS + <code>fastcpd</code> drift detection.</td>
-              <td>Provides coupled thermodynamic-mechanical side channels (AE + 3-axis CNIC MFS15050 force + IR) and matched-filter echoes of ±1% spindle/laser physical watermarks.</td>
+              <td><strong>Phase-Matched Sensing &amp; Cooldown Physics</strong><br><small>50-100 fps Stratonics ThermaViz IR, 1024 Hz substrate TC, AE, CNIC MFS15050 3-axis force</small></td>
+              <td>Uses 1024 Hz substrate thermocouple / off-axis LWIR (below ThermaViz's ~1000&deg;C silicon floor) for &lt;220&deg;C cooldown checks and on-machine Z-probing (&Delta;Z &approx; 60-90 &mu;m) prior to 75-150 &mu;m skim cuts.</td>
+              <td>Separates non-contact DED thermo-acoustics (IR &harr; AE with kHz laser micro-dither) from contact CNC mechanics (CNIC MFS15050 force &harr; 10 kHz vibration &harr; AE with 1-5 Hz spindle tooth-passing phase dither).</td>
             </tr>
             <tr>
-              <td><strong>Ultra-Precision Polishing &amp; G-Code Twins</strong><br><small>Physics-conditioned video diffusion (<em>Galla et al., NeurIPS 2026</em>); G-code twin (<em>Hanchate et al., 2024</em>)</small></td>
-              <td>Campaign 3 tests cross-process generality by benchmarking compressed <code>SIKA-GP</code> inference latency (ms/frame) and scratch prevention against uncompressed video diffusion.</td>
-              <td>Haas 5-axis CNC machining center serves as the external contract-shop node in Task 4.3 cross-facility twin sharing and tool-offset tampering tests.</td>
+              <td><strong>Precision Polishing &amp; G-Code Controller Twins</strong><br><small>Polishing diffusion (<em>Galla et al., 2026</em>); G-code twin (<em>Hanchate et al., 2024</em>)</small></td>
+              <td>Campaign 3 (<em>N</em> = 18 interrupted runs) tests cross-process transfer and 95th-percentile GPU latency against uncompressed video diffusion.</td>
+              <td>G-code controller twin executes safe inter-track/inter-layer holds upon Aim 2 integrity alarms inside hardware travel and load interlocks.</td>
             </tr>
             <tr>
-              <td><strong>3D Optical &amp; Volumetric Forensics</strong><br><small>Zygo ZeGage, Bruker ContourGT-K (<em>Jin, Tuo, Bukkapatnam, 2023</em>), SkyScan 1272 micro-CT, Zeiss SEM, Hysitron TI-950</small></td>
-              <td>Non-destructive inter-layer 3D bearing-area topography (<em>S<sub>a</sub>, S<sub>pk</sub></em>) between DED and CNC passes, plus destructive SkyScan micro-CT volumetric pore truth (5-10 &mu;m).</td>
-              <td>Exposes internal pinhole voids and hardness losses caught by side-channel physics on sabotaged parts that pass conventional exterior caliper/CMM checks.</td>
+              <td><strong>Blinded 3D Optical, Thin-Pin Micro-CT &amp; Mechanical Forensics</strong><br><small>Zygo ZeGage, Bruker ContourGT-K, SkyScan 1272 (100 kVp), Zeiss SEM, Instron/Hysitron</small></td>
+              <td>Blinded final dimensional error and Abbot-Firestone curves on Zygo/Bruker, plus 5-10 &mu;m SkyScan micro-CT on &le;1.2 mm thin-wall fins and wire-EDM matchstick pins calibrated by SEM serial sectioning.</td>
+              <td>Exposes internal DED pores (on 1.0-1.2 mm EDM gauge pins) and matched Instron/Hysitron mechanical losses on perturbed coupons that pass exterior CMM inspection.</td>
             </tr>
           </tbody>
         </table>
@@ -56,9 +60,9 @@
       <div class="satish-box">
         <h3>Three Specific Items to Confirm with Prof. Bukkapatnam During the Meeting</h3>
         <ul>
-          <li><strong>Candidate Preference (A vs. B, or staggered submission):</strong> Candidate A aligns naturally with <code>NSF 26-515 + DCL 26-023 (Genesis Mission)</code> and extends his group's 2026 physics-conditioned video diffusion work into hybrid DED-CNC control. Candidate B capitalizes on his widely cited 2020-2021 AM cybersecurity papers and NSF Cybermanufacturing REU site.</li>
-          <li><strong>Controller Interface Mode on LENS MTS 500:</strong> Confirm layer-boundary pause and G-code update protocol for Year-3 closed-loop corrective CNC milling (Aim 3/4), keeping Years 1-2 offline/inter-layer so student experiments start immediately in Month 1.</li>
-          <li><strong>Clean Demarcation from Prior &amp; Active Awards (<code>DMS-2312173</code> &amp; <code>CNS-2328395</code>):</strong> Both drafts accurately credit Dr. Tuo's concluded <code>DMS-2312173</code> (static single-output <code>SIKA-GP</code> and GP privacy on vision/wireless datasets) and Prof. Bukkapatnam's <code>CNS-2328395</code> (FMRG high-entropy alloy discovery and passive DED porosity prediction), clearly isolating the new research in PDE-video distillation, closed-loop CNC remachining, sequential multi-query leakage composition, and side-channel sabotage forensics.</li>
+          <li><strong>Lead Choice (Candidate A Recommended Lead vs. Candidate B):</strong> Candidate A provides the tightest single-decision arc for <code>NSF 26-515 + DCL 26-023 (Genesis Mission)</code> by unifying all four aims around preventing buried hybrid defects at matched machine time. Candidate B is a natural companion or follow-on leveraging his AM cybersecurity lineage and NSF Cybermanufacturing REU.</li>
+          <li><strong>Year-1b LENS MTS 500 Interface &amp; Cooldown Pilot:</strong> Confirm the 0-10 V analog laser input, Siemens Sinumerik 828D inter-layer pause handshake, and Z-datum touch/optical probing routine on 316L coupons in Year 1b before multi-coupon sibling campaigns in Years 2-3.</li>
+          <li><strong>Transparent Credit &amp; Scope Separation on <code>DMS-2312173</code> &amp; <code>CNS-2328395</code>:</strong> Both drafts accurately credit <code>DMS-2312173</code> (sparse BNNs/<code>SIKA-GP</code>, conditional DGP models on wireless/vision data, single-release GP privacy, and i.i.d. <code>FMMT</code>) and <code>CNS-2328395</code> (PI: P. R. Kumar; Bukkapatnam Former PI/lead; Tuo senior personnel; autonomous high-entropy alloy discovery &gt;1400&deg;C and milled-face 316L porosity), clearly isolating the newly funded distillation, feedback tolerance intervals, sequential refresh bounds, and randomized sibling builds.</li>
         </ul>
       </div>
     </section>
@@ -67,7 +71,7 @@
       <h2>3. Side-by-Side Comparison of Candidate A &amp; Candidate B</h2>
       <div class="template-table">
         <table>
-          <caption>Comparison across scientific engine, HPRC compute, physical testbeds, and panel fit.</caption>
+          <caption>Comparison across manufacturing decision, HPRC compute, statistical engine, and randomized physical proof.</caption>
           <thead>
             <tr>
               <th>Dimension</th>
@@ -82,24 +86,24 @@
               <td><code>NSF 26-515</code> (AMDO: MSI + OE + AM)</td>
             </tr>
             <tr>
-              <td><strong>Core Mathematical Breakthrough</strong></td>
-              <td>DGP-guided video diffusion distilled into sub-ms <code>SIKA-GP</code> + <code>Kernel-Packet</code> Bayesian fields with uniform misspecification bounds</td>
-              <td>Multi-output inferential-privacy SDP &amp; subspace projection scaled to 10<sup>6</sup> records, sequential leakage bounds, and cross-modal operator GP invariants</td>
+              <td><strong>Central Shop-Floor Decision</strong></td>
+              <td>Modulate analog laser power vs. hold for optical height check vs. execute 3-axis skim cut prior to burial</td>
+              <td>Disclose sequential preform-to-finisher twin refreshes under privacy floor <em>L</em> vs. hold part upon phase-specific anomaly</td>
             </tr>
             <tr>
               <td><strong>TAMU HPRC ACES Role</strong></td>
-              <td>Multi-GPU training of coupled PDE-thermal video diffusion priors and <code>SIKA-GP</code> distillation on GH200/H100 nodes</td>
-              <td>First-order GPU conic solvers for million-point privacy-utility SDPs and adaptive neural model-inversion stress testing</td>
+              <td>~15,000 GH200/H100 GPU-hrs training 500 thermomechanical PDE-video teacher trajectories &amp; distilling &lt;5 ms students</td>
+              <td>Reduced-rank ADMM Loewner conic solvers across 10<sup>4</sup>-10<sup>6</sup> surfel records &amp; neural inversion stress tests</td>
             </tr>
             <tr>
-              <td><strong>Online Monitoring Engine</strong></td>
-              <td>Streaming subdomain RKHS adequacy tests + <code>fastcpd</code> + e-value selective inference over dynamically flagged defect zones</td>
-              <td><code>fastcpd</code> + distance-covariance cross-sensor coherence + ±1% matched-filter physical micro-watermarking</td>
+              <td><strong>Online Statistical Guarantee</strong></td>
+              <td>Predictable supermartingale confidence sequences <em>[L<sub>t</sub>, U<sub>t</sub>]</em> for RMS bias under state-dependent feedback</td>
+              <td>Ville-weighted anytime-valid e-detector scans (&Sigma;&pi;<sub>k</sub> = 1, build-wide false-hold rate &le; &alpha;) + leverage-clipped federation</td>
             </tr>
             <tr>
-              <td><strong>Task Density &amp; Budget</strong></td>
-              <td>4 Research Aims, 11 Tasks &middot; Est. $650K / 3 Years</td>
-              <td>4 Research Aims, 11 Tasks &middot; Est. $640K / 3 Years</td>
+              <td><strong>Sample Size &amp; Budget</strong></td>
+              <td><em>N</em> = 36 blocked sibling builds + <em>N</em> = 18 polishing runs &middot; Est. $650K / 3 Yrs</td>
+              <td><em>N</em> = 32 blinded coupons + <em>J</em> = 12 federation benchmark &middot; Est. $640K / 3 Yrs</td>
             </tr>
           </tbody>
         </table>
@@ -107,37 +111,37 @@
     </section>
 
     <section id="nsf-comparators">
-      <h2>4. Differentiation Against Active NSF Manufacturing Awards</h2>
+      <h2>4. Differentiation Against Funded NSF CMMI Comparator Awards</h2>
       <div class="template-table">
         <table>
-          <caption>Boundaries separating Candidates A and B from recently funded NSF CMMI projects.</caption>
+          <caption>Explicit boundaries separating Candidates A and B from related NSF CMMI projects.</caption>
           <thead>
             <tr>
-              <th>Active NSF Award</th>
+              <th>Funded NSF Award</th>
               <th>Funded Scope</th>
               <th>How Candidates A &amp; B Advance Beyond It</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><a href="award-2442140.html">NSF 2442140</a> (2025-2028)</td>
-              <td>Global physics-informed multi-fidelity GP surrogates for offline AM design</td>
-              <td>Offline scalar/global surrogates cannot synthesize 50-200 Hz spatio-temporal video fields, detect local mid-build drift, or trigger selective in-chamber CNC remachining (Candidate A).</td>
+              <td><a href="award-2417616.html">NSF 2417616</a> / 2045400 (Song)</td>
+              <td>Multi-epoch online validation, calibration, and contingency control of discrete-event system KPIs</td>
+              <td>Candidate A benchmarks directly against KPI-triggered control [18], establishing spatial field distillation (&lt;5 ms) and continuum tolerance intervals governing irreversible inter-layer 3-axis milling.</td>
             </tr>
             <tr>
-              <td><a href="award-2417616.html">NSF 2417616</a> (2024-2027)</td>
-              <td>Distributional validation of discrete-event factory digital twins across epochs</td>
-              <td>Validates queueing and system distributions without addressing physics-conditioned spatial PDE/video fields or adversarial side-channel sabotage invariants.</td>
+              <td><a href="award-2442140.html">NSF 2442140</a> (Qian, 2025-2028)</td>
+              <td>Multi-fidelity scientific ML for offline uncertainty-aware engineering design</td>
+              <td>Addresses offline design optimization; does not bound single-pass compression of spatio-temporal video diffusion teachers or closed-loop hybrid action selection.</td>
             </tr>
             <tr>
-              <td><a href="award-2323082.html">NSF 2323082-84</a> (2024-2027)</td>
-              <td>Integrated product quality and machine health modeling in multistage lines</td>
-              <td>Assumes benign cooperative telemetry; addresses neither outbound inferential-privacy surrogate release nor stealthy G-code/replay attacks (Candidate B).</td>
+              <td><a href="award-2323082.html">NSF 2323082-84</a> (Zhou, 2024-2027)</td>
+              <td>Multistage quality and machine-health modeling under benign cooperative sensing</td>
+              <td>Candidate B evaluates phase-separated integrity hold monitors at matched false-stop burden under adversarial replay and pairs them with outbound <em>T</em>-refresh privacy floors.</td>
             </tr>
             <tr>
-              <td><a href="award-2627490.html">NSF 2627490</a> (2026-2029)</td>
-              <td>Selective model updating under contaminated information in powder-bed AM</td>
-              <td>Focuses on batch model updating, leaving semidefinite inferential-privacy release across OEM-supplier enclaves and real-time AE/Force/IR sabotage forensics open.</td>
+              <td>NSF 2046515 (Tian) &amp; <a href="award-2627490.html">NSF 2627490</a> (Wang)</td>
+              <td>Static tensor masking for DED transfer learning (2046515); run-to-run model updating under corrupted AM data (2627490)</td>
+              <td>Candidate B characterizes conditional incremental leakage across <em>T</em> sequential model refreshes, executes within-build holds prior to defect burial, and proves preconditioned <em>J</em>-shop federation bounds.</td>
             </tr>
           </tbody>
         </table>

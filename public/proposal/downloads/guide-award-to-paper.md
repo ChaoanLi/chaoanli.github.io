@@ -16,9 +16,9 @@ For the automotive-choice study, the empirical object is consumer choice and the
 
 ## Primary sources and references
 
-- Northwestern award 2005661 — https://api.nsf.gov/services/v1/awards/2005661.json
-- Arkansas award 2005665 — https://api.nsf.gov/services/v1/awards/2005665.json
-- Two-stage automotive choice, 2021 — https://doi.org/10.1007/s11067-021-09526-9
-- Product competition paper, 2022 — https://doi.org/10.1115/1.4054299
+- Northwestern award 2005661 : https://api.nsf.gov/services/v1/awards/2005661.json
+- Arkansas award 2005665 : https://api.nsf.gov/services/v1/awards/2005665.json
+- Two-stage automotive choice, 2021 : https://doi.org/10.1007/s11067-021-09526-9
+- Product competition paper, 2022 : https://doi.org/10.1115/1.4054299
 
 Question for discussion: Create one row per award–paper pair. Record the output listing, acknowledgment number, authors, dates, measured endpoint and claim boundary. Flag any relationship supported only by author overlap.

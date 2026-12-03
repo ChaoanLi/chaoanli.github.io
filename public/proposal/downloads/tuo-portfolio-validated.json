@@ -1,12 +1,13 @@
 {
   "generated_on": "2026-12-03",
   "pi_focus": "Dr. Rui Tuo (Associate Professor, ISEN & Courtesy Statistics, Texas A&M University)",
-  "methodology": "100 multi-agency concepts generated across 10 federal funding tracks, then independently cross-validated by (1) OpenAI ChatGPT/Codex CLI (gpt-6.2-astra with live solicitation & eligibility verification) and (2) an independent 5-axis Federal Grant Panel Critic auditing publication lineage, TAMU hardware/HPRC feasibility, departed-faculty traps, and active-grant non-overlap.",
+  "methodology": "100 multi-agency concepts generated across 10 federal funding tracks, then scored via two structured model-assisted desk assessments: (1) live solicitation, career-stage eligibility, and non-overlap verification (Reviewer 1, /50) and (2) a 5-axis technical panel rubric covering intellectual merit, TAMU hardware/HPRC feasibility, and roster readiness (Reviewer 2, /50). Selected Top-20 concepts are grouped and ordered strategically by agency track and submission readiness.",
   "traps_caught": [
     "Career-stage & solicitation gates: Dr. Tuo (PhD 2013, tenured Assoc. Prof. Sept 2025) screened out of ineligible NSF CAREER, ONR YIP (PhD >= 2019), NASA STRG ECF, and NSF MCA (requires 3 yrs in rank; ENG/MPS non-participating).",
     "Archived or closed calls rerouted/cut: MATH-DT (24-559) rerouted to active anytime NSF 26-520; closed FY27 DURIP, closed NSF PFI-TT, archived NSF S&AS, and archived NSF IRES eliminated.",
     "Departed or conflicted faculty caught: Replaced departed former TAMU faculty (M. Katzfuss -> UW-Madison, L. Xie -> Harvard, P. Mukherjee -> Purdue, P. Hur -> GIST, K. Hara -> Stanford, A. Talebpour -> UIUC, Y. Ding -> Georgia Tech) and conflicted DARPA PM (R. Jafari) with verified active TAMU collaborators.",
-    "Investigator submission caps enforced: Kept at most 1-2 picks in capped calls (NSF Future CoRe 25-543: max 2/yr; NSF SaTC 2.0 25-515: max 2 RES/yr)."
+    "Investigator submission caps enforced: Kept at most 1-2 picks in capped calls (NSF Future CoRe 25-543: max 2/yr; NSF SaTC 2.0 25-515: max 2 RES/yr).",
+    "Published-method reuse vs. new result demarcation: Each concept identifies the published method it reuses (e.g. i.i.d. FMMT arXiv:2604.17144v2, static SIKA-GP ICML 2026, single-release scalar GP privacy Technometrics 2025, offline fastcpd JSS 2026) and the new theorem or experiment for which support is sought."
   ],
   "top_20": [
     {
@@ -36,7 +37,7 @@
       "consensus_100": 94,
       "codex_critique": "An excellent single-PI proposal if Tuo defines the distribution of input functions, observable outputs and norm that identify the projected operator. Two operators can agree on every observed forcing and differ elsewhere. A recovery bound that accounts for limited excitation and numerical error would distinguish this from existing functional-output calibration. Functional-output precedent",
       "panel_critique": "Ranked #1 by Panel Critic and #3 by Codex: Single-PI Sobolev operator calibration for PDE and neural-operator computer experiments.",
-      "refined_pitch": "Sobolev identifiability and minimax L2 operator calibration for PDE-driven computer experiments and neural operators (FNO/DeepONet) under boundary and constitutive misspecification.",
+      "refined_pitch": "Sobolev identifiability and minimax L2 operator calibration for PDE-driven computer experiments and neural operators (FNO/DeepONet) under boundary and constitutive misspecification (reusing SIKA-GP as an existing computational primitive).",
       "watchout_resolution": "Define input forcing excitation distributions and prove operator-norm recovery bounds beyond finite-PCA scalarization."
     },
     {
@@ -44,11 +45,11 @@
       "track": "NSF DMS Statistics & CompMath (26-520)",
       "agency": "NSF",
       "solicitation": "NSF 26-520 (DMS Statistics)",
-      "title": "Sequential and Post-Selection Validation of Imperfect Computer Models",
+      "title": "Adaptive Failure-Region Discovery and Tolerance-Band Confidence Sequences for Imperfect Computer Models",
       "team": "Xianyang Zhang (PI, STAT), Rui Tuo (Co-PI, ISEN)",
-      "tuo_methods": "Subdomain L2 validation, martingale e-processes, selective inference over data-chosen failure regions",
-      "compute_and_lab": "TAMU HPRC Grace/ACES simulation testbeds + fluid shear-layer and solid-mechanics validation benchmarks",
-      "summary": "Develops valid hypothesis tests and confidence sequences when analysts search adaptively for input regions where a physical simulator disagrees with noisy experiments.",
+      "tuo_methods": "Time-uniform tolerance-band confidence sequences under RKHS smoothness, post-selection e-processes over data-chosen regions, sequential active sampling",
+      "compute_and_lab": "TAMU HPRC ACES ensembles + multi-input (d > 2) CFD and solid-mechanics validation benchmarks",
+      "summary": "Reuses i.i.d. fixed-region equality tests (FMMT) as preliminary baseline while developing valid post-selection inference and RKHS-constrained tolerance-band confidence sequences for adaptively chosen regions in d > 2 dimensions.",
       "tasks_count": 9,
       "status": "Top 20 Selected",
       "top20_rank": 2,
@@ -65,9 +66,9 @@
       ],
       "consensus_100": 92,
       "codex_critique": "Strongest frontier question. The existing Li–Zhang–Tuo preprint tests global or prespecified regions. Specify who chooses the next region, what observations they have seen and which false claim is controlled at stopping. Compare power with honest sample splitting. Zhang is the proposed PI, and Tuo’s calibration target is integral. Validation preprint, v2",
-      "panel_critique": "Top-tier Statistics proposal solving selective/post-selection inference when analysts hunt adaptively for simulator failure subdomains (Zhang & Tuo).",
-      "refined_pitch": "Post-selection and sequential anytime-valid validation of imperfect physical simulators when analysts adaptively search for local failure subdomains.",
-      "watchout_resolution": "Compare power directly against honest sample-splitting under adaptive subdomain selection rules, extending Li, Zhang & Tuo (arXiv:2604.17144v2)."
+      "panel_critique": "Top-tier Statistics proposal solving post-selection inference and tolerance-band equivalence when analysts hunt adaptively for simulator failure regions beyond fixed-domain FMMT (Zhang & Tuo).",
+      "refined_pitch": "Post-selection e-processes and RKHS-constrained time-uniform tolerance-band confidence sequences when analysts search adaptively for failure regions in multi-input (d > 2) physical simulators.",
+      "watchout_resolution": "Keep i.i.d. prespecified-region equality testing (Li, Zhang & Tuo, arXiv:2604.17144v2) and its 1D shear-layer example as completed baseline, centering new theory on data-chosen regions and continuum tolerance bounds ||delta|| <= tau."
     },
     {
       "id": "P026",
@@ -78,7 +79,7 @@
       "team": "Rui Tuo (PI, ISEN), Xianyang Zhang (Co-PI, STAT)",
       "tuo_methods": "Multi-Level Gaussian Processes, robust minimax budget allocation, conformal bias-detection diagnostics",
       "compute_and_lab": "TAMU HPRC multi-mesh PDE solver suites",
-      "summary": "Characterizes optimal sample allocation across simulation fidelities when low-fidelity solvers exhibit localized structural bias rather than smooth autoregressive error.",
+      "summary": "Characterizes optimal sample allocation across simulation fidelities when low-fidelity solvers exhibit localized structural bias beyond smooth autoregressive error.",
       "tasks_count": 8,
       "status": "Top 20 Selected",
       "top20_rank": 3,
@@ -95,9 +96,9 @@
       ],
       "consensus_100": 86,
       "codex_critique": "The cleanest Tuo-led advance. Define prediction loss and total cost, then exhibit a localized bias for which the published nested allocation wastes budget. The theorem needs an overlap or high-fidelity sampling condition under which the bias is learnable. Compare with high-fidelity-only and nested designs at equal cost. Chen–Tuo baseline",
-      "panel_critique": "Ranked #1 by Codex (49/50): Sample-optimal multi-fidelity design when cheap simulators carry localized, non-nested bias (submit in place of raw seed Project 2).",
+      "panel_critique": "Ranked #1 by Reviewer 1 (49/50): Sample-optimal multi-fidelity design when cheap simulators carry localized, non-nested bias.",
       "refined_pitch": "Sample-optimal experimental allocation across non-nested, locally biased multi-fidelity simulators where standard Kennedy-O'Hagan nested designs waste compute.",
-      "watchout_resolution": "State explicit overlap/high-fidelity sampling conditions under which localized low-fidelity bias is learnable at fixed total budget; submit in place of raw seed Project 2."
+      "watchout_resolution": "State explicit overlap/high-fidelity sampling conditions under which localized low-fidelity bias is learnable at fixed total budget; reuse nested fixed-budget design (G. Chen & R. Tuo, JSPI 2025, DMS-2312173) as baseline."
     },
     {
       "id": "P057",
@@ -136,7 +137,7 @@
       "solicitation": "NSF 26-520 (DMS CompMath & Statistics)",
       "title": "Multidimensional Kernel Packets: Quasi-Linear Exact Inference for Matérn Fields on Irregular Geometries",
       "team": "Rui Tuo (PI, ISEN), Anirban Bhattacharya (Co-PI, STAT), Andrea Bonito (Co-PI, MATH)",
-      "tuo_methods": "Compactly supported linear combinations of Matérn kernels, sparse precision factorizations, boundary-PDE green's functions",
+      "tuo_methods": "Compactly supported linear combinations of Matérn kernels, sparse precision factorizations, boundary-PDE Green's functions",
       "compute_and_lab": "TAMU HPRC ACES CPU/GPU nodes + million-point spatial & computer-experiment datasets",
       "summary": "Breaks the tensor-grid barrier of 1D Kernel Packets by constructing local sparse differential-operator stencils on irregular 2D/3D meshes with provable exponential conditioning.",
       "tasks_count": 9,
@@ -186,8 +187,8 @@
       "consensus_100": 85,
       "codex_critique": "A protected functional and a specified information set give this a tractable lower-bound problem. Show when the proposed release achieves that bound and where misspecification breaks protection. Existing GP work already shapes predictive uncertainty through added noise. A faster semidefinite solver alone is incremental. Published privacy baseline",
       "panel_critique": "Sharp minimax lower bounds and semidefinite mechanisms for inferential privacy in nonparametric regression (Tuo & Gutman).",
-      "refined_pitch": "Minimax information-theoretic lower bounds and scalable semidefinite covariance-shaping algorithms for Bayesian inferential privacy in nonparametric regression.",
-      "watchout_resolution": "Prove minimax optimality for a protected functional under prior misspecification, going well beyond faster SDP solvers for Technometrics (2026)."
+      "refined_pitch": "Minimax information-theoretic lower bounds for named protected functionals under prior misspecification and scalable semidefinite mechanisms in nonparametric regression.",
+      "watchout_resolution": "Lead with sharp minimax risk rates for protected functionals under misspecified priors, advancing beyond single-release Gaussian-prior SDP obfuscation (Bhattacharya, Chen & Tuo, Technometrics 2025)."
     },
     {
       "id": "P028",
@@ -215,9 +216,9 @@
       ],
       "consensus_100": 84,
       "codex_critique": "Particularly credible scientifically and empirically. Define equivalence on the common-support population, specify an engineering tolerance and quantify size under serial dependence. Withhold contiguous periods or whole assets. Tuo already published on temporal overfitting in wind curves, so the contribution must be valid comparison under joint drift and dependence. Temporal-overfitting baseline",
-      "panel_critique": "Rigorous spatio-temporal functional equivalence testing under joint serial dependence and covariate drift, extending Tuo's Technometrics wind-curve work.",
-      "refined_pitch": "Deconfounding temporal overfitting and covariate drift in nonstationary spatio-temporal functional curve comparisons across engineering assets.",
-      "watchout_resolution": "Withhold contiguous multi-month blocks and whole assets to establish valid Type-I size under joint serial dependence and regime drift."
+      "panel_critique": "Rigorous spatio-temporal functional equivalence testing under joint serial dependence and covariate drift, extending Prakash, Tuo & Ding (Technometrics 2022) and Tuo's temporal-overfitting theory.",
+      "refined_pitch": "Dependent two-sample functional inference deconfounding serial autocorrelation and nonstationary covariate drift across multi-asset engineering curves.",
+      "watchout_resolution": "Specify what changes relative to existing temporal-overfitting and GP wind-curve papers by withholding contiguous multi-month blocks and whole assets under regime drift."
     },
     {
       "id": "P030",
@@ -245,21 +246,21 @@
       ],
       "consensus_100": 85,
       "codex_critique": "Tuo already coauthored work on private change detection. The new question is the detection delay paid to protect both individual observations and a latent state under continual release. Define both guarantees and measure delay at matched false-alarm burden. Retrospective segmentation cannot establish alarm performance. Zhang leads as written. Prior private change-detection paper",
-      "panel_critique": "Cleanly unifies record-level differential privacy (Tuo JMLR 2021) and state-level inferential privacy (Technometrics 2026) in online change-point detection with Zhang.",
-      "refined_pitch": "Online high-dimensional change-point detection under simultaneous record-level differential privacy and latent-state inferential privacy.",
-      "watchout_resolution": "Quantify prospective detection delay at matched false-alarm burden under continual observation release, extending Tuo (JMLR 2021) and fastcpd (JSS 2026)."
+      "panel_critique": "Simultaneous record-level differential privacy and latent-state inferential privacy under continual release, advancing online DP detection (Zhang, Krehbiel, Tuo et al., JMLR 2021).",
+      "refined_pitch": "Online high-dimensional change-point detection under simultaneous record-level differential privacy and latent-state inferential privacy under continual release.",
+      "watchout_resolution": "Quantify prospective detection delay at matched false-alarm burden, advancing online differentially private detection (Zhang, Krehbiel, Tuo et al., JMLR 2021) while using offline fastcpd (JSS 2026) only as an oracle benchmark."
     },
     {
       "id": "P001",
       "track": "NSF CMMI AMDO (26-515)",
       "agency": "NSF",
       "solicitation": "NSF 26-515 (CMMI AMDO) + DCL 26-023 (Genesis)",
-      "title": "Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing",
+      "title": "Genesis Mission: Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing",
       "team": "Rui Tuo (PI, ISEN), Satish Bukkapatnam (Co-PI, ISEN), Xianyang Zhang (Co-PI, STAT)",
-      "tuo_methods": "Gaussian diffusion priors, Deep GP EOF expansion, SIKA-GP last-layer Bayesian compression, Kernel Packets",
-      "compute_and_lab": "TAMU HPRC ACES (GH200/H100 GPUs) + Optomec LENS MTS 500 hybrid DED-CNC, coaxial IR video, AE, Zygo 3D interferometry, SkyScan micro-CT",
-      "summary": "Compresses physics-conditioned diffusion surrogates trained on HPRC into millisecond Bayesian neural predictors with calibrated spatio-temporal covariance and online drift detection to steer interleaved laser deposition and CNC milling.",
-      "tasks_count": 10,
+      "tuo_methods": "PDE-video diffusion distillation, reused SIKA-GP Bayesian head, causal Kernel-Packet filtering, time-uniform tolerance-band confidence sequences",
+      "compute_and_lab": "TAMU HPRC ACES (~15,000 GH200/H100 GPU-hrs) + Optomec LENS MTS 500 3-axis DED-mill & IMS Haas 5-axis CNC (N=36 sibling builds), ThermaViz IR, AE, CNIC MFS15050 force, Zygo 3D, thin-pin SkyScan micro-CT",
+      "summary": "Determines when in-situ measurements from an active layer justify modulating analog laser power, holding for optical height inspection, or executing a 3-axis skim cut, tested across N=36 randomized sibling builds at matched machine time.",
+      "tasks_count": 11,
       "status": "Top 20 Selected",
       "top20_rank": 9,
       "codex_score_50": null,
@@ -276,8 +277,8 @@
       "consensus_100": 85,
       "codex_critique": "Diffusion, compression, drift detection and closed-loop machining each introduce a failure mode. The four-track release measures final geometry. It supplies no comparison between alternative milling actions. Existing manufacturing funding makes the overlap objection especially strong.",
       "panel_critique": "Strong hybrid DED-CNC and Genesis fit on Optomec LENS MTS 500; anchor preliminary data on Karthikeyan et al. (2023) powder-fed 316L + end-milling and paired sibling coupons.",
-      "refined_pitch": "Flagship AMDO Candidate A (full 4-page draft written): HPRC physics-conditioned DGP-diffusion compressed via SIKA-GP & Kernel Packets for millisecond closed-loop DED + CNC hybrid control.",
-      "watchout_resolution": "Anchored on Karthikeyan et al. (J. Manuf. Process. 2025) powder-fed 316L DED + hybrid end-milling, paired sibling coupons on Optomec LENS MTS 500 and Haas 5-axis CNC, SkyScan micro-CT, and accurate DMS-2312173 / CNS-2328395 non-overlap."
+      "refined_pitch": "Flagship AMDO Candidate A (full 4-page draft written): HPRC PDE-video diffusion distilled into sub-5 ms Bayesian field predictors with three-outcome tolerance intervals guiding layer-wise DED + 3-axis CNC skim decisions.",
+      "watchout_resolution": "Reuses static SIKA-GP (DMS-2312173) and 316L DED-mill sensing (CNS-2328395) while funding PDE-video distillation, feedback tolerance confidence sequences, and N=36 randomized sibling builds at matched machine time."
     },
     {
       "id": "P002",
@@ -286,10 +287,10 @@
       "solicitation": "NSF 26-515 (CMMI AMDO)",
       "title": "Cyber-Resilient and Privacy-Preserving Digital Twins for Distributed Smart Manufacturing",
       "team": "Rui Tuo (PI, ISEN), Satish Bukkapatnam (Co-PI, ISEN), Xianyang Zhang (Co-PI, STAT)",
-      "tuo_methods": "Inferential-privacy GP via semidefinite programming, low-rank subspace projection, Byzantine-robust multi-machine calibration",
-      "compute_and_lab": "TAMU HPRC ACES adversarial surrogate training + Optomec LENS MTS 500 & CNC controller twin with AE, 3-axis Kistler force, coaxial IR, micro-CT forensics",
-      "summary": "Protects proprietary process windows when sharing manufacturing digital twins across contract supply chains while detecting stealthy G-code sabotage and sensor poisoning through cross-modal physical side-channel invariants.",
-      "tasks_count": 10,
+      "tuo_methods": "Reduced-rank Loewner conic GP privacy, T-refresh incremental leakage bounds, phase-separated weighted e-detectors, preconditioned J-shop federation",
+      "compute_and_lab": "TAMU HPRC ACES GPU conic solvers + LENS MTS 500 preform-to-Haas/MR-1 CNC testbed (N=32 blinded coupons), ThermaViz IR, AE, CNIC MFS15050 force, thin-pin SkyScan micro-CT",
+      "summary": "Determines what conformance predictions a supplier receives across T private-data model refreshes while preserving a certified response floor, paired with phase-separated DED and CNC integrity hold monitors.",
+      "tasks_count": 11,
       "status": "Top 20 Selected",
       "top20_rank": 10,
       "codex_score_50": null,
@@ -306,8 +307,8 @@
       "consensus_100": 82,
       "codex_critique": "Confidential sharing and physical anomaly detection have different success criteria and require different evidence. One lab cell cannot establish either cross-company utility or protection across a supply chain.",
       "panel_critique": "Upgraded in full 4-page draft with sequential-query composition bounds, active physical watermarking, and a two-machine LENS + standalone CNC OEM-supplier testbed.",
-      "refined_pitch": "Flagship AMDO Candidate B (full 4-page draft written): Outbound multi-output inferential-privacy twin sharing on HPRC paired with inbound AE/Force/IR side-channel sabotage detection and red/blue-team forensics.",
-      "watchout_resolution": "Upgraded with sequential-query composition bounds, active physical micro-watermarking, and a two-machine LENS MTS 500 + standalone CNC OEM-supplier testbed across TAMU facilities."
+      "refined_pitch": "Flagship AMDO Candidate B (full 4-page draft written): Sequential-refresh Loewner privacy enclaves for preform-to-finisher twins paired with phase-separated DED/CNC integrity hold monitors and preconditioned J-shop federation.",
+      "watchout_resolution": "Reuses single-release scalar GP privacy (Technometrics 2025) while funding T-refresh incremental leakage bounds, reduced-rank GPU conic solvers, commissioned laser/spindle dithers, and N=32 blinded nominal-vs.-anomalous coupons."
     },
     {
       "id": "P008",
@@ -366,8 +367,8 @@
       "consensus_100": 83,
       "codex_critique": "The polisher and independent profiler make this credible. Establish repeatability on reference steps, quantify between-wafer and pad variation, then compare a stopping rule with a fixed endpoint on held-out wafers. The sub-nanometer and scratch-prevention claims currently exceed the evidence. The existing finishing work makes a new wafer-specific inference question essential. AggieFab polisher · Profiler",
       "panel_critique": "Verified polishing lineage plus TAMU AggieFab G&P POLI-400L CMP ($55/hr) and Bruker DektakPro ($12/hr); scope realistic wafer step-height endpoints.",
-      "refined_pitch": "Spatial wafer-map GP surrogates and sequential stopping/recipe control for semiconductor chemical-mechanical planarization (CMP) at TAMU AggieFab.",
-      "watchout_resolution": "Execute multi-wafer repeatability and held-out stopping trials on AggieFab's verified G&P POLI-400L CMP polisher ($55/hr) and Bruker DektakPro profiler ($12/hr)."
+      "refined_pitch": "Spatial wafer-map GP surrogates and run-to-run endpoint stopping control for semiconductor chemical-mechanical planarization (CMP) at TAMU AggieFab.",
+      "watchout_resolution": "Advance beyond Jin, Tuo & Bukkapatnam's batch bearing-area tests (IISE Trans. 2023) to spatial across-wafer non-uniformity control on AggieFab's G&P POLI-400L CMP ($55/hr) and Bruker DektakPro ($12/hr)."
     },
     {
       "id": "P005",
@@ -404,11 +405,11 @@
       "track": "NSF CMMI IIDS/MAMS/EBE (26-515)",
       "agency": "NSF",
       "solicitation": "NSF 26-515 (CMMI MAMS)",
-      "title": "Subdomain Validation of Crystal-Plasticity Simulators Against High-Throughput Nanoindentation Maps",
+      "title": "Registration-Robust Tolerance Equivalence of Crystal-Plasticity Simulators Against Nanoindentation Maps",
       "team": "Rui Tuo (PI, ISEN), Michael Demkowicz (Co-PI, MSEN), Xianyang Zhang (Co-PI, STAT)",
-      "tuo_methods": "Regional RKHS model validation, projected kernel calibration across grain-orientation subdomains",
+      "tuo_methods": "Spatial registration-error GP deconvolution, practical tolerance-band equivalence testing across grain boundaries",
       "compute_and_lab": "Hysitron TI-950 automated nanoindentation grids, EBSD orientation mapping, HPRC crystal-plasticity FEM",
-      "summary": "Tests where reduced crystal-plasticity constitutive laws fail near triple junctions and twin boundaries using spatially correlated nanoindentation arrays.",
+      "summary": "Tests practical engineering equivalence of crystal-plasticity constitutive laws near triple junctions and twin boundaries while accounting for sub-micron spatial warp between EBSD and nanoindentation grids.",
       "tasks_count": 8,
       "status": "Top 20 Selected",
       "top20_rank": 14,
@@ -425,9 +426,9 @@
       ],
       "consensus_100": 83,
       "codex_critique": "A materials panel can understand the proposed failure near a grain boundary. Register indentation and orientation maps, quantify registration error, and reserve independent specimens. Hundreds of indents on one specimen give poor evidence of transfer. The choice between the two proposed materials co-PIs still matters.",
-      "panel_critique": "Strong MAMS contender: grain-boundary crystal-plasticity subdomain validation on TAMU Hysitron TI-950 nanoindenter ($50/hr) across reserved specimens.",
-      "refined_pitch": "Spatial subdomain validation of crystal-plasticity finite-element models near grain boundaries using registered EBSD and high-throughput nanoindentation maps.",
-      "watchout_resolution": "Quantify spatial registration uncertainty and reserve independent polycrystalline specimens on TAMU's Hysitron TI-950 TriboIndenter ($50/hr)."
+      "panel_critique": "Strong MAMS contender: registration-robust tolerance equivalence of crystal-plasticity models on TAMU Hysitron TI-950 nanoindenter ($50/hr) across reserved polycrystalline specimens.",
+      "refined_pitch": "Registration-robust continuum tolerance-band confidence sequences for crystal-plasticity finite-element models near grain boundaries using EBSD and nanoindentation maps.",
+      "watchout_resolution": "Impose explicit RKHS smoothness bounds ||delta||_H <= B while deconvolving sub-micron EBSD-to-indenter registration warp across reserved polycrystalline specimens on TAMU's Hysitron TI-950 ($50/hr)."
     },
     {
       "id": "P020",
@@ -486,8 +487,8 @@
       "consensus_100": 86,
       "codex_critique": "Strongest security concept. The scientific unit is the information disclosed by the **entire sequence** of authorized queries. State the protected quantity, external knowledge, budget and utility loss. A per-query posterior variance floor does not establish protection after repeated releases. Distinguish these aims from P024 before developing both. SaTC research criteria",
       "panel_critique": "Top cybersecurity proposal: bounds cumulative information leakage across an entire sequence of T adaptive black-box twin queries (Tuo, Tian, Gutman).",
-      "refined_pitch": "Cumulative information-leakage bounds and adaptive query-budget defenses protecting shared engineering digital-twin APIs against sequential black-box inversion.",
-      "watchout_resolution": "Respects SaTC 2.0's 2-proposal/12-month investigator cap and cleanly separates dynamic multi-query composition from static single-release GP obfuscation."
+      "refined_pitch": "Information-theoretic converse bounds and randomized black-box query-budget mechanisms against adaptive multi-query inversion of scientific APIs.",
+      "watchout_resolution": "Respects SaTC 2.0's 2-proposal/yr cap; studies randomized per-query API responses and adaptive query stopping in general Gaussian channels, distinct from P002's batch preform-to-finisher enclave."
     },
     {
       "id": "P039",
@@ -517,7 +518,7 @@
       "codex_critique": "A good Zhang-led project if it defines the coverage unit. Simultaneous coverage over an independently sampled trajectory differs from conditional coverage at every state. Once the algorithm corrects a rollout, its future error law changes. Compare against trajectory-level calibration and report interval width as well as coverage.",
       "panel_critique": "Strong CISE Future CoRe (RI) pick: simultaneous conformal/martingale rollout tubes with minimal GP discrepancy corrections in chaotic neural PDE solvers (Zhang & Tuo).",
       "refined_pitch": "Simultaneous trajectory-level conformal and martingale calibration with minimal-norm GP discrepancy nudges for long-horizon autoregressive neural PDE rollouts.",
-      "watchout_resolution": "Respects Future CoRe's 2-proposal/12-month cap; account explicitly for post-intervention distribution shift once rollout corrections trigger."
+      "watchout_resolution": "Respects Future CoRe's 2-proposal/yr cap; characterize how rollout nudges alter subsequent state distributions along chaotic attractors."
     },
     {
       "id": "P070",
@@ -526,9 +527,9 @@
       "solicitation": "AFOSR Core BAA (FA9550-26-S-0001 · CompMath)",
       "title": "Dimension-Free Sparse Additive Deep Gaussian Processes for High-Dimensional PDE Parameter Spaces",
       "team": "Rui Tuo (PI, ISEN), Chao Tian (Co-PI, ECE)",
-      "tuo_methods": "Deep additive kernel learning (AISTATS 2025), functional ANOVA decomposition, SIKA-GP",
+      "tuo_methods": "Interaction-order sample-complexity bounds, higher-order functional ANOVA Deep GP operators (reusing existing SIKA-GP solver)",
       "compute_and_lab": "TAMU HPRC ACES 100-to-1,000 dimensional stochastic PDE benchmarks",
-      "summary": "Overcomes the curse of dimensionality in aerospace uncertainty quantification by discovering low-dimensional additive interaction hierarchies inside deep Gaussian processes.",
+      "summary": "Establishes how sample complexity scales with interaction order when learning hierarchical functional-ANOVA Deep GP operators on 100-to-1,000D stochastic PDEs, reusing static SIKA-GP (DMS-2312173) as an inner solver.",
       "tasks_count": 8,
       "status": "Top 20 Selected",
       "top20_rank": 18,
@@ -546,8 +547,8 @@
       "consensus_100": 86,
       "codex_critique": "Best AFOSR option for Tuo to lead. State dependence on active variables, interaction order and the cost of discovering them. Test a PDE with a known nonadditive interaction strong enough to defeat the method. That would give “effective dimension” empirical meaning. AFOSR core BAA",
       "panel_critique": "Top DoD proposal (#1 AFOSR in Codex & #3 overall in Panel Critic): sparse additive Deep GPs for 100-1,000D stochastic PDEs with explicit interaction-discovery complexity (Tuo & Tian).",
-      "refined_pitch": "Hierarchical sparse additive Deep Gaussian Processes and SIKA-GP solvers for 100-to-1,000-dimensional stochastic PDE parameter spaces on HPRC ACES.",
-      "watchout_resolution": "State explicit sample-complexity dependence on interaction order and active-subspace discovery cost, and test on a non-additive shock PDE benchmark."
+      "refined_pitch": "Interaction-order sample-complexity bounds and higher-order functional-ANOVA Deep GP operators for 100-to-1,000D stochastic PDE parameter spaces on HPRC ACES.",
+      "watchout_resolution": "Lead with minimax dependence on interaction order and active-subspace discovery cost on non-additive shock PDEs, reusing static SIKA-GP (DMS-2312173) strictly as an inner linear-algebra primitive."
     },
     {
       "id": "P075",
@@ -577,18 +578,18 @@
       "codex_critique": "The identifiability question distinguishes this from routine predictive maintenance. Exhibit two degradation mechanisms that look alike under feedback, then show which recorded variable separates them. NASA C-MAPSS is simulated. Attribution in a fleet requires controller histories and independently adjudicated maintenance events. NASA simulator data",
       "panel_critique": "Strong ONR reserve: closed-loop GP identifiability unmasking FADEC engine degradation (Tuo, Bukkapatnam, Zhang).",
       "refined_pitch": "Closed-loop Gaussian process identifiability and sequential e-detector attribution separating hidden mechanical degradation from active feedback fuel-trim compensation.",
-      "watchout_resolution": "Exhibit two distinct degradation mechanisms indistinguishable in closed-loop output alone and prove which logged actuator/side-channel stream separates them."
+      "watchout_resolution": "Characterize how controller feedback masks open-loop degradation and prove which logged actuator and side-channel streams restore identifiability."
     },
     {
       "id": "P082",
       "track": "DOE ASCR SciML, Fusion & Nuclear",
       "agency": "DOE",
       "solicitation": "DOE ASCR Applied Math (DE-FOA-0003665)",
-      "title": "Scalable Multi-Fidelity Operator Calibration and Subdomain Validation for Exascale Multi-Physics Codes",
+      "title": "Scalable Multi-Fidelity Operator Calibration Disentangling Mesh Discretization and Closure Bias in Multi-Physics Codes",
       "team": "Rui Tuo (PI, ISEN), Jean Ragusa (Co-PI, NUEN & TAMIDS), Xianyang Zhang (Co-PI, STAT)",
       "tuo_methods": "Multi-Level Operator GPs, Projected Kernel Calibration of coupled neutronics-thermal-hydraulics PDEs, SIKA-GP",
       "compute_and_lab": "TAMU HPRC ACES + MOOSE/Cardinal open-source multi-physics reactor simulation suites",
-      "summary": "Provides statistically consistent parameter calibration and local discrepancy bounds for coupled multi-physics PDE solvers when high-resolution transport runs cost thousands of GPU-hours.",
+      "summary": "Separates numerical mesh discretization error from physical interface closure discrepancy in coupled multi-physics PDE solvers when high-resolution transport runs cost thousands of GPU-hours.",
       "tasks_count": 9,
       "status": "Top 20 Selected",
       "top20_rank": 20,
@@ -606,8 +607,8 @@
       "consensus_100": 85,
       "codex_critique": "Best DOE science. Use a coupled-code benchmark to distinguish discretization error from physical discrepancy and show which observations identify each. A finer mesh checks convergence to the code’s solution. Physical validation requires a separate comparator. P025 covers much of the mathematical territory. ASCR needs a specific computational advance and a suitable review route. DOE FY27 notice, ASCR section",
       "panel_critique": "Top DOE ASCR proposal: separates mesh discretization error from physical interface discrepancy in coupled MOOSE/Cardinal multiphysics codes (Tuo, Ragusa, Zhang).",
-      "refined_pitch": "Multi-fidelity operator calibration separating numerical mesh discretization error from physical closure discrepancy in coupled MOOSE/Cardinal multiphysics codes.",
-      "watchout_resolution": "Coordinate with Jean Ragusa's INL/LLNL radiation-transport collaborators when targeting targeted DOE ASCR Applied Math / SciDAC calls, keeping mathematical scope distinct from single-PI P025."
+      "refined_pitch": "Multi-fidelity operator calibration separating numerical mesh discretization error from physical closure discrepancy in coupled MOOSE/Cardinal multiphysics codes (reusing SIKA-GP as an existing accelerator).",
+      "watchout_resolution": "Coordinate with Jean Ragusa's INL/LLNL radiation-transport collaborators when targeting DOE ASCR Applied Math / SciDAC calls, keeping scope distinct from single-PI P025."
     }
   ],
   "all_100": [
@@ -616,12 +617,12 @@
       "track": "NSF CMMI AMDO (26-515)",
       "agency": "NSF",
       "solicitation": "NSF 26-515 (CMMI AMDO) + DCL 26-023 (Genesis)",
-      "title": "Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing",
+      "title": "Genesis Mission: Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing",
       "team": "Rui Tuo (PI, ISEN), Satish Bukkapatnam (Co-PI, ISEN), Xianyang Zhang (Co-PI, STAT)",
-      "tuo_methods": "Gaussian diffusion priors, Deep GP EOF expansion, SIKA-GP last-layer Bayesian compression, Kernel Packets",
-      "compute_and_lab": "TAMU HPRC ACES (GH200/H100 GPUs) + Optomec LENS MTS 500 hybrid DED-CNC, coaxial IR video, AE, Zygo 3D interferometry, SkyScan micro-CT",
-      "summary": "Compresses physics-conditioned diffusion surrogates trained on HPRC into millisecond Bayesian neural predictors with calibrated spatio-temporal covariance and online drift detection to steer interleaved laser deposition and CNC milling.",
-      "tasks_count": 10,
+      "tuo_methods": "PDE-video diffusion distillation, reused SIKA-GP Bayesian head, causal Kernel-Packet filtering, time-uniform tolerance-band confidence sequences",
+      "compute_and_lab": "TAMU HPRC ACES (~15,000 GH200/H100 GPU-hrs) + Optomec LENS MTS 500 3-axis DED-mill & IMS Haas 5-axis CNC (N=36 sibling builds), ThermaViz IR, AE, CNIC MFS15050 force, Zygo 3D, thin-pin SkyScan micro-CT",
+      "summary": "Determines when in-situ measurements from an active layer justify modulating analog laser power, holding for optical height inspection, or executing a 3-axis skim cut, tested across N=36 randomized sibling builds at matched machine time.",
+      "tasks_count": 11,
       "status": "Top 20 Selected",
       "top20_rank": 9,
       "codex_score_50": null,
@@ -638,8 +639,8 @@
       "consensus_100": 85,
       "codex_critique": "Diffusion, compression, drift detection and closed-loop machining each introduce a failure mode. The four-track release measures final geometry. It supplies no comparison between alternative milling actions. Existing manufacturing funding makes the overlap objection especially strong.",
       "panel_critique": "Strong hybrid DED-CNC and Genesis fit on Optomec LENS MTS 500; anchor preliminary data on Karthikeyan et al. (2023) powder-fed 316L + end-milling and paired sibling coupons.",
-      "refined_pitch": "Flagship AMDO Candidate A (full 4-page draft written): HPRC physics-conditioned DGP-diffusion compressed via SIKA-GP & Kernel Packets for millisecond closed-loop DED + CNC hybrid control.",
-      "watchout_resolution": "Anchored on Karthikeyan et al. (J. Manuf. Process. 2025) powder-fed 316L DED + hybrid end-milling, paired sibling coupons on Optomec LENS MTS 500 and Haas 5-axis CNC, SkyScan micro-CT, and accurate DMS-2312173 / CNS-2328395 non-overlap."
+      "refined_pitch": "Flagship AMDO Candidate A (full 4-page draft written): HPRC PDE-video diffusion distilled into sub-5 ms Bayesian field predictors with three-outcome tolerance intervals guiding layer-wise DED + 3-axis CNC skim decisions.",
+      "watchout_resolution": "Reuses static SIKA-GP (DMS-2312173) and 316L DED-mill sensing (CNS-2328395) while funding PDE-video distillation, feedback tolerance confidence sequences, and N=36 randomized sibling builds at matched machine time."
     },
     {
       "id": "P002",
@@ -648,10 +649,10 @@
       "solicitation": "NSF 26-515 (CMMI AMDO)",
       "title": "Cyber-Resilient and Privacy-Preserving Digital Twins for Distributed Smart Manufacturing",
       "team": "Rui Tuo (PI, ISEN), Satish Bukkapatnam (Co-PI, ISEN), Xianyang Zhang (Co-PI, STAT)",
-      "tuo_methods": "Inferential-privacy GP via semidefinite programming, low-rank subspace projection, Byzantine-robust multi-machine calibration",
-      "compute_and_lab": "TAMU HPRC ACES adversarial surrogate training + Optomec LENS MTS 500 & CNC controller twin with AE, 3-axis Kistler force, coaxial IR, micro-CT forensics",
-      "summary": "Protects proprietary process windows when sharing manufacturing digital twins across contract supply chains while detecting stealthy G-code sabotage and sensor poisoning through cross-modal physical side-channel invariants.",
-      "tasks_count": 10,
+      "tuo_methods": "Reduced-rank Loewner conic GP privacy, T-refresh incremental leakage bounds, phase-separated weighted e-detectors, preconditioned J-shop federation",
+      "compute_and_lab": "TAMU HPRC ACES GPU conic solvers + LENS MTS 500 preform-to-Haas/MR-1 CNC testbed (N=32 blinded coupons), ThermaViz IR, AE, CNIC MFS15050 force, thin-pin SkyScan micro-CT",
+      "summary": "Determines what conformance predictions a supplier receives across T private-data model refreshes while preserving a certified response floor, paired with phase-separated DED and CNC integrity hold monitors.",
+      "tasks_count": 11,
       "status": "Top 20 Selected",
       "top20_rank": 10,
       "codex_score_50": null,
@@ -668,8 +669,8 @@
       "consensus_100": 82,
       "codex_critique": "Confidential sharing and physical anomaly detection have different success criteria and require different evidence. One lab cell cannot establish either cross-company utility or protection across a supply chain.",
       "panel_critique": "Upgraded in full 4-page draft with sequential-query composition bounds, active physical watermarking, and a two-machine LENS + standalone CNC OEM-supplier testbed.",
-      "refined_pitch": "Flagship AMDO Candidate B (full 4-page draft written): Outbound multi-output inferential-privacy twin sharing on HPRC paired with inbound AE/Force/IR side-channel sabotage detection and red/blue-team forensics.",
-      "watchout_resolution": "Upgraded with sequential-query composition bounds, active physical micro-watermarking, and a two-machine LENS MTS 500 + standalone CNC OEM-supplier testbed across TAMU facilities."
+      "refined_pitch": "Flagship AMDO Candidate B (full 4-page draft written): Sequential-refresh Loewner privacy enclaves for preform-to-finisher twins paired with phase-separated DED/CNC integrity hold monitors and preconditioned J-shop federation.",
+      "watchout_resolution": "Reuses single-release scalar GP privacy (Technometrics 2025) while funding T-refresh incremental leakage bounds, reduced-rank GPU conic solvers, commissioned laser/spindle dithers, and N=32 blinded nominal-vs.-anomalous coupons."
     },
     {
       "id": "P003",
@@ -698,8 +699,8 @@
       "consensus_100": 83,
       "codex_critique": "The polisher and independent profiler make this credible. Establish repeatability on reference steps, quantify between-wafer and pad variation, then compare a stopping rule with a fixed endpoint on held-out wafers. The sub-nanometer and scratch-prevention claims currently exceed the evidence. The existing finishing work makes a new wafer-specific inference question essential. AggieFab polisher · Profiler",
       "panel_critique": "Verified polishing lineage plus TAMU AggieFab G&P POLI-400L CMP ($55/hr) and Bruker DektakPro ($12/hr); scope realistic wafer step-height endpoints.",
-      "refined_pitch": "Spatial wafer-map GP surrogates and sequential stopping/recipe control for semiconductor chemical-mechanical planarization (CMP) at TAMU AggieFab.",
-      "watchout_resolution": "Execute multi-wafer repeatability and held-out stopping trials on AggieFab's verified G&P POLI-400L CMP polisher ($55/hr) and Bruker DektakPro profiler ($12/hr)."
+      "refined_pitch": "Spatial wafer-map GP surrogates and run-to-run endpoint stopping control for semiconductor chemical-mechanical planarization (CMP) at TAMU AggieFab.",
+      "watchout_resolution": "Advance beyond Jin, Tuo & Bukkapatnam's batch bearing-area tests (IISE Trans. 2023) to spatial across-wafer non-uniformity control on AggieFab's G&P POLI-400L CMP ($55/hr) and Bruker DektakPro ($12/hr)."
     },
     {
       "id": "P004",
@@ -1006,11 +1007,11 @@
       "track": "NSF CMMI IIDS/MAMS/EBE (26-515)",
       "agency": "NSF",
       "solicitation": "NSF 26-515 (CMMI MAMS)",
-      "title": "Subdomain Validation of Crystal-Plasticity Simulators Against High-Throughput Nanoindentation Maps",
+      "title": "Registration-Robust Tolerance Equivalence of Crystal-Plasticity Simulators Against Nanoindentation Maps",
       "team": "Rui Tuo (PI, ISEN), Michael Demkowicz (Co-PI, MSEN), Xianyang Zhang (Co-PI, STAT)",
-      "tuo_methods": "Regional RKHS model validation, projected kernel calibration across grain-orientation subdomains",
+      "tuo_methods": "Spatial registration-error GP deconvolution, practical tolerance-band equivalence testing across grain boundaries",
       "compute_and_lab": "Hysitron TI-950 automated nanoindentation grids, EBSD orientation mapping, HPRC crystal-plasticity FEM",
-      "summary": "Tests where reduced crystal-plasticity constitutive laws fail near triple junctions and twin boundaries using spatially correlated nanoindentation arrays.",
+      "summary": "Tests practical engineering equivalence of crystal-plasticity constitutive laws near triple junctions and twin boundaries while accounting for sub-micron spatial warp between EBSD and nanoindentation grids.",
       "tasks_count": 8,
       "status": "Top 20 Selected",
       "top20_rank": 14,
@@ -1027,9 +1028,9 @@
       ],
       "consensus_100": 83,
       "codex_critique": "A materials panel can understand the proposed failure near a grain boundary. Register indentation and orientation maps, quantify registration error, and reserve independent specimens. Hundreds of indents on one specimen give poor evidence of transfer. The choice between the two proposed materials co-PIs still matters.",
-      "panel_critique": "Strong MAMS contender: grain-boundary crystal-plasticity subdomain validation on TAMU Hysitron TI-950 nanoindenter ($50/hr) across reserved specimens.",
-      "refined_pitch": "Spatial subdomain validation of crystal-plasticity finite-element models near grain boundaries using registered EBSD and high-throughput nanoindentation maps.",
-      "watchout_resolution": "Quantify spatial registration uncertainty and reserve independent polycrystalline specimens on TAMU's Hysitron TI-950 TriboIndenter ($50/hr)."
+      "panel_critique": "Strong MAMS contender: registration-robust tolerance equivalence of crystal-plasticity models on TAMU Hysitron TI-950 nanoindenter ($50/hr) across reserved polycrystalline specimens.",
+      "refined_pitch": "Registration-robust continuum tolerance-band confidence sequences for crystal-plasticity finite-element models near grain boundaries using EBSD and nanoindentation maps.",
+      "watchout_resolution": "Impose explicit RKHS smoothness bounds ||delta||_H <= B while deconvolving sub-micron EBSD-to-indenter registration warp across reserved polycrystalline specimens on TAMU's Hysitron TI-950 ($50/hr)."
     },
     {
       "id": "P015",
@@ -1100,7 +1101,7 @@
       "team": "Rui Tuo (PI), Alaa Elwany (Co-PI, ISEN), Ibrahim Karaman (Co-PI, MSEN)",
       "tuo_methods": "Extreme-quantile kriging, multi-fidelity pore-stress concentration emulation, sequential importance testing",
       "compute_and_lab": "Instron high-cycle fatigue frames, SkyScan micro-CT pore catalogs, HPRC finite-element fracture mechanics",
-      "summary": "Targets lower-tail 1-in-1,000 fatigue life quantiles controlled by extreme near-surface pores rather than mean S-N curves, cutting fatigue test campaigns by half.",
+      "summary": "Targets lower-tail 1-in-1,000 fatigue life quantiles controlled by extreme near-surface pores beyond mean S-N curves, cutting fatigue test campaigns by half.",
       "tasks_count": 8,
       "status": "Strong Reserve",
       "top20_rank": null,
@@ -1118,7 +1119,7 @@
       "consensus_100": 78,
       "codex_critique": "Tuo has genuine quantile-kriging expertise. The weakness is physical tail evidence. Even 1,000 independent specimens yield only one expected observation below a true 0.1% quantile. Pores or CT voxels within one specimen do not multiply fatigue lives. Require lot-level replication and tail-model sensitivity before promising a halved test campaign. Tuo’s quantile-kriging work",
       "panel_critique": "Reserve: strong quantile-kriging fit, but extreme 0.1% fatigue tails require hundreds of independent specimens.",
-      "refined_pitch": "Targets lower-tail 1-in-1,000 fatigue life quantiles controlled by extreme near-surface pores rather than mean S-N curves, cutting fatigue test campaigns by half.",
+      "refined_pitch": "Targets lower-tail 1-in-1,000 fatigue life quantiles controlled by extreme near-surface pores beyond mean S-N curves, cutting fatigue test campaigns by half.",
       "watchout_resolution": "Reserve: strong quantile-kriging fit, but extreme 0.1% fatigue tails require hundreds of independent specimens."
     },
     {
@@ -1248,7 +1249,7 @@
       "solicitation": "NSF 26-520 (DMS CompMath & Statistics)",
       "title": "Multidimensional Kernel Packets: Quasi-Linear Exact Inference for Matérn Fields on Irregular Geometries",
       "team": "Rui Tuo (PI, ISEN), Anirban Bhattacharya (Co-PI, STAT), Andrea Bonito (Co-PI, MATH)",
-      "tuo_methods": "Compactly supported linear combinations of Matérn kernels, sparse precision factorizations, boundary-PDE green's functions",
+      "tuo_methods": "Compactly supported linear combinations of Matérn kernels, sparse precision factorizations, boundary-PDE Green's functions",
       "compute_and_lab": "TAMU HPRC ACES CPU/GPU nodes + million-point spatial & computer-experiment datasets",
       "summary": "Breaks the tensor-grid barrier of 1D Kernel Packets by constructing local sparse differential-operator stencils on irregular 2D/3D meshes with provable exponential conditioning.",
       "tasks_count": 9,
@@ -1276,11 +1277,11 @@
       "track": "NSF DMS Statistics & CompMath (26-520)",
       "agency": "NSF",
       "solicitation": "NSF 26-520 (DMS Statistics)",
-      "title": "Sequential and Post-Selection Validation of Imperfect Computer Models",
+      "title": "Adaptive Failure-Region Discovery and Tolerance-Band Confidence Sequences for Imperfect Computer Models",
       "team": "Xianyang Zhang (PI, STAT), Rui Tuo (Co-PI, ISEN)",
-      "tuo_methods": "Subdomain L2 validation, martingale e-processes, selective inference over data-chosen failure regions",
-      "compute_and_lab": "TAMU HPRC Grace/ACES simulation testbeds + fluid shear-layer and solid-mechanics validation benchmarks",
-      "summary": "Develops valid hypothesis tests and confidence sequences when analysts search adaptively for input regions where a physical simulator disagrees with noisy experiments.",
+      "tuo_methods": "Time-uniform tolerance-band confidence sequences under RKHS smoothness, post-selection e-processes over data-chosen regions, sequential active sampling",
+      "compute_and_lab": "TAMU HPRC ACES ensembles + multi-input (d > 2) CFD and solid-mechanics validation benchmarks",
+      "summary": "Reuses i.i.d. fixed-region equality tests (FMMT) as preliminary baseline while developing valid post-selection inference and RKHS-constrained tolerance-band confidence sequences for adaptively chosen regions in d > 2 dimensions.",
       "tasks_count": 9,
       "status": "Top 20 Selected",
       "top20_rank": 2,
@@ -1297,9 +1298,9 @@
       ],
       "consensus_100": 92,
       "codex_critique": "Strongest frontier question. The existing Li–Zhang–Tuo preprint tests global or prespecified regions. Specify who chooses the next region, what observations they have seen and which false claim is controlled at stopping. Compare power with honest sample splitting. Zhang is the proposed PI, and Tuo’s calibration target is integral. Validation preprint, v2",
-      "panel_critique": "Top-tier Statistics proposal solving selective/post-selection inference when analysts hunt adaptively for simulator failure subdomains (Zhang & Tuo).",
-      "refined_pitch": "Post-selection and sequential anytime-valid validation of imperfect physical simulators when analysts adaptively search for local failure subdomains.",
-      "watchout_resolution": "Compare power directly against honest sample-splitting under adaptive subdomain selection rules, extending Li, Zhang & Tuo (arXiv:2604.17144v2)."
+      "panel_critique": "Top-tier Statistics proposal solving post-selection inference and tolerance-band equivalence when analysts hunt adaptively for simulator failure regions beyond fixed-domain FMMT (Zhang & Tuo).",
+      "refined_pitch": "Post-selection e-processes and RKHS-constrained time-uniform tolerance-band confidence sequences when analysts search adaptively for failure regions in multi-input (d > 2) physical simulators.",
+      "watchout_resolution": "Keep i.i.d. prespecified-region equality testing (Li, Zhang & Tuo, arXiv:2604.17144v2) and its 1D shear-layer example as completed baseline, centering new theory on data-chosen regions and continuum tolerance bounds ||delta|| <= tau."
     },
     {
       "id": "P024",
@@ -1328,8 +1329,8 @@
       "consensus_100": 85,
       "codex_critique": "A protected functional and a specified information set give this a tractable lower-bound problem. Show when the proposed release achieves that bound and where misspecification breaks protection. Existing GP work already shapes predictive uncertainty through added noise. A faster semidefinite solver alone is incremental. Published privacy baseline",
       "panel_critique": "Sharp minimax lower bounds and semidefinite mechanisms for inferential privacy in nonparametric regression (Tuo & Gutman).",
-      "refined_pitch": "Minimax information-theoretic lower bounds and scalable semidefinite covariance-shaping algorithms for Bayesian inferential privacy in nonparametric regression.",
-      "watchout_resolution": "Prove minimax optimality for a protected functional under prior misspecification, going well beyond faster SDP solvers for Technometrics (2026)."
+      "refined_pitch": "Minimax information-theoretic lower bounds for named protected functionals under prior misspecification and scalable semidefinite mechanisms in nonparametric regression.",
+      "watchout_resolution": "Lead with sharp minimax risk rates for protected functionals under misspecified priors, advancing beyond single-release Gaussian-prior SDP obfuscation (Bhattacharya, Chen & Tuo, Technometrics 2025)."
     },
     {
       "id": "P025",
@@ -1358,7 +1359,7 @@
       "consensus_100": 94,
       "codex_critique": "An excellent single-PI proposal if Tuo defines the distribution of input functions, observable outputs and norm that identify the projected operator. Two operators can agree on every observed forcing and differ elsewhere. A recovery bound that accounts for limited excitation and numerical error would distinguish this from existing functional-output calibration. Functional-output precedent",
       "panel_critique": "Ranked #1 by Panel Critic and #3 by Codex: Single-PI Sobolev operator calibration for PDE and neural-operator computer experiments.",
-      "refined_pitch": "Sobolev identifiability and minimax L2 operator calibration for PDE-driven computer experiments and neural operators (FNO/DeepONet) under boundary and constitutive misspecification.",
+      "refined_pitch": "Sobolev identifiability and minimax L2 operator calibration for PDE-driven computer experiments and neural operators (FNO/DeepONet) under boundary and constitutive misspecification (reusing SIKA-GP as an existing computational primitive).",
       "watchout_resolution": "Define input forcing excitation distributions and prove operator-norm recovery bounds beyond finite-PCA scalarization."
     },
     {
@@ -1370,7 +1371,7 @@
       "team": "Rui Tuo (PI, ISEN), Xianyang Zhang (Co-PI, STAT)",
       "tuo_methods": "Multi-Level Gaussian Processes, robust minimax budget allocation, conformal bias-detection diagnostics",
       "compute_and_lab": "TAMU HPRC multi-mesh PDE solver suites",
-      "summary": "Characterizes optimal sample allocation across simulation fidelities when low-fidelity solvers exhibit localized structural bias rather than smooth autoregressive error.",
+      "summary": "Characterizes optimal sample allocation across simulation fidelities when low-fidelity solvers exhibit localized structural bias beyond smooth autoregressive error.",
       "tasks_count": 8,
       "status": "Top 20 Selected",
       "top20_rank": 3,
@@ -1387,9 +1388,9 @@
       ],
       "consensus_100": 86,
       "codex_critique": "The cleanest Tuo-led advance. Define prediction loss and total cost, then exhibit a localized bias for which the published nested allocation wastes budget. The theorem needs an overlap or high-fidelity sampling condition under which the bias is learnable. Compare with high-fidelity-only and nested designs at equal cost. Chen–Tuo baseline",
-      "panel_critique": "Ranked #1 by Codex (49/50): Sample-optimal multi-fidelity design when cheap simulators carry localized, non-nested bias (submit in place of raw seed Project 2).",
+      "panel_critique": "Ranked #1 by Reviewer 1 (49/50): Sample-optimal multi-fidelity design when cheap simulators carry localized, non-nested bias.",
       "refined_pitch": "Sample-optimal experimental allocation across non-nested, locally biased multi-fidelity simulators where standard Kennedy-O'Hagan nested designs waste compute.",
-      "watchout_resolution": "State explicit overlap/high-fidelity sampling conditions under which localized low-fidelity bias is learnable at fixed total budget; submit in place of raw seed Project 2."
+      "watchout_resolution": "State explicit overlap/high-fidelity sampling conditions under which localized low-fidelity bias is learnable at fixed total budget; reuse nested fixed-budget design (G. Chen & R. Tuo, JSPI 2025, DMS-2312173) as baseline."
     },
     {
       "id": "P027",
@@ -1447,9 +1448,9 @@
       ],
       "consensus_100": 84,
       "codex_critique": "Particularly credible scientifically and empirically. Define equivalence on the common-support population, specify an engineering tolerance and quantify size under serial dependence. Withhold contiguous periods or whole assets. Tuo already published on temporal overfitting in wind curves, so the contribution must be valid comparison under joint drift and dependence. Temporal-overfitting baseline",
-      "panel_critique": "Rigorous spatio-temporal functional equivalence testing under joint serial dependence and covariate drift, extending Tuo's Technometrics wind-curve work.",
-      "refined_pitch": "Deconfounding temporal overfitting and covariate drift in nonstationary spatio-temporal functional curve comparisons across engineering assets.",
-      "watchout_resolution": "Withhold contiguous multi-month blocks and whole assets to establish valid Type-I size under joint serial dependence and regime drift."
+      "panel_critique": "Rigorous spatio-temporal functional equivalence testing under joint serial dependence and covariate drift, extending Prakash, Tuo & Ding (Technometrics 2022) and Tuo's temporal-overfitting theory.",
+      "refined_pitch": "Dependent two-sample functional inference deconfounding serial autocorrelation and nonstationary covariate drift across multi-asset engineering curves.",
+      "watchout_resolution": "Specify what changes relative to existing temporal-overfitting and GP wind-curve papers by withholding contiguous multi-month blocks and whole assets under regime drift."
     },
     {
       "id": "P029",
@@ -1507,9 +1508,9 @@
       ],
       "consensus_100": 85,
       "codex_critique": "Tuo already coauthored work on private change detection. The new question is the detection delay paid to protect both individual observations and a latent state under continual release. Define both guarantees and measure delay at matched false-alarm burden. Retrospective segmentation cannot establish alarm performance. Zhang leads as written. Prior private change-detection paper",
-      "panel_critique": "Cleanly unifies record-level differential privacy (Tuo JMLR 2021) and state-level inferential privacy (Technometrics 2026) in online change-point detection with Zhang.",
-      "refined_pitch": "Online high-dimensional change-point detection under simultaneous record-level differential privacy and latent-state inferential privacy.",
-      "watchout_resolution": "Quantify prospective detection delay at matched false-alarm burden under continual observation release, extending Tuo (JMLR 2021) and fastcpd (JSS 2026)."
+      "panel_critique": "Simultaneous record-level differential privacy and latent-state inferential privacy under continual release, advancing online DP detection (Zhang, Krehbiel, Tuo et al., JMLR 2021).",
+      "refined_pitch": "Online high-dimensional change-point detection under simultaneous record-level differential privacy and latent-state inferential privacy under continual release.",
+      "watchout_resolution": "Quantify prospective detection delay at matched false-alarm burden, advancing online differentially private detection (Zhang, Krehbiel, Tuo et al., JMLR 2021) while using offline fastcpd (JSS 2026) only as an oracle benchmark."
     },
     {
       "id": "P031",
@@ -1578,7 +1579,7 @@
       "solicitation": "NSF CISE Robust Intelligence + DCL 26-023",
       "title": "Genesis Mission: Closed-Loop Active Scientific Discovery with Hallucination-Bounded Generative World Models",
       "team": "Rui Tuo (PI), Xianyang Zhang (Co-PI, STAT), Raymundo Arroyave (Co-PI, MSEN)",
-      "tuo_methods": "Subdomain physical validation of generative surrogates, safe multi-fidelity Bayesian optimization, martingale stopping",
+      "tuo_methods": "Sequential out-of-distribution risk gating of generative surrogates, safe multi-fidelity Bayesian optimization, martingale stopping",
       "compute_and_lab": "TAMU HPRC ACES + autonomous materials/chemical synthesis simulation & lab loops",
       "summary": "Prevents AI-driven scientific discovery agents from chasing generative model hallucinations by gating candidate selection through sequential RKHS physical consistency monitors.",
       "tasks_count": 9,
@@ -1779,7 +1780,7 @@
       "codex_critique": "A good Zhang-led project if it defines the coverage unit. Simultaneous coverage over an independently sampled trajectory differs from conditional coverage at every state. Once the algorithm corrects a rollout, its future error law changes. Compare against trajectory-level calibration and report interval width as well as coverage.",
       "panel_critique": "Strong CISE Future CoRe (RI) pick: simultaneous conformal/martingale rollout tubes with minimal GP discrepancy corrections in chaotic neural PDE solvers (Zhang & Tuo).",
       "refined_pitch": "Simultaneous trajectory-level conformal and martingale calibration with minimal-norm GP discrepancy nudges for long-horizon autoregressive neural PDE rollouts.",
-      "watchout_resolution": "Respects Future CoRe's 2-proposal/12-month cap; account explicitly for post-intervention distribution shift once rollout corrections trigger."
+      "watchout_resolution": "Respects Future CoRe's 2-proposal/yr cap; characterize how rollout nudges alter subsequent state distributions along chaotic attractors."
     },
     {
       "id": "P040",
@@ -1838,8 +1839,8 @@
       "consensus_100": 86,
       "codex_critique": "Strongest security concept. The scientific unit is the information disclosed by the **entire sequence** of authorized queries. State the protected quantity, external knowledge, budget and utility loss. A per-query posterior variance floor does not establish protection after repeated releases. Distinguish these aims from P024 before developing both. SaTC research criteria",
       "panel_critique": "Top cybersecurity proposal: bounds cumulative information leakage across an entire sequence of T adaptive black-box twin queries (Tuo, Tian, Gutman).",
-      "refined_pitch": "Cumulative information-leakage bounds and adaptive query-budget defenses protecting shared engineering digital-twin APIs against sequential black-box inversion.",
-      "watchout_resolution": "Respects SaTC 2.0's 2-proposal/12-month investigator cap and cleanly separates dynamic multi-query composition from static single-release GP obfuscation."
+      "refined_pitch": "Information-theoretic converse bounds and randomized black-box query-budget mechanisms against adaptive multi-query inversion of scientific APIs.",
+      "watchout_resolution": "Respects SaTC 2.0's 2-proposal/yr cap; studies randomized per-query API responses and adaptive query stopping in general Gaussian channels, distinct from P002's batch preform-to-finisher enclave."
     },
     {
       "id": "P042",
@@ -2688,9 +2689,9 @@
       "solicitation": "AFOSR Core BAA (FA9550-26-S-0001 · CompMath)",
       "title": "Dimension-Free Sparse Additive Deep Gaussian Processes for High-Dimensional PDE Parameter Spaces",
       "team": "Rui Tuo (PI, ISEN), Chao Tian (Co-PI, ECE)",
-      "tuo_methods": "Deep additive kernel learning (AISTATS 2025), functional ANOVA decomposition, SIKA-GP",
+      "tuo_methods": "Interaction-order sample-complexity bounds, higher-order functional ANOVA Deep GP operators (reusing existing SIKA-GP solver)",
       "compute_and_lab": "TAMU HPRC ACES 100-to-1,000 dimensional stochastic PDE benchmarks",
-      "summary": "Overcomes the curse of dimensionality in aerospace uncertainty quantification by discovering low-dimensional additive interaction hierarchies inside deep Gaussian processes.",
+      "summary": "Establishes how sample complexity scales with interaction order when learning hierarchical functional-ANOVA Deep GP operators on 100-to-1,000D stochastic PDEs, reusing static SIKA-GP (DMS-2312173) as an inner solver.",
       "tasks_count": 8,
       "status": "Top 20 Selected",
       "top20_rank": 18,
@@ -2708,8 +2709,8 @@
       "consensus_100": 86,
       "codex_critique": "Best AFOSR option for Tuo to lead. State dependence on active variables, interaction order and the cost of discovering them. Test a PDE with a known nonadditive interaction strong enough to defeat the method. That would give “effective dimension” empirical meaning. AFOSR core BAA",
       "panel_critique": "Top DoD proposal (#1 AFOSR in Codex & #3 overall in Panel Critic): sparse additive Deep GPs for 100-1,000D stochastic PDEs with explicit interaction-discovery complexity (Tuo & Tian).",
-      "refined_pitch": "Hierarchical sparse additive Deep Gaussian Processes and SIKA-GP solvers for 100-to-1,000-dimensional stochastic PDE parameter spaces on HPRC ACES.",
-      "watchout_resolution": "State explicit sample-complexity dependence on interaction order and active-subspace discovery cost, and test on a non-additive shock PDE benchmark."
+      "refined_pitch": "Interaction-order sample-complexity bounds and higher-order functional-ANOVA Deep GP operators for 100-to-1,000D stochastic PDE parameter spaces on HPRC ACES.",
+      "watchout_resolution": "Lead with minimax dependence on interaction order and active-subspace discovery cost on non-additive shock PDEs, reusing static SIKA-GP (DMS-2312173) strictly as an inner linear-algebra primitive."
     },
     {
       "id": "P071",
@@ -2806,9 +2807,9 @@
       "track": "DoD ONR & ARO (Naval, Autonomy & Materials)",
       "agency": "ARO",
       "solicitation": "ARO Core BAA ,  Mechanical Sciences / Materials Design",
-      "title": "Multi-Fidelity Ballistic and High-Strain-Rate Constitutive Calibration With Subdomain Failure Guarantees",
+      "title": "Multi-Fidelity Ballistic and High-Strain-Rate Constitutive Calibration Near Shear-Band Onset",
       "team": "Rui Tuo (PI), Xianyang Zhang (Co-PI, STAT), Brady Lea or MSEN/MEEN Impact Mechanics Co-PI",
-      "tuo_methods": "Subdomain validation of Johnson-Cook/Zerilli-Armstrong plasticity models, sequential Kolsky-bar design",
+      "tuo_methods": "Nonstationary regime localization for Johnson-Cook/Zerilli-Armstrong plasticity, sequential Kolsky-bar experimental design",
       "compute_and_lab": "Split-Hopkinson pressure bar & high-speed digital image correlation + HPRC hydrocode ensembles",
       "summary": "Identifies strain-rate and triaxiality regimes where empirical armor constitutive models break down, sequentially targeting high-rate experiments near adiabatic shear-band onset.",
       "tasks_count": 8,
@@ -2827,9 +2828,9 @@
       ],
       "consensus_100": 70,
       "codex_critique": "A generic subdomain validation method belongs in P023 or P014. This version depends on an unresolved impact-mechanics collaborator, access to specialist measurements and a material-specific ground truth.",
-      "panel_critique": "Hold: subdomain validation core belongs in P023/P014 unless a TAMU Kolsky-bar Co-PI leads.",
+      "panel_critique": "Hold: high-strain-rate localization requires a dedicated TAMU Kolsky-bar impact mechanics Co-PI to lead.",
       "refined_pitch": "Identifies strain-rate and triaxiality regimes where empirical armor constitutive models break down, sequentially targeting high-rate experiments near adiabatic shear-band onset.",
-      "watchout_resolution": "Hold: subdomain validation core belongs in P023/P014 unless a TAMU Kolsky-bar Co-PI leads."
+      "watchout_resolution": "Hold: high-strain-rate localization requires a dedicated TAMU Kolsky-bar impact mechanics Co-PI to lead."
     },
     {
       "id": "P075",
@@ -2859,7 +2860,7 @@
       "codex_critique": "The identifiability question distinguishes this from routine predictive maintenance. Exhibit two degradation mechanisms that look alike under feedback, then show which recorded variable separates them. NASA C-MAPSS is simulated. Attribution in a fleet requires controller histories and independently adjudicated maintenance events. NASA simulator data",
       "panel_critique": "Strong ONR reserve: closed-loop GP identifiability unmasking FADEC engine degradation (Tuo, Bukkapatnam, Zhang).",
       "refined_pitch": "Closed-loop Gaussian process identifiability and sequential e-detector attribution separating hidden mechanical degradation from active feedback fuel-trim compensation.",
-      "watchout_resolution": "Exhibit two distinct degradation mechanisms indistinguishable in closed-loop output alone and prove which logged actuator/side-channel stream separates them."
+      "watchout_resolution": "Characterize how controller feedback masks open-loop degradation and prove which logged actuator and side-channel streams restore identifiability."
     },
     {
       "id": "P076",
@@ -3046,11 +3047,11 @@
       "track": "DOE ASCR SciML, Fusion & Nuclear",
       "agency": "DOE",
       "solicitation": "DOE ASCR Applied Math (DE-FOA-0003665)",
-      "title": "Scalable Multi-Fidelity Operator Calibration and Subdomain Validation for Exascale Multi-Physics Codes",
+      "title": "Scalable Multi-Fidelity Operator Calibration Disentangling Mesh Discretization and Closure Bias in Multi-Physics Codes",
       "team": "Rui Tuo (PI, ISEN), Jean Ragusa (Co-PI, NUEN & TAMIDS), Xianyang Zhang (Co-PI, STAT)",
       "tuo_methods": "Multi-Level Operator GPs, Projected Kernel Calibration of coupled neutronics-thermal-hydraulics PDEs, SIKA-GP",
       "compute_and_lab": "TAMU HPRC ACES + MOOSE/Cardinal open-source multi-physics reactor simulation suites",
-      "summary": "Provides statistically consistent parameter calibration and local discrepancy bounds for coupled multi-physics PDE solvers when high-resolution transport runs cost thousands of GPU-hours.",
+      "summary": "Separates numerical mesh discretization error from physical interface closure discrepancy in coupled multi-physics PDE solvers when high-resolution transport runs cost thousands of GPU-hours.",
       "tasks_count": 9,
       "status": "Top 20 Selected",
       "top20_rank": 20,
@@ -3068,8 +3069,8 @@
       "consensus_100": 85,
       "codex_critique": "Best DOE science. Use a coupled-code benchmark to distinguish discretization error from physical discrepancy and show which observations identify each. A finer mesh checks convergence to the code’s solution. Physical validation requires a separate comparator. P025 covers much of the mathematical territory. ASCR needs a specific computational advance and a suitable review route. DOE FY27 notice, ASCR section",
       "panel_critique": "Top DOE ASCR proposal: separates mesh discretization error from physical interface discrepancy in coupled MOOSE/Cardinal multiphysics codes (Tuo, Ragusa, Zhang).",
-      "refined_pitch": "Multi-fidelity operator calibration separating numerical mesh discretization error from physical closure discrepancy in coupled MOOSE/Cardinal multiphysics codes.",
-      "watchout_resolution": "Coordinate with Jean Ragusa's INL/LLNL radiation-transport collaborators when targeting targeted DOE ASCR Applied Math / SciDAC calls, keeping mathematical scope distinct from single-PI P025."
+      "refined_pitch": "Multi-fidelity operator calibration separating numerical mesh discretization error from physical closure discrepancy in coupled MOOSE/Cardinal multiphysics codes (reusing SIKA-GP as an existing accelerator).",
+      "watchout_resolution": "Coordinate with Jean Ragusa's INL/LLNL radiation-transport collaborators when targeting DOE ASCR Applied Math / SciDAC calls, keeping scope distinct from single-PI P025."
     },
     {
       "id": "P083",
@@ -3316,11 +3317,11 @@
       "track": "Semiconductor, Space, Energy & Resilience",
       "agency": "SRC / NSF Semi",
       "solicitation": "NSF / Semiconductor Research Corporation (SRC) Joint Packaging & Metrology Calls",
-      "title": "Virtual-Physical Metrology Fusion and Subdomain Overlay Control for Heterogeneous 3D Chiplet Packaging",
+      "title": "Virtual-Physical Metrology Fusion and Die-Level Overlay Control for Heterogeneous 3D Chiplet Packaging",
       "team": "Rui Tuo (PI), Satish Bukkapatnam (Co-PI, ISEN), ECE Packaging/Cleanroom Co-PI",
       "tuo_methods": "Multi-Level GP warpage emulation, selective cross-wafer borrowing, cost-aware e-beam/optical metrology routing",
       "compute_and_lab": "TAMU AggieFab cleanroom CMP & Bruker/Zygo 3D wafer bow/step-height metrology + HPRC",
-      "summary": "Predicts die-level thermomechanical warpage during hybrid bonding of 3D chiplets, routing sparse high-resolution metrology only to wafer subdomains at risk of interconnect misalignment.",
+      "summary": "Predicts die-level thermomechanical warpage during hybrid bonding of 3D chiplets, routing sparse high-resolution metrology only to die zones at risk of interconnect misalignment.",
       "tasks_count": 9,
       "status": "Strong Reserve",
       "top20_rank": null,
@@ -3338,7 +3339,7 @@
       "consensus_100": 74,
       "codex_critique": "Cost-aware metrology is a strong Tuo fit. CMP and wafer-bow tools do not establish access to bonded chiplet lots, overlay reference measurements, or a current joint NSF/SRC call. An SRC consortium exists. A submitted project needs a matching opportunity and packaging partner. SRC SPARC",
       "panel_critique": "Promising SRC/packaging reserve at AggieFab; requires a named ECE packaging Co-PI and active SRC SPARC call.",
-      "refined_pitch": "Predicts die-level thermomechanical warpage during hybrid bonding of 3D chiplets, routing sparse high-resolution metrology only to wafer subdomains at risk of interconnect misalignment.",
+      "refined_pitch": "Predicts die-level thermomechanical warpage during hybrid bonding of 3D chiplets, routing sparse high-resolution metrology only to die zones at risk of interconnect misalignment.",
       "watchout_resolution": "Promising SRC/packaging reserve at AggieFab; requires a named ECE packaging Co-PI and active SRC SPARC call."
     },
     {

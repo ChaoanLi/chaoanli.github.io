@@ -16,9 +16,9 @@ A restricted historical slice used standard and continuing grants with initial a
 
 ## Primary sources and references
 
-- NSF award API search documentation — https://www.research.gov/common/webapi/awardapisearch-v1.htm
-- AMDO award-search entry — https://www.nsf.gov/awardsearch/search-results?ProgEleCode=361Y00&BooleanElement=Any&BooleanRef=Any&ActiveAwards=true
-- Example of a record without an abstract — https://api.nsf.gov/services/v1/awards/2010792.json
-- CMMI program context — https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation
+- NSF award API search documentation : https://www.research.gov/common/webapi/awardapisearch-v1.htm
+- AMDO award-search entry : https://www.nsf.gov/awardsearch/search-results?ProgEleCode=361Y00&BooleanElement=Any&BooleanRef=Any&ActiveAwards=true
+- Example of a record without an abstract : https://api.nsf.gov/services/v1/awards/2010792.json
+- CMMI program context : https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation
 
 Question for discussion: Design a reproducible portfolio query. Specify dates, program codes, funding field, unit and treatment of collaborations. Explain one claim about acceptance rates that the resulting data cannot support.

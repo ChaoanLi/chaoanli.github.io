@@ -16,10 +16,10 @@ Keep the dated service fact, paper finding and inferred question in separate fie
 
 ## Primary sources and references
 
-- Qing Li, public university CV, PDF p. 11 — https://www.engineering.iastate.edu/people/files/2024/08/LiQ_CV_2023-2024.pdf
-- Li, Guo and Kim, recurring events — https://doi.org/10.1080/00949655.2020.1792907
-- Katherine Fu, public university CV, PDF p. 24 — https://edrl.engr.wisc.edu/wp-content/uploads/sites/142/2022/02/CV_Fu_Katherine_Feb1-2022.pdf
-- Song and Fu, design by analogy — https://doi.org/10.1115/1.4053683
-- NSF panelist confidentiality form — https://nsf-gov-resources.nsf.gov/files/COI-Confidentiality-Panelists-NSF_Form_1230P.pdf
+- Qing Li, public university CV, PDF p. 11 : https://www.engineering.iastate.edu/people/files/2024/08/LiQ_CV_2023-2024.pdf
+- Li, Guo and Kim, recurring events : https://doi.org/10.1080/00949655.2020.1792907
+- Katherine Fu, public university CV, PDF p. 24 : https://edrl.engr.wisc.edu/wp-content/uploads/sites/142/2022/02/CV_Fu_Katherine_Feb1-2022.pdf
+- Song and Fu, design by analogy : https://doi.org/10.1115/1.4053683
+- NSF panelist confidentiality form : https://nsf-gov-resources.nsf.gov/files/COI-Confidentiality-Panelists-NSF_Form_1230P.pdf
 
 Question for discussion: For one named researcher, give the exact historical service label, one measured result from a paper and a separately labeled question that result suggests. Leave future panel membership unknown.

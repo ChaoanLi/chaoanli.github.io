@@ -1,14 +1,15 @@
-# Cross-Validated Top 20 Federal Grant Proposals for Dr. Rui Tuo (Selected from 100 Audited Concepts)
+# Selected Top 20 Federal Grant Proposals for Dr. Rui Tuo (Distilled from 100 Audited Concepts)
 
 **Date:** 2026-12-03  
 **Investigator Focus:** Dr. Rui Tuo (Associate Professor, ISEN & Courtesy Statistics, Texas A&M University)  
-**Validation Workflow:** 100 multi-agency concepts generated across 10 federal funding tracks, then independently cross-validated by (1) OpenAI ChatGPT/Codex CLI (gpt-6.2-astra with live solicitation & eligibility verification) and (2) an independent 5-axis Federal Grant Panel Critic auditing publication lineage, TAMU hardware/HPRC feasibility, departed-faculty traps, and active-grant non-overlap.
+**Validation Workflow:** 100 multi-agency concepts generated across 10 federal funding tracks, then scored via two structured model-assisted desk assessments: (1) live solicitation, career-stage eligibility, and non-overlap verification (Reviewer 1, /50) and (2) a 5-axis technical panel rubric covering intellectual merit, TAMU hardware/HPRC feasibility, and roster readiness (Reviewer 2, /50). Selected Top-20 concepts are grouped and ordered strategically by agency track and submission readiness.
 
 ## Key Audit Safeguards Applied During Cross-Validation
 - Career-stage & solicitation gates: Dr. Tuo (PhD 2013, tenured Assoc. Prof. Sept 2025) screened out of ineligible NSF CAREER, ONR YIP (PhD >= 2019), NASA STRG ECF, and NSF MCA (requires 3 yrs in rank; ENG/MPS non-participating).
 - Archived or closed calls rerouted/cut: MATH-DT (24-559) rerouted to active anytime NSF 26-520; closed FY27 DURIP, closed NSF PFI-TT, archived NSF S&AS, and archived NSF IRES eliminated.
 - Departed or conflicted faculty caught: Replaced departed former TAMU faculty (M. Katzfuss -> UW-Madison, L. Xie -> Harvard, P. Mukherjee -> Purdue, P. Hur -> GIST, K. Hara -> Stanford, A. Talebpour -> UIUC, Y. Ding -> Georgia Tech) and conflicted DARPA PM (R. Jafari) with verified active TAMU collaborators.
 - Investigator submission caps enforced: Kept at most 1-2 picks in capped calls (NSF Future CoRe 25-543: max 2/yr; NSF SaTC 2.0 25-515: max 2 RES/yr).
+- Published-method reuse vs. new result demarcation: Each concept identifies the published method it reuses (e.g. i.i.d. FMMT arXiv:2604.17144v2, static SIKA-GP ICML 2026, single-release scalar GP privacy Technometrics 2025, offline fastcpd JSS 2026) and the new theorem or experiment for which support is sought.
 
 ## Selected Top 20 Proposals Across Federal Agencies
 
@@ -18,17 +19,17 @@
 - **Core Mathematical & AI Methods:** Operator-valued RKHS projected calibration, Sobolev convergence rates under model misspecification, SIKA-GP acceleration
 - **Compute & Experimental Platform:** TAMU HPRC ACES neural-operator vs. operator-GP PDE benchmarks
 - **Review score:** **94/100** (Reviewer 1: `47/50`, Reviewer 2: `47/50`)
-- **Research summary:** Sobolev identifiability and minimax L2 operator calibration for PDE-driven computer experiments and neural operators (FNO/DeepONet) under boundary and constitutive misspecification.
+- **Research summary:** Sobolev identifiability and minimax L2 operator calibration for PDE-driven computer experiments and neural operators (FNO/DeepONet) under boundary and constitutive misspecification (reusing SIKA-GP as an existing computational primitive).
 - **Remaining concern and mitigation:** Define input forcing excitation distributions and prove operator-norm recovery bounds beyond finite-PCA scalarization.
 
-### #2 · `P023` · Sequential and Post-Selection Validation of Imperfect Computer Models
+### #2 · `P023` · Adaptive Failure-Region Discovery and Tolerance-Band Confidence Sequences for Imperfect Computer Models
 - **Target Agency & Solicitation:** NSF · `NSF 26-520 (DMS Statistics)`
 - **PI & Co-PI Team:** Xianyang Zhang (PI, STAT), Rui Tuo (Co-PI, ISEN)
-- **Core Mathematical & AI Methods:** Subdomain L2 validation, martingale e-processes, selective inference over data-chosen failure regions
-- **Compute & Experimental Platform:** TAMU HPRC Grace/ACES simulation testbeds + fluid shear-layer and solid-mechanics validation benchmarks
+- **Core Mathematical & AI Methods:** Time-uniform tolerance-band confidence sequences under RKHS smoothness, post-selection e-processes over data-chosen regions, sequential active sampling
+- **Compute & Experimental Platform:** TAMU HPRC ACES ensembles + multi-input (d > 2) CFD and solid-mechanics validation benchmarks
 - **Review score:** **92/100** (Reviewer 1: `48/50`, Reviewer 2: `44/50`)
-- **Research summary:** Post-selection and sequential anytime-valid validation of imperfect physical simulators when analysts adaptively search for local failure subdomains.
-- **Remaining concern and mitigation:** Compare power directly against honest sample-splitting under adaptive subdomain selection rules, extending Li, Zhang & Tuo (arXiv:2604.17144v2).
+- **Research summary:** Post-selection e-processes and RKHS-constrained time-uniform tolerance-band confidence sequences when analysts search adaptively for failure regions in multi-input (d > 2) physical simulators.
+- **Remaining concern and mitigation:** Keep i.i.d. prespecified-region equality testing (Li, Zhang & Tuo, arXiv:2604.17144v2) and its 1D shear-layer example as completed baseline, centering new theory on data-chosen regions and continuum tolerance bounds ||delta|| <= tau.
 
 ### #3 · `P026` · Sample-Optimal Multi-Fidelity Experimental Design Under Non-Nested and Biased Information Sources
 - **Target Agency & Solicitation:** NSF · `NSF 26-520 (DMS Statistics)`
@@ -37,7 +38,7 @@
 - **Compute & Experimental Platform:** TAMU HPRC multi-mesh PDE solver suites
 - **Review score:** **86/100** (Reviewer 1: `49/50`, Reviewer 2: `37/50`)
 - **Research summary:** Sample-optimal experimental allocation across non-nested, locally biased multi-fidelity simulators where standard Kennedy-O'Hagan nested designs waste compute.
-- **Remaining concern and mitigation:** State explicit overlap/high-fidelity sampling conditions under which localized low-fidelity bias is learnable at fixed total budget; submit in place of raw seed Project 2.
+- **Remaining concern and mitigation:** State explicit overlap/high-fidelity sampling conditions under which localized low-fidelity bias is learnable at fixed total budget; reuse nested fixed-budget design (G. Chen & R. Tuo, JSPI 2025, DMS-2312173) as baseline.
 
 ### #4 · `P057` · Mathematical Foundations of Multi-Rate, Multi-Resolution Digital Twins Under Model Discrepancy
 - **Target Agency & Solicitation:** NSF · `NSF 26-520 (DMS CompMath & Stat) + DCL 26-023`
@@ -51,7 +52,7 @@
 ### #5 · `P022` · Multidimensional Kernel Packets: Quasi-Linear Exact Inference for Matérn Fields on Irregular Geometries
 - **Target Agency & Solicitation:** NSF · `NSF 26-520 (DMS CompMath & Statistics)`
 - **PI & Co-PI Team:** Rui Tuo (PI, ISEN), Anirban Bhattacharya (Co-PI, STAT), Andrea Bonito (Co-PI, MATH)
-- **Core Mathematical & AI Methods:** Compactly supported linear combinations of Matérn kernels, sparse precision factorizations, boundary-PDE green's functions
+- **Core Mathematical & AI Methods:** Compactly supported linear combinations of Matérn kernels, sparse precision factorizations, boundary-PDE Green's functions
 - **Compute & Experimental Platform:** TAMU HPRC ACES CPU/GPU nodes + million-point spatial & computer-experiment datasets
 - **Review score:** **87/100** (Reviewer 1: `43/50`, Reviewer 2: `44/50`)
 - **Research summary:** Multidimensional Kernel Packets via localized finite-element Green's-function stencils for quasi-linear Matérn inference on non-tensor 2D/3D geometries.
@@ -63,8 +64,8 @@
 - **Core Mathematical & AI Methods:** RKHS inferential privacy, rank-deficient semidefinite programming, minimax privacy-utility trade-off rates
 - **Compute & Experimental Platform:** TAMU HPRC ACES optimization benchmarks
 - **Review score:** **85/100** (Reviewer 1: `46/50`, Reviewer 2: `39/50`)
-- **Research summary:** Minimax information-theoretic lower bounds and scalable semidefinite covariance-shaping algorithms for Bayesian inferential privacy in nonparametric regression.
-- **Remaining concern and mitigation:** Prove minimax optimality for a protected functional under prior misspecification, going well beyond faster SDP solvers for Technometrics (2026).
+- **Research summary:** Minimax information-theoretic lower bounds for named protected functionals under prior misspecification and scalable semidefinite mechanisms in nonparametric regression.
+- **Remaining concern and mitigation:** Lead with sharp minimax risk rates for protected functionals under misspecified priors, advancing beyond single-release Gaussian-prior SDP obfuscation (Bhattacharya, Chen & Tuo, Technometrics 2025).
 
 ### #7 · `P028` · Deconfounding Temporal Overfitting in Nonstationary Spatio-Temporal Functional Comparison
 - **Target Agency & Solicitation:** NSF · `NSF 26-520 (DMS Statistics)`
@@ -72,8 +73,8 @@
 - **Core Mathematical & AI Methods:** DSWE curve comparison, pre-whitened Kernel Packets, wild bootstrap and e-value two-sample tests under strong autocorrelation
 - **Compute & Experimental Platform:** Wind-farm, industrial sensor, and environmental monitoring archives on HPRC
 - **Review score:** **84/100** (Reviewer 1: `45/50`, Reviewer 2: `39/50`)
-- **Research summary:** Deconfounding temporal overfitting and covariate drift in nonstationary spatio-temporal functional curve comparisons across engineering assets.
-- **Remaining concern and mitigation:** Withhold contiguous multi-month blocks and whole assets to establish valid Type-I size under joint serial dependence and regime drift.
+- **Research summary:** Dependent two-sample functional inference deconfounding serial autocorrelation and nonstationary covariate drift across multi-asset engineering curves.
+- **Remaining concern and mitigation:** Specify what changes relative to existing temporal-overfitting and GP wind-curve papers by withholding contiguous multi-month blocks and whole assets under regime drift.
 
 ### #8 · `P030` · Differentially Private and Inferentially Private Online Change-Point Detection in High Dimensions
 - **Target Agency & Solicitation:** NSF · `NSF 26-520 (DMS Statistics)`
@@ -81,26 +82,26 @@
 - **Core Mathematical & AI Methods:** Differentially private sequential segmentation, fastcpd quasi-Newton updates, inferential-privacy covariance masking
 - **Compute & Experimental Platform:** TAMU HPRC streaming telemetry & syndicated surveillance benchmarks
 - **Review score:** **85/100** (Reviewer 1: `43/50`, Reviewer 2: `42/50`)
-- **Research summary:** Online high-dimensional change-point detection under simultaneous record-level differential privacy and latent-state inferential privacy.
-- **Remaining concern and mitigation:** Quantify prospective detection delay at matched false-alarm burden under continual observation release, extending Tuo (JMLR 2021) and fastcpd (JSS 2026).
+- **Research summary:** Online high-dimensional change-point detection under simultaneous record-level differential privacy and latent-state inferential privacy under continual release.
+- **Remaining concern and mitigation:** Quantify prospective detection delay at matched false-alarm burden, advancing online differentially private detection (Zhang, Krehbiel, Tuo et al., JMLR 2021) while using offline fastcpd (JSS 2026) only as an oracle benchmark.
 
-### #9 · `P001` · Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing
+### #9 · `P001` · Genesis Mission: Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing
 - **Target Agency & Solicitation:** NSF · `NSF 26-515 (CMMI AMDO) + DCL 26-023 (Genesis)`
 - **PI & Co-PI Team:** Rui Tuo (PI, ISEN), Satish Bukkapatnam (Co-PI, ISEN), Xianyang Zhang (Co-PI, STAT)
-- **Core Mathematical & AI Methods:** Gaussian diffusion priors, Deep GP EOF expansion, SIKA-GP last-layer Bayesian compression, Kernel Packets
-- **Compute & Experimental Platform:** TAMU HPRC ACES (GH200/H100 GPUs) + Optomec LENS MTS 500 hybrid DED-CNC, coaxial IR video, AE, Zygo 3D interferometry, SkyScan micro-CT
+- **Core Mathematical & AI Methods:** PDE-video diffusion distillation, reused SIKA-GP Bayesian head, causal Kernel-Packet filtering, time-uniform tolerance-band confidence sequences
+- **Compute & Experimental Platform:** TAMU HPRC ACES (~15,000 GH200/H100 GPU-hrs) + Optomec LENS MTS 500 3-axis DED-mill & IMS Haas 5-axis CNC (N=36 sibling builds), ThermaViz IR, AE, CNIC MFS15050 force, Zygo 3D, thin-pin SkyScan micro-CT
 - **Review score:** **85/100** (Reviewer 1: `43/50 (after reroute/upgrade)`, Reviewer 2: `42/50`)
-- **Research summary:** Flagship AMDO Candidate A (full 4-page draft written): HPRC physics-conditioned DGP-diffusion compressed via SIKA-GP & Kernel Packets for millisecond closed-loop DED + CNC hybrid control.
-- **Remaining concern and mitigation:** Anchored on Karthikeyan et al. (J. Manuf. Process. 2025) powder-fed 316L DED + hybrid end-milling, paired sibling coupons on Optomec LENS MTS 500 and Haas 5-axis CNC, SkyScan micro-CT, and accurate DMS-2312173 / CNS-2328395 non-overlap.
+- **Research summary:** Flagship AMDO Candidate A (full 4-page draft written): HPRC PDE-video diffusion distilled into sub-5 ms Bayesian field predictors with three-outcome tolerance intervals guiding layer-wise DED + 3-axis CNC skim decisions.
+- **Remaining concern and mitigation:** Reuses static SIKA-GP (DMS-2312173) and 316L DED-mill sensing (CNS-2328395) while funding PDE-video distillation, feedback tolerance confidence sequences, and N=36 randomized sibling builds at matched machine time.
 
 ### #10 · `P002` · Cyber-Resilient and Privacy-Preserving Digital Twins for Distributed Smart Manufacturing
 - **Target Agency & Solicitation:** NSF · `NSF 26-515 (CMMI AMDO)`
 - **PI & Co-PI Team:** Rui Tuo (PI, ISEN), Satish Bukkapatnam (Co-PI, ISEN), Xianyang Zhang (Co-PI, STAT)
-- **Core Mathematical & AI Methods:** Inferential-privacy GP via semidefinite programming, low-rank subspace projection, Byzantine-robust multi-machine calibration
-- **Compute & Experimental Platform:** TAMU HPRC ACES adversarial surrogate training + Optomec LENS MTS 500 & CNC controller twin with AE, 3-axis Kistler force, coaxial IR, micro-CT forensics
+- **Core Mathematical & AI Methods:** Reduced-rank Loewner conic GP privacy, T-refresh incremental leakage bounds, phase-separated weighted e-detectors, preconditioned J-shop federation
+- **Compute & Experimental Platform:** TAMU HPRC ACES GPU conic solvers + LENS MTS 500 preform-to-Haas/MR-1 CNC testbed (N=32 blinded coupons), ThermaViz IR, AE, CNIC MFS15050 force, thin-pin SkyScan micro-CT
 - **Review score:** **82/100** (Reviewer 1: `41/50 (after reroute/upgrade)`, Reviewer 2: `41/50 (after upgrade)`)
-- **Research summary:** Flagship AMDO Candidate B (full 4-page draft written): Outbound multi-output inferential-privacy twin sharing on HPRC paired with inbound AE/Force/IR side-channel sabotage detection and red/blue-team forensics.
-- **Remaining concern and mitigation:** Upgraded with sequential-query composition bounds, active physical micro-watermarking, and a two-machine LENS MTS 500 + standalone CNC OEM-supplier testbed across TAMU facilities.
+- **Research summary:** Flagship AMDO Candidate B (full 4-page draft written): Sequential-refresh Loewner privacy enclaves for preform-to-finisher twins paired with phase-separated DED/CNC integrity hold monitors and preconditioned J-shop federation.
+- **Remaining concern and mitigation:** Reuses single-release scalar GP privacy (Technometrics 2025) while funding T-refresh incremental leakage bounds, reduced-rank GPU conic solvers, commissioned laser/spindle dithers, and N=32 blinded nominal-vs.-anomalous coupons.
 
 ### #11 · `P008` · Active Learning of Residual-Stress Fields for Distortion-Free Hybrid Additive-Subtractive Part Design
 - **Target Agency & Solicitation:** NSF · `NSF 26-515 (CMMI AMDO)`
@@ -117,8 +118,8 @@
 - **Core Mathematical & AI Methods:** Functional GP hypothesis testing, sparse Deep GP video/field emulation, cost-aware Bayesian experimental design
 - **Compute & Experimental Platform:** TAMU AggieFab G&P POLI-400L CMP wafer polisher, Bruker DektakPro/Zygo interferometry, HPRC ACES GPUs
 - **Review score:** **83/100** (Reviewer 1: `42/50`, Reviewer 2: `41/50`)
-- **Research summary:** Spatial wafer-map GP surrogates and sequential stopping/recipe control for semiconductor chemical-mechanical planarization (CMP) at TAMU AggieFab.
-- **Remaining concern and mitigation:** Execute multi-wafer repeatability and held-out stopping trials on AggieFab's verified G&P POLI-400L CMP polisher ($55/hr) and Bruker DektakPro profiler ($12/hr).
+- **Research summary:** Spatial wafer-map GP surrogates and run-to-run endpoint stopping control for semiconductor chemical-mechanical planarization (CMP) at TAMU AggieFab.
+- **Remaining concern and mitigation:** Advance beyond Jin, Tuo & Bukkapatnam's batch bearing-area tests (IISE Trans. 2023) to spatial across-wafer non-uniformity control on AggieFab's G&P POLI-400L CMP ($55/hr) and Bruker DektakPro ($12/hr).
 
 ### #13 · `P005` · Real-Time Kernel-Packet Force-Thermal Twins for Robotic Compliant Grinding and Freeform Finishing
 - **Target Agency & Solicitation:** NSF · `NSF 26-515 (CMMI AMDO)`
@@ -129,14 +130,14 @@
 - **Research summary:** Fast Kernel-Packet force-thermal state-space twins for chatter-free compliant robotic grinding and freeform surface finishing.
 - **Remaining concern and mitigation:** Measure end-to-end sensing-to-actuation loop latency on Pagilla's instrumented ABB IRB 4600 / KUKA robotic finishing cells against fixed-schedule passes on held-out curved geometries.
 
-### #14 · `P014` · Subdomain Validation of Crystal-Plasticity Simulators Against High-Throughput Nanoindentation Maps
+### #14 · `P014` · Registration-Robust Tolerance Equivalence of Crystal-Plasticity Simulators Against Nanoindentation Maps
 - **Target Agency & Solicitation:** NSF · `NSF 26-515 (CMMI MAMS)`
 - **PI & Co-PI Team:** Rui Tuo (PI, ISEN), Michael Demkowicz (Co-PI, MSEN), Xianyang Zhang (Co-PI, STAT)
-- **Core Mathematical & AI Methods:** Regional RKHS model validation, projected kernel calibration across grain-orientation subdomains
+- **Core Mathematical & AI Methods:** Spatial registration-error GP deconvolution, practical tolerance-band equivalence testing across grain boundaries
 - **Compute & Experimental Platform:** Hysitron TI-950 automated nanoindentation grids, EBSD orientation mapping, HPRC crystal-plasticity FEM
 - **Review score:** **83/100** (Reviewer 1: `44/50`, Reviewer 2: `39/50`)
-- **Research summary:** Spatial subdomain validation of crystal-plasticity finite-element models near grain boundaries using registered EBSD and high-throughput nanoindentation maps.
-- **Remaining concern and mitigation:** Quantify spatial registration uncertainty and reserve independent polycrystalline specimens on TAMU's Hysitron TI-950 TriboIndenter ($50/hr).
+- **Research summary:** Registration-robust continuum tolerance-band confidence sequences for crystal-plasticity finite-element models near grain boundaries using EBSD and nanoindentation maps.
+- **Remaining concern and mitigation:** Impose explicit RKHS smoothness bounds ||delta||_H <= B while deconvolving sub-micron EBSD-to-indenter registration warp across reserved polycrystalline specimens on TAMU's Hysitron TI-950 ($50/hr).
 
 ### #15 · `P020` · Identifiable Calibration of Polymer Viscoelasticity Across Processing and Service Time Scales
 - **Target Agency & Solicitation:** NSF · `NSF 26-515 (CMMI MAMS)`
@@ -153,8 +154,8 @@
 - **Core Mathematical & AI Methods:** Bayesian & information-theoretic inferential privacy, SDP covariance shaping, adaptive query-budget defenses
 - **Compute & Experimental Platform:** TAMU HPRC ACES red-team query-attack simulation testbed
 - **Review score:** **86/100** (Reviewer 1: `44/50`, Reviewer 2: `42/50`)
-- **Research summary:** Cumulative information-leakage bounds and adaptive query-budget defenses protecting shared engineering digital-twin APIs against sequential black-box inversion.
-- **Remaining concern and mitigation:** Respects SaTC 2.0's 2-proposal/12-month investigator cap and cleanly separates dynamic multi-query composition from static single-release GP obfuscation.
+- **Research summary:** Information-theoretic converse bounds and randomized black-box query-budget mechanisms against adaptive multi-query inversion of scientific APIs.
+- **Remaining concern and mitigation:** Respects SaTC 2.0's 2-proposal/yr cap; studies randomized per-query API responses and adaptive query stopping in general Gaussian channels, distinct from P002's batch preform-to-finisher enclave.
 
 ### #17 · `P039` · Distribution-Free Calibration of Multi-Step Autoregressive Rollouts in Neural Dynamical Simulators
 - **Target Agency & Solicitation:** NSF · `NSF 25-543 (CISE Future CoRe · RI)`
@@ -163,16 +164,16 @@
 - **Compute & Experimental Platform:** TAMU HPRC ACES chaotic PDE & weather/turbulence rollout benchmarks
 - **Review score:** **81/100** (Reviewer 1: `40/50`, Reviewer 2: `41/50`)
 - **Research summary:** Simultaneous trajectory-level conformal and martingale calibration with minimal-norm GP discrepancy nudges for long-horizon autoregressive neural PDE rollouts.
-- **Remaining concern and mitigation:** Respects Future CoRe's 2-proposal/12-month cap; account explicitly for post-intervention distribution shift once rollout corrections trigger.
+- **Remaining concern and mitigation:** Respects Future CoRe's 2-proposal/yr cap; characterize how rollout nudges alter subsequent state distributions along chaotic attractors.
 
 ### #18 · `P070` · Dimension-Free Sparse Additive Deep Gaussian Processes for High-Dimensional PDE Parameter Spaces
 - **Target Agency & Solicitation:** AFOSR · `AFOSR Core BAA (FA9550-26-S-0001 · CompMath)`
 - **PI & Co-PI Team:** Rui Tuo (PI, ISEN), Chao Tian (Co-PI, ECE)
-- **Core Mathematical & AI Methods:** Deep additive kernel learning (AISTATS 2025), functional ANOVA decomposition, SIKA-GP
+- **Core Mathematical & AI Methods:** Interaction-order sample-complexity bounds, higher-order functional ANOVA Deep GP operators (reusing existing SIKA-GP solver)
 - **Compute & Experimental Platform:** TAMU HPRC ACES 100-to-1,000 dimensional stochastic PDE benchmarks
 - **Review score:** **86/100** (Reviewer 1: `41/50`, Reviewer 2: `45/50`)
-- **Research summary:** Hierarchical sparse additive Deep Gaussian Processes and SIKA-GP solvers for 100-to-1,000-dimensional stochastic PDE parameter spaces on HPRC ACES.
-- **Remaining concern and mitigation:** State explicit sample-complexity dependence on interaction order and active-subspace discovery cost, and test on a non-additive shock PDE benchmark.
+- **Research summary:** Interaction-order sample-complexity bounds and higher-order functional-ANOVA Deep GP operators for 100-to-1,000D stochastic PDE parameter spaces on HPRC ACES.
+- **Remaining concern and mitigation:** Lead with minimax dependence on interaction order and active-subspace discovery cost on non-additive shock PDEs, reusing static SIKA-GP (DMS-2312173) strictly as an inner linear-algebra primitive.
 
 ### #19 · `P075` · Condition-Based Fleet Engine Maintenance Under Closed-Loop FADEC Compensation
 - **Target Agency & Solicitation:** ONR · `ONR Long-Range / Core BAA (N00014-25-S-B001 · Propulsion & Controls)`
@@ -181,14 +182,14 @@
 - **Compute & Experimental Platform:** NASA C-MAPSS / naval gas-turbine degradation benchmarks + TAMU rotating-machinery rig + HPRC
 - **Review score:** **78/100** (Reviewer 1: `39/50`, Reviewer 2: `39/50`)
 - **Research summary:** Closed-loop Gaussian process identifiability and sequential e-detector attribution separating hidden mechanical degradation from active feedback fuel-trim compensation.
-- **Remaining concern and mitigation:** Exhibit two distinct degradation mechanisms indistinguishable in closed-loop output alone and prove which logged actuator/side-channel stream separates them.
+- **Remaining concern and mitigation:** Characterize how controller feedback masks open-loop degradation and prove which logged actuator and side-channel streams restore identifiability.
 
-### #20 · `P082` · Scalable Multi-Fidelity Operator Calibration and Subdomain Validation for Exascale Multi-Physics Codes
+### #20 · `P082` · Scalable Multi-Fidelity Operator Calibration Disentangling Mesh Discretization and Closure Bias in Multi-Physics Codes
 - **Target Agency & Solicitation:** DOE · `DOE ASCR Applied Math (DE-FOA-0003665)`
 - **PI & Co-PI Team:** Rui Tuo (PI, ISEN), Jean Ragusa (Co-PI, NUEN & TAMIDS), Xianyang Zhang (Co-PI, STAT)
 - **Core Mathematical & AI Methods:** Multi-Level Operator GPs, Projected Kernel Calibration of coupled neutronics-thermal-hydraulics PDEs, SIKA-GP
 - **Compute & Experimental Platform:** TAMU HPRC ACES + MOOSE/Cardinal open-source multi-physics reactor simulation suites
 - **Review score:** **85/100** (Reviewer 1: `41/50`, Reviewer 2: `44/50`)
-- **Research summary:** Multi-fidelity operator calibration separating numerical mesh discretization error from physical closure discrepancy in coupled MOOSE/Cardinal multiphysics codes.
-- **Remaining concern and mitigation:** Coordinate with Jean Ragusa's INL/LLNL radiation-transport collaborators when targeting targeted DOE ASCR Applied Math / SciDAC calls, keeping mathematical scope distinct from single-PI P025.
+- **Research summary:** Multi-fidelity operator calibration separating numerical mesh discretization error from physical closure discrepancy in coupled MOOSE/Cardinal multiphysics codes (reusing SIKA-GP as an existing accelerator).
+- **Remaining concern and mitigation:** Coordinate with Jean Ragusa's INL/LLNL radiation-transport collaborators when targeting DOE ASCR Applied Math / SciDAC calls, keeping scope distinct from single-PI P025.
 

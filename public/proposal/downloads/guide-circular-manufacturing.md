@@ -16,8 +16,8 @@ If only obviously repairable parts are repaired, observing high performance amon
 
 ## Primary sources and references
 
-- Robotic remanufacturing, NSF 2618914 — https://api.nsf.gov/services/v1/awards/2618914.json
-- Reverse logistics and expedited flows — https://doi.org/10.1287/msom.2020.0874
-- Circular manufacturing review — https://doi.org/10.1520/SSMS20250023
+- Robotic remanufacturing, NSF 2618914 : https://api.nsf.gov/services/v1/awards/2618914.json
+- Reverse logistics and expedited flows : https://doi.org/10.1287/msom.2020.0874
+- Circular manufacturing review : https://doi.org/10.1520/SSMS20250023
 
 Question for discussion: Trace one returned part from arrival to disposition. Which unobserved outcome would make its repair appear better than it is? Name a comparison and the minimum record needed for a defensible claim.

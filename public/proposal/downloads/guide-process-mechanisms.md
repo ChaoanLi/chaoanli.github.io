@@ -16,9 +16,9 @@ Choose two plausible causes that produce similar visible defects, then select a 
 
 ## Primary sources and references
 
-- Curing and microcracking, NSF 2611536 — https://api.nsf.gov/services/v1/awards/2611536.json
-- Continuous-fiber forming, NSF 2555727 — https://api.nsf.gov/services/v1/awards/2555727.json
-- Facciotto et al., multiscale void formation — https://doi.org/10.1016/j.compositesa.2023.107675
-- Related manufacturing award 2023323 — https://api.nsf.gov/services/v1/awards/2023323.json
+- Curing and microcracking, NSF 2611536 : https://api.nsf.gov/services/v1/awards/2611536.json
+- Continuous-fiber forming, NSF 2555727 : https://api.nsf.gov/services/v1/awards/2555727.json
+- Facciotto et al., multiscale void formation : https://doi.org/10.1016/j.compositesa.2023.107675
+- Related manufacturing award 2023323 : https://api.nsf.gov/services/v1/awards/2023323.json
 
 Question for discussion: Identify two mechanisms consistent with the same surface signal. What single additional measurement would distinguish them? Name the experimental unit and the claim that would survive an inconclusive result.

@@ -12,7 +12,7 @@ Print each geometry under both conditions. Preserve build and lot identifiers an
 
 ## Primary sources and references
 
-- Delta Qual 2.0 technical scope — https://www.americamakes.us/wp-content/uploads/2026/04/Delta-Qual-2.0-RFP-FINAL-Rev-2.pdf
-- Tensile specimen geometry study — https://doi.org/10.1016/j.addma.2021.102366
+- Delta Qual 2.0 technical scope : https://www.americamakes.us/wp-content/uploads/2026/04/Delta-Qual-2.0-RFP-FINAL-Rev-2.pdf
+- Tensile specimen geometry study : https://doi.org/10.1016/j.addma.2021.102366
 
 Question for discussion: Which old and current feature measurements can the manufacturer produce under comparable test protocols?

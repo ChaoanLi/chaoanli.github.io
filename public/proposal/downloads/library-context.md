@@ -18,8 +18,8 @@ Print each geometry under both conditions. Preserve build and lot identifiers an
 
 ## Primary sources and references
 
-- Delta Qual 2.0 technical scope — https://www.americamakes.us/wp-content/uploads/2026/04/Delta-Qual-2.0-RFP-FINAL-Rev-2.pdf
-- Tensile specimen geometry study — https://doi.org/10.1016/j.addma.2021.102366
+- Delta Qual 2.0 technical scope : https://www.americamakes.us/wp-content/uploads/2026/04/Delta-Qual-2.0-RFP-FINAL-Rev-2.pdf
+- Tensile specimen geometry study : https://doi.org/10.1016/j.addma.2021.102366
 
 Question for discussion: Which old and current feature measurements can the manufacturer produce under comparable test protocols?
 
@@ -43,9 +43,9 @@ At 08:47–09:20 in the September 2026 CMMI webinar, NSF identifies Advanced Man
 
 ## Primary sources and references
 
-- AMDO program description — https://www.nsf.gov/funding/opportunities/amdo-advanced-manufacturing-design-operations
-- NSF 26-515, Sections II, III and V — https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation
-- CMMI webinar and recording — https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/updates/121088
+- AMDO program description : https://www.nsf.gov/funding/opportunities/amdo-advanced-manufacturing-design-operations
+- NSF 26-515, Sections II, III and V : https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation
+- CMMI webinar and recording : https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/updates/121088
 
 Question for discussion: Read the current call and one neighboring predecessor award. Identify the decision maker, the unknown relationship and a result that would matter to a second user. Quote the section that supports program fit.
 
@@ -69,10 +69,10 @@ A restricted historical slice used standard and continuing grants with initial a
 
 ## Primary sources and references
 
-- NSF award API search documentation — https://www.research.gov/common/webapi/awardapisearch-v1.htm
-- AMDO award-search entry — https://www.nsf.gov/awardsearch/search-results?ProgEleCode=361Y00&BooleanElement=Any&BooleanRef=Any&ActiveAwards=true
-- Example of a record without an abstract — https://api.nsf.gov/services/v1/awards/2010792.json
-- CMMI program context — https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation
+- NSF award API search documentation : https://www.research.gov/common/webapi/awardapisearch-v1.htm
+- AMDO award-search entry : https://www.nsf.gov/awardsearch/search-results?ProgEleCode=361Y00&BooleanElement=Any&BooleanRef=Any&ActiveAwards=true
+- Example of a record without an abstract : https://api.nsf.gov/services/v1/awards/2010792.json
+- CMMI program context : https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation
 
 Question for discussion: Design a reproducible portfolio query. Specify dates, program codes, funding field, unit and treatment of collaborations. Explain one claim about acceptance rates that the resulting data cannot support.
 
@@ -96,10 +96,10 @@ Choose two plausible causes that produce similar visible defects, then select a 
 
 ## Primary sources and references
 
-- Curing and microcracking, NSF 2611536 — https://api.nsf.gov/services/v1/awards/2611536.json
-- Continuous-fiber forming, NSF 2555727 — https://api.nsf.gov/services/v1/awards/2555727.json
-- Facciotto et al., multiscale void formation — https://doi.org/10.1016/j.compositesa.2023.107675
-- Related manufacturing award 2023323 — https://api.nsf.gov/services/v1/awards/2023323.json
+- Curing and microcracking, NSF 2611536 : https://api.nsf.gov/services/v1/awards/2611536.json
+- Continuous-fiber forming, NSF 2555727 : https://api.nsf.gov/services/v1/awards/2555727.json
+- Facciotto et al., multiscale void formation : https://doi.org/10.1016/j.compositesa.2023.107675
+- Related manufacturing award 2023323 : https://api.nsf.gov/services/v1/awards/2023323.json
 
 Question for discussion: Identify two mechanisms consistent with the same surface signal. What single additional measurement would distinguish them? Name the experimental unit and the claim that would survive an inconclusive result.
 
@@ -123,10 +123,10 @@ Follow a workpiece through two stages to final inspection, recording material lo
 
 ## Primary sources and references
 
-- Wisconsin award 2323082 — https://api.nsf.gov/services/v1/awards/2323082.json
-- Rutgers award 2323083 — https://api.nsf.gov/services/v1/awards/2323083.json
-- Iowa award 2323084 — https://api.nsf.gov/services/v1/awards/2323084.json
-- Digital manufacturing cybersecurity survey (Proc. IEEE) — https://doi.org/10.1109/JPROC.2020.3032074
+- Wisconsin award 2323082 : https://api.nsf.gov/services/v1/awards/2323082.json
+- Rutgers award 2323083 : https://api.nsf.gov/services/v1/awards/2323083.json
+- Iowa award 2323084 : https://api.nsf.gov/services/v1/awards/2323084.json
+- Digital manufacturing cybersecurity survey (Proc. IEEE) : https://doi.org/10.1109/JPROC.2020.3032074
 
 Question for discussion: Starting from these three records, count the collaboration and reconcile the obligated funding. Then describe a data trace and a counterexample that distinguish upstream maintenance from downstream compensation. Separate verified facts from the open decision.
 
@@ -150,9 +150,9 @@ Compare against the existing assignment rule on the same task mix. Where people 
 
 ## Primary sources and references
 
-- Human–robot teams, NSF 2338767 — https://api.nsf.gov/services/v1/awards/2338767.json
-- Robot perception, journal article — https://doi.org/10.1109/TASE.2025.3565191
-- HA4M dataset and annotations — https://doi.org/10.1038/s41597-022-01843-z
+- Human–robot teams, NSF 2338767 : https://api.nsf.gov/services/v1/awards/2338767.json
+- Robot perception, journal article : https://doi.org/10.1109/TASE.2025.3565191
+- HA4M dataset and annotations : https://doi.org/10.1038/s41597-022-01843-z
 
 Question for discussion: Compare an action recognizer and a task-allocation policy. For each, identify an independent test unit, a baseline and an outcome. Which observations in HA4M support each comparison?
 
@@ -176,10 +176,10 @@ Give a simple inventory threshold or rerouting rule the same information and lea
 
 ## Primary sources and references
 
-- Disruption propagation, NSF 2548575 — https://api.nsf.gov/services/v1/awards/2548575.json
-- Network reconfiguration, NSF 2609644 — https://api.nsf.gov/services/v1/awards/2609644.json
-- U.S. Census restricted economic microdata — https://www.census.gov/topics/research/guidance/restricted-use-microdata/economic-data.html
-- AM supply-chain cyber-physical risks (IEEE Access) — https://doi.org/10.1109/ACCESS.2020.2978815
+- Disruption propagation, NSF 2548575 : https://api.nsf.gov/services/v1/awards/2548575.json
+- Network reconfiguration, NSF 2609644 : https://api.nsf.gov/services/v1/awards/2609644.json
+- U.S. Census restricted economic microdata : https://www.census.gov/topics/research/guidance/restricted-use-microdata/economic-data.html
+- AM supply-chain cyber-physical risks (IEEE Access) : https://doi.org/10.1109/ACCESS.2020.2978815
 
 Question for discussion: Choose one disruption. Make a timeline of what the planner knew before each action, identify the independent event, and test whether a simple threshold policy had access to the same information.
 
@@ -203,9 +203,9 @@ Name a material, component or performance feature that a designer can actually c
 
 ## Primary sources and references
 
-- Lifecycle inventory and acquisition, NSF 2412472 — https://api.nsf.gov/services/v1/awards/2412472.json
-- Competitive design teams, NSF 2419423 — https://api.nsf.gov/services/v1/awards/2419423.json
-- Two-stage automotive choice study — https://doi.org/10.1007/s11067-021-09526-9
+- Lifecycle inventory and acquisition, NSF 2412472 : https://api.nsf.gov/services/v1/awards/2412472.json
+- Competitive design teams, NSF 2419423 : https://api.nsf.gov/services/v1/awards/2419423.json
+- Two-stage automotive choice study : https://doi.org/10.1007/s11067-021-09526-9
 
 Question for discussion: Compare two feasible designs. Identify the single missing attribute most likely to reverse their ordering and give a counterexample. State whether the available evidence measures technical performance, user preference or both.
 
@@ -229,9 +229,9 @@ If only obviously repairable parts are repaired, observing high performance amon
 
 ## Primary sources and references
 
-- Robotic remanufacturing, NSF 2618914 — https://api.nsf.gov/services/v1/awards/2618914.json
-- Reverse logistics and expedited flows — https://doi.org/10.1287/msom.2020.0874
-- Circular manufacturing review — https://doi.org/10.1520/SSMS20250023
+- Robotic remanufacturing, NSF 2618914 : https://api.nsf.gov/services/v1/awards/2618914.json
+- Reverse logistics and expedited flows : https://doi.org/10.1287/msom.2020.0874
+- Circular manufacturing review : https://doi.org/10.1520/SSMS20250023
 
 Question for discussion: Trace one returned part from arrival to disposition. Which unobserved outcome would make its repair appear better than it is? Name a comparison and the minimum record needed for a defensible claim.
 
@@ -255,11 +255,11 @@ A process investigator can specify a physical outcome and its measurement units.
 
 ## Primary sources and references
 
-- Yang et al., multistage assembly line — https://doi.org/10.1080/0951192X.2012.719085
-- Jin et al., surface finishing study — https://doi.org/10.1080/24725854.2022.2113481
-- Prakash et al., wind-turbine curve comparison — https://doi.org/10.1080/00401706.2021.1905073
-- Li and Zhang, fastcpd and replication files — https://www.jstatsoft.org/article/view/v116i06
-- Li, Zhang and Tuo, model-validation preprint — https://arxiv.org/abs/2604.17144
+- Yang et al., multistage assembly line : https://doi.org/10.1080/0951192X.2012.719085
+- Jin et al., surface finishing study : https://doi.org/10.1080/24725854.2022.2113481
+- Prakash et al., wind-turbine curve comparison : https://doi.org/10.1080/00401706.2021.1905073
+- Li and Zhang, fastcpd and replication files : https://www.jstatsoft.org/article/view/v116i06
+- Li, Zhang and Tuo, model-validation preprint : https://arxiv.org/abs/2604.17144
 
 Question for discussion: Identify one result each group has already demonstrated, a specific artifact another group could use and a resource or permission that still requires confirmation. Link each historical claim to its paper.
 
@@ -283,11 +283,11 @@ Keep the dated service fact, paper finding and inferred question in separate fie
 
 ## Primary sources and references
 
-- Qing Li, public university CV, PDF p. 11 — https://www.engineering.iastate.edu/people/files/2024/08/LiQ_CV_2023-2024.pdf
-- Li, Guo and Kim, recurring events — https://doi.org/10.1080/00949655.2020.1792907
-- Katherine Fu, public university CV, PDF p. 24 — https://edrl.engr.wisc.edu/wp-content/uploads/sites/142/2022/02/CV_Fu_Katherine_Feb1-2022.pdf
-- Song and Fu, design by analogy — https://doi.org/10.1115/1.4053683
-- NSF panelist confidentiality form — https://nsf-gov-resources.nsf.gov/files/COI-Confidentiality-Panelists-NSF_Form_1230P.pdf
+- Qing Li, public university CV, PDF p. 11 : https://www.engineering.iastate.edu/people/files/2024/08/LiQ_CV_2023-2024.pdf
+- Li, Guo and Kim, recurring events : https://doi.org/10.1080/00949655.2020.1792907
+- Katherine Fu, public university CV, PDF p. 24 : https://edrl.engr.wisc.edu/wp-content/uploads/sites/142/2022/02/CV_Fu_Katherine_Feb1-2022.pdf
+- Song and Fu, design by analogy : https://doi.org/10.1115/1.4053683
+- NSF panelist confidentiality form : https://nsf-gov-resources.nsf.gov/files/COI-Confidentiality-Panelists-NSF_Form_1230P.pdf
 
 Question for discussion: For one named researcher, give the exact historical service label, one measured result from a paper and a separately labeled question that result suggests. Leave future panel membership unknown.
 
@@ -311,10 +311,10 @@ For the automotive-choice study, the empirical object is consumer choice and the
 
 ## Primary sources and references
 
-- Northwestern award 2005661 — https://api.nsf.gov/services/v1/awards/2005661.json
-- Arkansas award 2005665 — https://api.nsf.gov/services/v1/awards/2005665.json
-- Two-stage automotive choice, 2021 — https://doi.org/10.1007/s11067-021-09526-9
-- Product competition paper, 2022 — https://doi.org/10.1115/1.4054299
+- Northwestern award 2005661 : https://api.nsf.gov/services/v1/awards/2005661.json
+- Arkansas award 2005665 : https://api.nsf.gov/services/v1/awards/2005665.json
+- Two-stage automotive choice, 2021 : https://doi.org/10.1007/s11067-021-09526-9
+- Product competition paper, 2022 : https://doi.org/10.1115/1.4054299
 
 Question for discussion: Create one row per award–paper pair. Record the output listing, acknowledgment number, authors, dates, measured endpoint and claim boundary. Flag any relationship supported only by author overlap.
 
@@ -338,11 +338,11 @@ NSF’s Project Summary uses Overview, Intellectual Merit and Broader Impacts un
 
 ## Primary sources and references
 
-- Authors’ openly deposited proposal — https://doi.org/10.5281/zenodo.3460972
-- Colorado award 1924636 — https://api.nsf.gov/services/v1/awards/1924636.json
-- Oregon State award 1924658 — https://api.nsf.gov/services/v1/awards/1924658.json
-- NSF PAPPG, proposal preparation — https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation
-- Current PAPPG and supplements — https://www.nsf.gov/policies/pappg
+- Authors’ openly deposited proposal : https://doi.org/10.5281/zenodo.3460972
+- Colorado award 1924636 : https://api.nsf.gov/services/v1/awards/1924636.json
+- Oregon State award 1924658 : https://api.nsf.gov/services/v1/awards/1924658.json
+- NSF PAPPG, proposal preparation : https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation
+- Current PAPPG and supplements : https://www.nsf.gov/policies/pappg
 
 Question for discussion: Build a handoff table from the public example: deliverable, sending and receiving group, acceptance test, resource, time dependency and consequence of delay. Mark which entries come from the authors and which are your suggestions.
 

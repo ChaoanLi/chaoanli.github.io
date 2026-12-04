@@ -126,7 +126,7 @@
       tr,
       agency: tr.dataset.agency || '',
       status: tr.dataset.status || '',
-      text: normalize(tr.textContent)
+      text: normalize(tr.textContent + ' ' + (tr.dataset.search || ''))
     }));
     function filterCatalog() {
       const words = searchTerms(searchInput.value);

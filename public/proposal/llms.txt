@@ -4,8 +4,8 @@
 
 ## Layer 1: Flagship NSF 26-515 AMDO Candidates (4-Page D1-D8 Drafts & LaTeX)
 
-- [Candidate A (Recommended Lead): Kinematic Phase-Space Digital Twins for Diagnostic Validation, Adaptive Design, and Closed-Loop Hybrid Manufacturing](generative-hybrid-twins.html) · [4-Page PDF](downloads/generative-hybrid-twins.pdf) · [LaTeX](downloads/generative-hybrid-twins.tex) · [1-Page Summary PDF](downloads/summary-generative-twins.pdf) · [1-Page Web Summary](summary-generative-twins.html)
-- [Candidate B (Cybermanufacturing Alternative): Cyber-Resilient and Privacy-Preserving Digital Twins](cyber-resilient-twins.html) · [4-Page PDF](downloads/cyber-resilient-twins.pdf) · [LaTeX](downloads/cyber-resilient-twins.tex) · [1-Page Summary PDF](downloads/summary-cyber-twins.pdf) · [1-Page Web Summary](summary-cyber-twins.html)
+- [Candidate A (Diagnostic machining experiments): Genesis Mission: Designing Diagnostic Toolpaths for Digital Twins in Hybrid Manufacturing](generative-hybrid-twins.html) · [4-Page PDF](downloads/generative-hybrid-twins.pdf) · [LaTeX](downloads/generative-hybrid-twins.tex) · [1-Page Summary PDF](downloads/summary-generative-twins.pdf) · [1-Page Web Summary](summary-generative-twins.html)
+- [Candidate B (Sharing process information & inspecting lots): Sharing Digital Twin Predictions for Lot Inspection in Distributed Manufacturing](cyber-resilient-twins.html) · [4-Page PDF](downloads/cyber-resilient-twins.pdf) · [LaTeX](downloads/cyber-resilient-twins.tex) · [1-Page Summary PDF](downloads/summary-cyber-twins.pdf) · [1-Page Web Summary](summary-cyber-twins.html)
 
 ## Multi-Agency Research Directions & Solicitation Roadmap (20 Priority Topics from 100 Screened Concepts)
 

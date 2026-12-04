@@ -33,7 +33,7 @@ Across AM (956), OE (464), EDSE (194), and MSI (66), our snapshot indexes 1,655 
 
 ### Scope note
 
-Because AMDO (code 361Y00) launched in late 2026, public award search reflects predecessor awards rather than newly coded AMDO awards, and declined proposals are not public.
+Because AMDO (code 361Y00) launched in late 2026, public award search reflects predecessor awards prior to newly coded AMDO awards, and declined proposals are not public.
 
 ## 3. Historical Panelists & Methodological Perspectives
 
@@ -83,7 +83,7 @@ The three PIs hold directly complementary, peer-reviewed strengths: Tuo on SIKA-
 
 ### Scope note
 
-Target benchmark coupon dimensions (316L stainless steel and Inconel 625) and Year-1 HPRC ACES allocation requests can be finalized directly during the PI meeting.
+Target benchmark coupon dimensions (316L stainless steel and Inconel 625) and Year-1 HPRC ACES allocation requests are specified directly within each candidate research plan.
 
 ## 6. Collaborative NSF Proposal Structure & Review Precedents
 
@@ -97,4 +97,4 @@ Publicly archived funded NSF narratives and CMMI Committee of Visitors (COV) rep
 
 ### Scope note
 
-Public review archives cover adjacent NSF divisions and fellowships rather than verbatim AMDO panel summaries.
+Public review archives cover adjacent NSF divisions and fellowships alongside CMMI Committee of Visitors summaries, while verbatim AMDO panel deliberations remain confidential.

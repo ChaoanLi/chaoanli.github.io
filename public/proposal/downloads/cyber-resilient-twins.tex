@@ -7,7 +7,7 @@
 \usepackage{booktabs,array,tabularx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
-\usepackage[margin=0.68in,top=0.62in,bottom=0.63in]{geometry}
+\usepackage[margin=0.68in,top=0.61in,bottom=0.62in]{geometry}
 \usepackage[compact]{titlesec}
 \usepackage{enumitem}
 \usepackage{hyperref}
@@ -20,10 +20,10 @@
 \hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy}
 \titleformat{\section}{\normalfont\normalsize\bfseries}{}{0pt}{}
 \titleformat{\subsection}{\normalfont\small\bfseries}{}{0pt}{}
-\titlespacing*{\section}{0pt}{0.70em}{0.24em}
-\titlespacing*{\subsection}{0pt}{0.45em}{0.16em}
-\setlength{\parindent}{1.15em}
-\setlength{\parskip}{0.22em}
+\titlespacing*{\section}{0pt}{0.60em}{0.20em}
+\titlespacing*{\subsection}{0pt}{0.40em}{0.15em}
+\setlength{\parindent}{1.14em}
+\setlength{\parskip}{0.17em}
 \setlength{\emergencystretch}{1.5em}
 \pagestyle{plain}
 
@@ -36,114 +36,116 @@
 \end{center}
 \vspace{-5pt}\hrule\vspace{4pt}
 
-\section*{D1\quad Research Objective and Significance}
-\noindent Consider an aerospace or energy original equipment manufacturer (OEM) producing near-net metal preforms via laser directed energy deposition (DED) and contracting regional computer numerical control (CNC) machine shops to finish critical functional surfaces. Qualifying first-article parts without destructive trial-and-error requires sharing and periodically refreshing a calibrated process digital twin that predicts local as-built hardness, stock allowance, and finishing cutting forces. Connecting shared digital twins to shop-floor laser and milling hardware, however, introduces two coupled operational risks [1,2].
+\section*{D1\quad Core Motivation and Research Objective}
+\noindent When an aerospace or energy original equipment manufacturer (OEM) produces near-net metal preforms by laser directed energy deposition (DED) and contracts external computer numerical control (CNC) machine shops for finish machining, both sides face one coupled verification problem: \emph{how much finishing-conformance information can the OEM release across successive alloy lots while preserving a certified uncertainty floor on protected DED responses, and how can shops use that released predictor to make valid hold, conformance, or inspection decisions along physical toolpaths?} Releasing an unconstrained Gaussian process (GP) twin across batch refreshes erodes posterior uncertainty over confidential DED responses $s = A_S f$ [3,14], whereas exterior coordinate-measuring machine (CMM) checks miss syntax-valid G-code edits and replayed sensor streams [1,4,15].
 
-Outbound, an OEM that refreshes a Gaussian process (GP) surrogate as new alloy lots and builds arrive risks exposing confidential upstream responses $f(S)$ over proprietary DED thermal and hatch windows $S \subset \mathcal{X}$ [3,14]. While querying a single frozen sanitized release cannot exceed its initial disclosure, successive private-data-dependent refreshes and randomized enclave API responses across $T$ production batches accumulate information leakage, and interior-point semidefinite programs (SDPs) [3] fail above a few thousand observations. Inbound, syntax-valid G-code edits or replayed sensor streams can introduce internal lack-of-fusion pores during DED or 20--40 $\mu$m tool-offset and chatter damage during CNC finishing while leaving exterior dimensions within coordinate-measuring machine (CMM) tolerances [1,4,15].
+Connecting outbound disclosure control directly to inbound shop-floor verification confronts three linked barriers: \textbf{(1)} \emph{Joint cross-stage domain and cumulative refresh accounting:} DED recipes and CNC finishing paths live on distinct domains coupled through preform state, $O(N^3)$ semidefinite programs (SDPs) [3] fail at $10^5$--$10^6$ scalar observations, and sequential releases $W_1,\dots,W_T$ that consult newly arrived private builds accumulate disclosure beyond a single frozen release; \textbf{(2)} \emph{Two-sided hold-versus-conformance stopping under release uncertainty:} verifying unequal-duration \texttt{G01/G02/G03} moves requires conditioning on commanded trajectory state and the released law $W_h$ itself, separating non-contact DED thermo-acoustics from contact CNC mechanics, and defining both an anytime-valid \emph{hold} boundary and a phase-complete \emph{conformance} stopping time (1 s vs.\ 2 s); and \textbf{(3)} \emph{Selection-aware, majority-concentrated lot updates:} feeding verified lot summaries back into the next release requires robustness against up to $\lfloor \rho J \rfloor$ corrupted shops without allowing precision inflation to hijack the fit.
 
-\textbf{We will determine what conformance information a supplier can receive across sequential model refreshes while maintaining a certified privacy floor on protected responses, and when phase-specific shop-floor sensor checks justify holding a part for inspection before an internal defect is buried or shipped.} Three research questions guide the project: \textbf{(Q1)} How do utility and incremental leakage trade off when refreshing a multi-output subspace-projected GP twin across $T$ private build batches at million-record surfel scale? \textbf{(Q2)} Within each operating phase (non-contact DED thermo-acoustics vs.\ contact CNC cutting mechanics), what fraction of stealthy G-code and replay events can causal cross-sensor monitors and commissioned physical micro-dithers detect at a predeclared false-hold rate per nominal build? \textbf{(Q3)} When $J$ distributed shops return inducing-kernel updates, how do centrally validated leverage weights bound target prediction shift against colluding updates?
+\textbf{For each preform and contracted finishing path, the OEM will release a privacy-constrained predictive law $W_h$ for declared conformance measurements; the shop will use $W_h$ to score registered trajectory observations into hold, conformance, or inspection dispositions; and eligible lot summaries will update the predictor under a majority-concentration bound before the next refresh is checked against the cumulative disclosure floor.} Three questions link Aims 1--4: \textbf{(Q1)} How do joint path-conformance utility and conditional secret covariance $C_{s,h} \succeq L$ trade off across $T$ refreshes at $10^6$-observation scale? \textbf{(Q2)} Using $W_h$'s predictive law along commanded states, what false-hold, false-certification, and recording-time distributions are achieved across DED and CNC phases? \textbf{(Q3)} Under what lot-concentration radius $r_0$ ($\rho < 1/2$) do two-level-plus-center lot updates improve subsequent releases without breaching the floor?
 
 \vspace{2pt}
 \noindent\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[font=\scriptsize, >=Latex]
   \draw[draw=linegray, fill=boxbg, line width=0.6pt] (0,0) rectangle (5.25,2.30);
-  \node[align=left, anchor=north west] at (0.14,2.16) {\textbf{Completed Foundation (D3)}\\[2pt]Single-release scalar GP SDP [3]\\AM cyber survey \& STL stream [1,4]\\G-code twin [7] \& \texttt{fastcpd} [5]};
+  \node[align=left, anchor=north west] at (0.14,2.16) {\textbf{Aim 1: Joint-Domain Release $W_h$}\\[2pt]Tagged DED--Finish GP domain $\mathcal{D}$\\Pathwise floor $C_{s,h} \succeq L$ ($h=1..T$)\\Reduced-rank ADMM ($N\le 10^6$)};
 
-  \draw[draw=navy, fill=white, line width=0.8pt] (6.45,0) rectangle (12.75,2.30);
-  \node[align=left, anchor=north west] at (6.60,2.16) {\textbf{Aims 1 \& 3: Refresh \& Federation Enclave}\\[2pt]Reduced-rank Loewner conic solver\\$T$-refresh incremental leakage bound\\Leverage-clipped $J$-shop calibration};
+  \draw[draw=navy, fill=white, line width=0.8pt] (6.45,0) rectangle (12.85,2.30);
+  \node[align=left, anchor=north west] at (6.60,2.16) {\textbf{Aim 2: Verifier Using Law $W_h$}\\[2pt]Pre-obs $\mathcal{G}_t = \sigma(\mathcal{F}_{t-1}, W_h, z_t^{\text{cmd}})$\\DED (IR$\leftrightarrow$AE) \& CNC (Force$\leftrightarrow$Vib$\leftrightarrow$AE)\\Two-sided $\tau_{\text{hold}}$ vs.\ $\tau_{\text{cert}}$ + Quarantine};
 
-  \draw[draw=linegray, fill=boxbg, line width=0.6pt] (13.40,1.24) rectangle (20.45,2.30);
-  \node[align=left, anchor=north west] at (13.55,2.16) {\textbf{Aim 2: Phase-Specific Hold Monitor}\\[1pt]DED (IR$\leftrightarrow$AE) \& CNC (Force$\leftrightarrow$Vib$\leftrightarrow$AE)};
+  \draw[draw=linegray, fill=boxbg, line width=0.6pt] (13.75,1.24) rectangle (20.70,2.30);
+  \node[align=left, anchor=north west] at (13.90,2.16) {\textbf{Aim 3: Fixed-Metric Lot Update}\\[1pt]$2^{p-r}$+center lots \& $\Omega_0^{1/2}$ median ($\rho<\tfrac12$)};
 
-  \draw[draw=linegray, fill=boxbg, line width=0.6pt] (13.40,0.0) rectangle (20.45,1.02);
-  \node[align=left, anchor=north west] at (13.55,0.90) {\textbf{Aim 4: LENS Preform $\to$ Haas CNC Testbed}\\[1pt]$N=32$ blinded coupons + thin-pin micro-CT};
+  \draw[draw=linegray, fill=boxbg, line width=0.6pt] (13.75,0.0) rectangle (20.70,1.02);
+  \node[align=left, anchor=north west] at (13.90,0.90) {\textbf{Aim 4: Blinded \texttt{G01/02} \& Preforms}\\[1pt]Refresh chain vs.\ frozen $W_1$ ($N=32$)};
 
-  \draw[->, line width=0.7pt, navy] (5.25,1.15) -- node[above, font=\tiny]{Refresh $W_{1:T}$} (6.45,1.15);
-  \draw[->, line width=0.7pt, navy] (12.75,1.77) -- (13.40,1.77);
-  \draw[->, line width=0.7pt, navy] (12.75,0.51) -- (13.40,0.51);
-  \draw[->, line width=0.7pt, ink] (16.90,1.24) -- node[right, font=\tiny]{Hold/Inspect} (16.90,1.02);
-  \draw[->, line width=0.6pt, dashed, ink] (16.90,0.0) -- (16.90,-0.32) -- (9.60,-0.32) -- node[right, font=\tiny]{Validated updates $(\hat{\beta}_j, \Omega_j)$} (9.60,0.0);
+  \draw[->, line width=0.7pt, navy] (5.25,1.15) -- node[above, font=\tiny]{Law $W_h$} (6.45,1.15);
+  \draw[->, line width=0.7pt, navy] (12.85,1.77) -- node[above, font=\tiny]{Eligible} (13.75,1.77);
+  \draw[->, line width=0.7pt, navy] (12.85,0.51) -- (13.75,0.51);
+  \draw[->, line width=0.7pt, ink] (17.22,1.24) -- node[right, font=\tiny]{Update} (17.22,1.02);
+  \draw[->, line width=0.6pt, dashed, ink] (17.22,0.0) -- (17.22,-0.32) -- (2.62,-0.32) -- node[right, font=\tiny]{Next refresh $h+1$ checked vs.\ floor $L$} (2.62,0.0);
 \end{tikzpicture}%
 }
 \vspace{-2pt}
-{\footnotesize\noindent\textbf{Figure 1:} Progression from completed single-release and taxonomy foundations (left) to sequential-refresh privacy enclaves (Aim 1), phase-separated DED and CNC integrity hold monitors (Aim 2), leverage-bounded federation (Aim 3), and blinded physical forensics (Aim 4).}
+{\footnotesize\noindent\textbf{Figure 1:} Direct functional dependency across aims: Aim 1's sanitized release $W_h$ parameterizes Aim 2's shop-floor verifier ($\tau_{\text{hold}}, \tau_{\text{cert}}$); Aim 2's eligible dispositions feed Aim 3's fixed-metric geometric-median lot update; Aim 4 evaluates the closed refresh cycle against a frozen release.}
 
-\section*{D2\quad Overview of Proposed Work and Intellectual Merit}
-\noindent We link statistical disclosure control with phase-specific manufacturing physics. Outbound, the OEM releases low-rank subspace-projected GP surrogates that meet Loewner accuracy tolerances on public finishing regimes $U \subset \mathcal{X}$ while enforcing a posterior covariance floor on protected DED responses $f(S)$ across $T$ private-data refreshes. Inbound, because non-contact DED and contact CNC milling excite distinct physical channels, we learn nominal cross-sensor operators separately for each phase: during deposition, coaxial thermal radiance and acoustic emission (AE) track melt-pool energy; during cutting, 3-axis tool force, vibration, and AE record chip-formation mechanics.
+\section*{D2\quad Unified Methodology and Intellectual Merit}
+\noindent One joint GP over the tagged manufacturing domain $\mathcal{D} = (\{\text{DED}\}\times\mathcal{X}_{\text{recipe}}) \sqcup (\{\text{finish}\}\times\mathcal{Z}_{\text{path}}\times\mathcal{C}_{\text{part}})$ unifies all four aims: preform/lot context $\mathcal{C}_{\text{part}}$ couples upstream DED recipes to downstream CNC path states $\mathcal{Z}_{\text{path}}$; the OEM releases noisy linear projections $W_h = B_h Y_h + \zeta_h$ meeting pathwise secret floors; the shop verifier scores live sensor streams directly against $W_h$'s conditional law; and verified lot summaries update the shared inducing basis for refresh $h+1$.
 
-\textbf{Intellectual Merit.} First, we extend scalar single-release GP privacy [3] to multi-output sequential model refreshes and randomized enclave queries, characterizing singular boundary projections and reduced-rank conic solvers with explicit optimality-gap and floor-violation guarantees (\textbf{Q1}). Second, we construct anytime-valid weighted e-detector scans and test commissioned physical micro-dithers tailored to laser thermo-acoustics and spindle servo bandwidth, quantifying detection delay, miss fraction, and false holds per nominal build (\textbf{Q2}). Third, we establish finite-sample target-prediction error bounds for centrally preconditioned geometric-median federated updates under $\rho < 1/2$ shop corruption and evaluate blinded hold/release decisions on two-stage hardware (\textbf{Q3}).
+\textbf{Intellectual Merit.} First, we extend single-release scalar GP privacy [3] to sequential refreshes over tagged cross-stage domains, bounding cumulative Gaussian transcript information $\sum_{h=1}^T \frac{1}{2}\log\det(C_{s,h-1}C_{s,h}^{-1})$ and full-model floor violations under low-rank inducing approximations (\textbf{Q1}). Second, conditioning on pre-observation $\mathcal{G}_t = \sigma(\mathcal{F}_{t-1}, W_h, \text{mode}_t, z_t^{\text{cmd}})$, we pair Ville-weighted $\chi^2$/betting hold processes ($\tau_{\text{hold}}$) with phase-complete confidence-sequence certification times ($\tau_{\text{cert}}$) and safe controller quarantine (\textbf{Q2}). Third, we establish exact finite-sample error bounds $\frac{2(1-\rho)}{1-2\rho}r_0$ for equal-weight geometric-median lot aggregation in a centrally fixed metric $\Omega_0^{1/2}$, preventing precision-inflation hijacking (\textbf{Q3}).
 
-\textbf{Team Integration and Facilities.} PI Rui Tuo (ISEN) leads Aim 1 and co-leads Aim 3, contributing privacy-aware GP regression [3], online differentially private change detection [8], Kernel Packets [9], and \texttt{SIKA-GP} [10]. Co-PI Satish Bukkapatnam (Regents Professor and Department Head of ISEN, Director of TEES Institute for Manufacturing Systems, Co-PI of TAMU's NSF Cybermanufacturing REU) leads Aim 4 and co-leads Aim 3, contributing AM cybersecurity [1,2,4], G-code controller twins [7], and instrumented LENS and CNC platforms [11,12]. Co-PI Xianyang Zhang (Statistics) leads Aim 2, contributing \texttt{fastcpd} [5], distance covariance [6], and FMMT validation [13]. Compute runs on TAMU HPRC \textbf{ACES} (GH200/H100 GPUs).
+\textbf{Team Integration and Facilities.} PI Rui Tuo (ISEN) leads Aim 1 and co-leads Aim 3 (privacy-aware GPs [3], online private change detection [8], 1D Kernel Packets [9], \texttt{SIKA-GP} [10]). Co-PI Satish Bukkapatnam (Regents Professor and Department Head of ISEN, Director of TEES IMS, Co-PI of TAMU's NSF Cybermanufacturing REU) leads Aim 4 and co-leads Aim 2 (AM cybersecurity [1,2,4], G-code twins [7], Langmuir MR-1 CNC [17,18], Optomec LENS MTS 500 and IMS Haas 5-axis CNC [11,16]). Co-PI Xianyang Zhang (Statistics) leads Aim 2 and co-leads Aim 3 (\texttt{fastcpd} [5], distance covariance [6], \texttt{FMMT} [13]). Compute runs on TAMU HPRC \textbf{ACES} (GH200/H100 GPUs).
 
-\section*{D3\quad Mathematical Setup and Completed Foundation}
-\noindent Let standardized $q$-output responses $f: \mathcal{X} \to \mathbb{R}^q$ map process inputs $x \in \mathcal{X}$ to quality/sensor summaries $Y = f(X) + \varepsilon \in \mathbb{R}^{nq}$ over $n$ observations ($N=nq$) under $f \sim \mathcal{GP}(\mu, K)$ with noise $V \in \mathbb{S}_{++}^N$. To preserve supplier prediction utility at public inputs $U = \{u_1,\dots,u_m\}$ while bounding posterior variance reduction on protected responses $f(S)$ at $S = \{s_1,\dots,s_{m_S}\}$ (together with Loewner floor $K_{S,S} - K_{S,X} P K_{X,S} \succeq L$), we optimize precision $0 \preceq P \preceq (K_{X,X}+V)^{-1}$ (where singular boundary $P^*$ projects out directions):
+\section*{D3\quad Mathematical Formulation and Completed Foundation}
+\noindent On tagged domain $\mathcal{D}$, let $s = A_S f$ denote protected DED response functionals and $u = A_U f$ denote standardized finishing-conformance functionals along contracted path states. At batch refresh $h$ with conditional data covariance $\Sigma_h = \operatorname{Var}(Y_h \mid W_{1:h-1})$ over $N_h = n_h q$ scalar observations, releasing $W_h = B_h Y_h + \zeta_h$ ($\zeta_h \sim \mathcal{N}(0, V_h)$) realizes precision $P_h = B_h^\top(B_h \Sigma_h B_h^\top + V_h)^{-1} B_h$ solving
 \begin{equation}
-  \min_{P}\; \operatorname{Tr}\!\big(K_{S,X} P K_{X,S}\big) \quad \text{s.t.}\quad K_{u_j,X} P K_{X,u_j} \succeq K_{u_j,X}(K_{X,X}+V)^{-1}K_{X,u_j} - \Delta_j, \quad j=1,\dots,m,
+  \min_{0 \preceq P_h \preceq \Sigma_h^{-1}}\; \operatorname{Tr}(K_{sY,h} P_h K_{Ys,h}) \quad \text{s.t.}\quad K_{ss,h} - K_{sY,h} P_h K_{Ys,h} \succeq L, \quad K_{uY,h} P_h K_{Yu,h} \succeq K_{uY,h}\Sigma_h^{-1}K_{Yu,h} - \Delta_U,
 \end{equation}
-with $\Delta_j \in \mathbb{S}_+^q$ (reducing at $q=1$ to scalar [3]). On the machine, let synchronized phase-specific feature vector $Z_t \in \mathbb{R}^d$ have pre-observation conditional mean $\hat{\mu}_t$ and covariance $\widehat{C}_{Z,t} \in \mathbb{S}_{++}^d$ given $\mathcal{F}_{t-1}$ and nominal G-code $u_t^{\text{nom}}$. Using predictable e-processes $E_{k:t}(R_{k:t}) = \prod_{i=k}^t e_i(R_i)$ ($\mathbb{E}_0[e_i \mid \mathcal{F}_{i-1}] \le 1$) and summable start weights $\pi_k > 0$ ($\sum_{k\ge 1}\pi_k = 1$), Ville's inequality guarantees build-wide false-hold probability $\mathbb{P}_0(\tau_{\text{alarm}} < \infty) \le \alpha$:
+falling back to holding back refresh $h$ if $L$ and joint path tolerance $\Delta_U \succeq 0$ are incompatible. On the shop floor, given pre-observation sigma-field $\mathcal{G}_t = \sigma(\mathcal{F}_{t-1}, W_h, \text{mode}_t, z_t^{\text{cmd}})$ using commanded state $z_t^{\text{cmd}}$ (scoring command-to-motion tracking departure as an explicit component of $Z_t \in \mathbb{R}^d$), let $\mu_t = \mathbb{E}_0[Z_t \mid \mathcal{G}_t]$ and $C_t = \operatorname{Var}_0(Z_t \mid \mathcal{G}_t)$ propagate both release and sensor variance. With predictable one-step factors $e_i(R_i)$ ($\mathbb{E}_0[e_i \mid \mathcal{G}_i] \le 1$, $\sum_{k\ge 1}\pi_k \le 1$) on $R_t = \|C_t^{-1/2}(Z_t - \mu_t)\|_2^2$ and adapted discrepancy interval $[L_n^D, U_n^D]$ over required trajectory phases $\mathcal{P}_{\text{req}}$, we pair hold and certification stopping times:
 \begin{equation}
-  R_t = (Z_t - \hat{\mu}_t)^\top \widehat{C}_{Z,t}^{-1}(Z_t - \hat{\mu}_t), \qquad \tau_{\text{alarm}} = \inf\big\{t \ge 1 : \max_{1\le k \le t} \pi_k\,E_{k:t}(R_{k:t}) \ge 1/\alpha\big\}.
+  \tau_{\text{hold}} = \inf\big\{n : \max_{1\le k \le n} \pi_k E_{k:n} \ge 1/\alpha\big\}, \qquad \tau_{\text{cert}} = \inf\big\{n : U_n^D \le \delta,\; U_n^D - L_n^D \le \varepsilon_{\text{dec}},\; \mathcal{P}_{\text{req}} \text{ covered}\big\},
 \end{equation}
+giving priority to $\tau_{\text{hold}}$ and routing moves reaching deadline $n_{\max}$ without crossing either boundary to inspection.
 
-\textbf{Completed Preliminary Studies and Open Gaps.} Four published results establish readiness: \textbf{(1)} Bhattacharya, Chen, and Tuo (\emph{Technometrics}) [3] solved single-release scalar ($q=1$) GP obfuscation via interior-point SDPs. \emph{Open gap:} $O(N^3)$ solvers fail at $10^5$--$10^6$ surfel records, and incremental leakage across $T$ private-data refreshes (beyond static tensor masking [14]) is uncharacterized. \textbf{(2)} Gupta, Tiwari, Bukkapatnam, and Karri [1], Mahesh et al.\ [2], Asgar et al.\ [4], and Hanchate et al.\ [7] mapped AM cyber risks and built an open-loop G-code controller twin. \emph{Open gap:} phase-specific cross-sensor integrity alarms with controlled false-hold rates per build remain unvalidated. \textbf{(3)} Bukkapatnam's group demonstrated powder-fed 316L DED-milling sensing [16] and 50 fps IR track registration [11]. \textbf{(4)} Li and Zhang built offline \texttt{fastcpd} [5] (used here to segment historical reference runs), and Li, Zhang, and Tuo [13] tested offline simulator equality.
+\textbf{Completed Foundation and Open Gaps.} \textbf{(1)} Tuo, Chen, and Bhattacharya (\emph{Technometrics}) [3] solved single-release scalar GP obfuscation via interior-point SDPs. \emph{Open gap:} sequential refreshes over coupled DED-finishing domains and $N \le 10^6$ low-rank floor-violation bounds (beyond static tensor masking [14]) are open. \textbf{(2)} Bukkapatnam's group established AM cyber taxonomies and STL streaming [1,2,4], G-code twins [7], and MR-1 CNC tracking/compensation [17,18]. \textbf{(3)} Powder-fed 316L DED-milling sensing [16] and 50 fps IR track data [11] are operational on the LENS MTS 500. \textbf{(4)} Offline \texttt{fastcpd} [5] and i.i.d.\ \texttt{FMMT} [13] serve as historical baselines.
 
-\section*{D4\quad Research Aim 1: Sequential-Refresh Privacy Twins at Scale on HPRC (Addresses Q1)}
-\noindent\underline{\textbf{Goal:}} Bound incremental leakage across $T$ private-data model refreshes and solve multi-output Loewner conic programs via reduced-rank GPU splitting on HPRC ACES.
-
-\noindent\underline{\textbf{Research Tasks:}}
-$\blacktriangleright$ \textit{Task 1.1: Singular subspace projection and feasibility trade-offs for multi-output twins.} Extending scalar (1) to standardized multi-output twins (predicting preform hardness, stock allowance, and cutting force), we characterize when singular boundary solutions $P^*$ withhold proprietary subspace directions completely and map incompatibilities when $U$ and $S$ strongly covary.
-
-$\blacktriangleright$ \textit{Task 1.2: Reduced-rank ADMM conic solvers via SIKA-GP and Kernel Packets on ACES.} Dense $N=10^6$ matrices require terabytes of RAM. Projecting onto $r \ll N$ sparse inducing features (\texttt{SIKA-GP}) [10] and banded Kernel Packets [9] on ACES H100 GPUs, we report memory, wall-clock time, public RMSE, worst-case violation of floor $L$, and exact-SDP optimality gaps on small benchmarks across $10^4$--$10^6$ surfel/track records.
-
-$\blacktriangleright$ \textit{Task 1.3: Incremental leakage composition across $T$ refreshes and inversion stress tests.} When batch updates $W_1,\dots,W_T$ incorporate new private OEM builds or randomized enclave answers, we bound conditional incremental information $I(f(S); W_t \mid W_{1:t-1}, U)$ and test neural inversion attackers on ACES.
-
-\section*{D5\quad Research Aim 2: Phase-Specific Side-Channel Hold Monitors and Active Dithers (Addresses Q2)}
-\noindent\underline{\textbf{Goal:}} Quantify detection delay, miss fraction, and false-hold probability per nominal build separately for DED deposition and CNC finishing.
+\section*{D4\quad Research Aim 1: Cross-Stage Privacy Releases Across $T$ Refreshes on HPRC (Q1)}
+\noindent\underline{\textbf{Goal:}} Construct sequential releases $W_{1:T}$ over tagged DED-finishing domains with certified pathwise floors $C_{s,h} \succeq L$ and reduced-rank GPU solvers up to $N = 10^6$ scalar observations.
 
 \noindent\underline{\textbf{Research Tasks:}}
-$\blacktriangleright$ \textit{Task 2.1: Phase-separated cross-sensor operator GPs.} Because non-contact DED imparts negligible cutting force, our DED monitor couples 50--100 fps ThermaViz IR radiance with 100 kHz--1 MHz AE fusion/spatter bands [16]; during contact CNC milling, our cutting monitor couples 3-axis CNIC MFS15050 dynamometer force, 10 kHz vibration, and AE.
+$\blacktriangleright$ \textit{Task 1.1: Tagged DED-to-finishing cross-covariance and explicit release channels.} We estimate and validate preform-linked cross-covariances between DED thermal/hatch responses $s$ and CNC hardness/stock/force functionals $u$, realizing $W_h = B_h Y_h + \zeta_h$ under joint path utility constraints $\Delta_U$ and characterizing feasibility limits when $s$ and $u$ strongly covary.
 
-$\blacktriangleright$ \textit{Task 2.2: Anytime-valid integrity hold alarms.} Using historical \texttt{fastcpd} [5] labels only on training runs, we combine causal distance-covariance statistics [6] with the weighted stopping rule (2) to estimate the fraction of labeled anomalies caught within 50 ms (AE/force) or 150 ms (IR/spindle), the miss fraction, and false holds per nominal build across powder-lot shifts (contrasting within-build holds against run-to-run updating [15]).
+$\blacktriangleright$ \textit{Task 1.2: Reduced-rank ADMM solvers with exact-floor error accounting on ACES.} Combining \texttt{SIKA-GP} inducing features [10] across spatial/path inputs with 1D clock-time Kernel Packets [9] on ACES H100 GPUs, we report exact-SDP optimality gaps at $N \le 3{,}000$ and memory, runtime, and full-model worst-case floor violation (including rank-$r$ approximation error) up to $N = 10^6$ scalar observations.
 
-$\blacktriangleright$ \textit{Task 2.3: Commissioned physical micro-dither trials against multi-sensor replay.} We execute benign commissioning trials testing whether kHz analog laser-power micro-dither (during DED) and 1--5 Hz continuous sinusoidal spindle tooth-passing phase dither (respecting CNC rotor inertia during milling) produce observable matched-filter echoes without degrading roughness or hardness relative to unmodulated controls within a prespecified non-inferiority margin.
+$\blacktriangleright$ \textit{Task 1.3: Cumulative transcript leakage across $T$ refreshes.} Accounting for disclosed lot dispositions and adaptive public path designs, we bound cumulative mutual information $I(s; W_{1:T} \mid U_{1:T})$ and benchmark empirical inversion error on ACES.
 
-\section*{D6\quad Research Aim 3: Leverage-Bounded Federated Calibration and Hold Quarantine (Addresses Q3)}
-\noindent\underline{\textbf{Goal:}} Bound target prediction distortion under colluding shop updates and tie shop-floor alarms to safe operator/controller hold protocols.
+\section*{D5\quad Research Aim 2: Release-Conditioned Hold, Conformance Stopping, and Quarantine (Q2)}
+\noindent\underline{\textbf{Goal:}} Score live DED and CNC runs directly against $W_h$'s predictive law to control false holds, false certifications, and safe controller quarantine.
 
 \noindent\underline{\textbf{Research Tasks:}}
-$\blacktriangleright$ \textit{Task 3.1: Centrally preconditioned geometric-median federated calibration.} Suppose $J$ shops share aligned inducing basis $\Psi_U$ with target Jacobian $G_U = \partial\,\operatorname{vec}\hat{f}(U;\beta)/\partial\beta^\top \in \mathbb{R}^{mq\times r}$ and upload $(\hat{\beta}_j, \Omega_j)$ subject to enclave spectral bounds $0 \prec \Omega_j \preceq \bar{\omega}\Omega_0$. When up to $\lfloor \rho J \rfloor$ ($\rho < 1/2$) shops collude and honest shops span $\operatorname{row}(G_U)$, we bound worst-case target prediction error via leverage-clipped aggregation:
+$\blacktriangleright$ \textit{Task 2.1: Causal conditioning on $W_h$ and phase-separated observation maps.} Conditioning on $\mathcal{G}_t$ via commanded kinematics $z_t^{\text{cmd}}$ so tracking departures remain observable in $Z_t$, we construct causal synchronization maps separately for non-contact DED (50--100 fps ThermaViz IR + 100 kHz--1 MHz AE [16]) and contact CNC cutting (CNIC MFS15050 3-axis force + 10 kHz vibration + AE).
+
+$\blacktriangleright$ \textit{Task 2.2: Two-sided $(\tau_{\text{hold}}, \tau_{\text{cert}})$ rules and controller quarantine.} Using calibrated $\chi^2$/nuisance-robust betting factors in (2) alongside clock-time Mat\'ern filters [9], we evaluate segment vs.\ full-move certification at 1 s vs.\ 2 s and link $\tau_{\text{hold}}$ directly to Bukkapatnam's G-code controller twin [7] for safe inter-track/inter-layer hold and operator inspection (contrasting within-build holds against run-to-run updating [15]).
+
+$\blacktriangleright$ \textit{Task 2.3: Bandwidth-matched dither observability and non-inferiority trials.} Resolving kHz analog laser dither in MHz AE (not 50--100 fps IR) during DED and 1--5 Hz sinusoidal spindle phase dither in 10 kHz force/vibration during milling, benign commissioning trials enter dither echo SNR into $Z_t$ while testing roughness $S_a$ and hardness non-inferiority ($\le 5\%$ margin) against unmodulated controls.
+
+\section*{D6\quad Research Aim 3: Fixed-Metric Majority-Concentrated Lot Updates (Q3)}
+\noindent\underline{\textbf{Goal:}} Update shared inducing coefficients across alloy lots using $2^{p-r}$+center designs and equal-weight fixed-metric geometric medians immune to precision-inflation hijacking.
+
+\noindent\underline{\textbf{Research Tasks:}}
+$\blacktriangleright$ \textit{Task 3.1: Per-lot $2^{p-r}$+center calibration and fixed-metric geometric-median aggregation.} Within each alloy stratum, eligible shops run a $2^{p-r}$ boundary design plus replicated center checks, adding interior settings until local target-prediction radius meets $r_0$ or a 16-run cap. Aggregating in one centrally fixed metric $\Omega_0^{1/2}$ eliminates single-shop precision-inflation hijacking:
 \begin{equation}
-  \hat{\beta}^{\text{rob}} = \arg\min_{\beta \in \mathbb{R}^r} \sum_{j=1}^J w_j\,\|\Omega_j^{1/2}(\beta - \hat{\beta}_j)\|_2, \qquad w_j = \min\!\left\{1,\; \tau_{\text{lev}} \big/ \|G_U \Omega_0^{-1} \Omega_j^{1/2}\|_{\text{op}}\right\}.
+  \hat{\beta} = \arg\min_{b \in \mathbb{R}^r} \sum_{j=1}^J \|\Omega_0^{1/2}(b - \hat{\beta}_j)\|_2, \qquad \|G_U(\hat{\beta} - \beta_\star)\|_2 \le \|G_U \Omega_0^{-1/2}\|_{\text{op}}\,\frac{2(1-\rho)}{1-2\rho}\,r_0,
 \end{equation}
+whenever at least $(1-\rho)J$ ($\rho < 1/2$) eligible shop estimates lie within $\Omega_0^{1/2}$-radius $r_0$ of lot target $\beta_\star$ (accounting for hold-selection bias).
 
-$\blacktriangleright$ \textit{Task 3.2: Controller twin hold-and-inspect quarantine.} Integrating Aim 2 alarms with Bukkapatnam's G-code controller twin [7], an integrity alarm executes a safe inter-track or inter-layer hold for optical/NDE verification; corrective 3-axis removal is authorized only where stock, cooldown, and operator release criteria are satisfied.
+$\blacktriangleright$ \textit{Task 3.2: Pre-refresh floor verification.} Updated $\hat{\beta}$ enters refresh $h+1$ in (1) only after verifying cumulative floor $C_{s,h+1} \succeq L$.
 
-\section*{D7\quad Research Aim 4: Blinded Red/Blue-Team Hardware and Federation Validation}
-\noindent\underline{\textbf{Goal:}} Evaluate hold/release accuracy, physical forensics, two-machine preform-to-finisher sharing, and $J$-shop federation in Co-PI Bukkapatnam's labs and TEES IMS.
+\section*{D7\quad Research Aim 4: Blinded \texttt{G01}-to-Preform Chain Validation}
+\noindent\underline{\textbf{Goal:}} Compare the complete $W_h \to (\tau_{\text{hold}}, \tau_{\text{cert}}) \to \hat{\beta} \to W_{h+1}$ loop against a frozen-$W_1$ baseline across TAMU CNC and hybrid LENS testbeds.
 
 \noindent\underline{\textbf{Research Tasks:}}
-$\blacktriangleright$ \textit{Task 4.1: Blinded nominal-versus-anomalous campaigns ($N = 32$ coupons).} Across two powder lots on 316L and Inconel 625, a student red team executes 16 nominal control builds and 16 randomized perturbation builds spanning four bounded classes [1,4] inside hardware travel, load, and operator e-stop interlocks: (a) 0.3--0.6 mm interior DED scan-gap / 40 ms laser drops on the LENS MTS 500, (b) chatter feed shifts and (c) 20--40 $\mu$m tool-offset shifts during CNC milling (logging CNIC MFS15050 3-axis force, vibration, and AE), and (d) recorded sensor replay. Blue-team monitors process streams blind to coupon assignment.
+$\blacktriangleright$ \textit{Task 4.1: Held-out \texttt{G01}-to-arc verification on Langmuir MR-1 and IMS Haas 5-axis CNC.} Progressing from X-axis \texttt{G01} strokes to 2-axis corners, \texttt{G02/G03} arcs, and square/circular pockets on the MR-1 [17,18] and Haas 5-axis CNC, we evaluate false holds, false certifications, inconclusive rates, and time-to-safe-stop under blinded feed/offset perturbations.
 
-$\blacktriangleright$ \textit{Task 4.2: Blinded CMM, thin-pin SkyScan micro-CT, and matched mechanical forensics.} Blinded adjudicators first inspect exterior dimensions by CMM, then scan wire-EDM-extracted 1.0--1.2 mm gauge pins on \textbf{Bruker SkyScan 1272 micro-CT} (100 kVp, 5--10 $\mu$m voxel pitch, calibrated against serial sectioning on \textbf{Zeiss EVO MA10 SEM}), measure topography on \textbf{Zygo ZeGage / Bruker ContourGT-K} [12], and test matched dogbone/indentation specimens on \textbf{Instron 68TM-10 / Hysitron TI-950} (Table~1).
+$\blacktriangleright$ \textit{Task 4.2: Blinded preform-to-finisher campaigns ($N=32$ builds, replicated lots within 316L \& IN625).} Inside hardware travel/load and e-stop interlocks, 16 nominal controls and 16 perturbed builds (DED scan-gap/40 ms laser drops on LENS MTS 500, CNC chatter/20--40 $\mu$m offsets, recorded replays) report exact binomial confidence intervals on false holds/certifications, CMM conformance, sampled 1.0--1.2 mm EDM-pin \textbf{Bruker SkyScan 1272 micro-CT} (100 kVp, calibrated against \textbf{Zeiss EVO MA10 SEM} sections), \textbf{Zygo ZeGage} [12], and matched \textbf{Instron 68TM-10 / Hysitron TI-950} tests.
 
-$\blacktriangleright$ \textit{Task 4.3: Two-machine preform-to-finisher testbed and $J=12$ federation benchmark.} The LENS MTS 500 deposits near-net preforms and refreshes an enclave twin consumed by IMS's standalone Haas 5-axis CNC (and instrumented 3-axis Langmuir MR-1) for finishing parameter verification; multi-shop breakdown theorems (Aim 3) are evaluated separately across $J=12$ multi-batch/simulated shop distributions ($\rho \in \{0.1, 0.25, 0.4\}$).
+$\blacktriangleright$ \textit{Task 4.3: End-to-end refresh comparison and $J=12$ simulated/multi-batch federation ($\le 4$ corrupted nodes).} We test whether Aim 3 lot updates lower Haas/MR-1 finishing-force RMSE relative to frozen $W_1$ while respecting $L$, and evaluate (3) across $J=12$ simulated/multi-batch shop distributions ($\rho \le 1/3$, at most 4 corrupted nodes; Table~1).
 
 \vspace{2pt}
 \noindent\begin{minipage}{\textwidth}
-\footnotesize\textbf{Table 1:} Blinded physical and federated evaluation matrix in Co-PI Bukkapatnam's laboratories and HPRC ACES.\\[2pt]
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.56in} >{\raggedright\arraybackslash}p{2.14in} >{\raggedright\arraybackslash}X@{}}
+\footnotesize\textbf{Table 1:} End-to-end evaluation of the release--verify--update loop across TAMU hardware and HPRC ACES.\\[2pt]
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.58in} >{\raggedright\arraybackslash}p{2.12in} >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Evaluation Scenario} & \textbf{Baselines Compared} & \textbf{Blinded Primary \& Secondary Endpoints} \\
 \midrule
-DED \& CNC Integrity ($N=16$ nominal + $16$ perturbed coupons) & G-code syntax check, marginal CUSUM/EWMA, unwatermarked autoencoder & False holds per nominal build, fraction caught $\le 50$/$150$ ms \& miss rate, 1.2 mm pin micro-CT void fraction \\
-Preform-to-Finisher $T$-Refresh (LENS $\to$ Haas/MR-1 + ACES) & Unprotected GP, static tensor masking [14], isotropic noise / standard DP & Normalized finishing-force RMSE on $U$, empirical inversion error \& floor violation on $S$, dither quality margin \\
-Multi-Shop Federation ($J=12$ batch/sim nodes, $\rho \le 0.4$) & Unweighted mean, coordinate median, unpreconditioned geometric median & Worst-case target RMSE on $U$ under adaptive gradient-aligned updates vs.\ honest-only oracle \\
+\texttt{G01}$\to$\texttt{G02/03} \& $N=32$ Preforms (MR-1, LENS, Haas) & Frozen-$W_1$ verifier, wall-clock CUSUM, unwatermarked autoencoder, exterior CMM & False holds, false certifications \& inconclusive rate (with exact $95\%$ CIs), delay to physical stop, sampled 1.2 mm pin CT/SEM pores \\
+Cross-Stage $T$-Refresh ($W_{1:T}$ on LENS $\to$ Haas/MR-1 + ACES) & Unprotected GP, static tensor masking [14], frozen single release [3], standard DP & Finishing-force RMSE on $u$ ($W_h$ vs.\ frozen $W_1$), full-model floor violation on $s$, AE/force dither non-inferiority ($\le 5\%$) \\
+Fixed-Metric Lot Update ($J=12$ sim/batch shops, $\le 4$ corrupted) & Precision-weighted median (hijackable), unweighted mean, coordinate median & Target RMSE on $u$ under precision-inflation \& gradient collusion vs.\ honest-only oracle; $2^{p-r}$+center run count \\
 \bottomrule
 \end{tabularx}
 \end{minipage}
 
 \section*{D8\quad Broader Impacts, Project Schedule, and Prior NSF Support}
-\noindent\textbf{Broader Impacts.} Verifiable privacy floors and low-false-hold integrity monitors lower technical barriers for small contract shops joining digital manufacturing networks. Shareable Python/R packages and blinded nominal/anomalous benchmark datasets will be released on GitHub/Zenodo, with HPRC ACES workflows available to NSF ACCESS allocations. In our annual \emph{Texas Digital Twin Symposium} cybersecurity track, TAMU courses \texttt{DAEN 321} and \texttt{ISEN 619}, and Bukkapatnam's NSF Cybermanufacturing REU, trainees will classify held-out nominal and anomalous build records into release-versus-hold decisions, and we will report their miss and unnecessary-hold rates.
+\noindent\textbf{Broader Impacts.} Verifiable response-privacy floors and two-sided hold/certification rules lower technical barriers for small domestic machine shops qualifying aerospace and energy components. Open-source Python/R packages and blinded \texttt{G01}-to-preform datasets will be published on GitHub/Zenodo, with HPRC ACES containers accessible to NSF ACCESS allocations. In our annual \emph{Texas Digital Twin Symposium}, TAMU courses \texttt{DAEN 321} and \texttt{ISEN 619}, and Bukkapatnam's NSF Cybermanufacturing REU, trainees will classify blinded trajectory records into hold, certify, or inspect dispositions scored against physical CMM and micro-CT outcomes.
 
 \vspace{2pt}
 \noindent\begin{minipage}[t]{0.44\textwidth}
@@ -153,19 +155,19 @@ Multi-Shop Federation ($J=12$ batch/sim nodes, $\rho \le 0.4$) & Unweighted mean
 \toprule
 \textbf{Aim / Milestone} & \textbf{Y1a} & \textbf{Y1b} & \textbf{Y2a} & \textbf{Y2b} & \textbf{Y3a} & \textbf{Y3b} \\
 \midrule
-Aim 1: Reduced-rank SDP \& $T$-refresh & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & & & \\
-Aim 2: Phase monitors \& dither trials & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & & \\
-Aim 3: Preconditioned $J$-shop \& hold & & & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & \\
-Aim 4: $N=32$ coupons, Haas \& CT & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ \\
-Public benchmarks \& REU/course labs & & $\blacksquare$ & & $\blacksquare$ & & $\blacksquare$ \\
+Aim 1: Tagged SDP \& $W_{1:T}$ bounds & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & & & \\
+Aim 2: $W_h$ verifier $(\tau_{\text{hold}},\tau_{\text{cert}})$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & & \\
+Aim 3: $\Omega_0^{1/2}$ median \& lot loop & & & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & \\
+Aim 4: \texttt{G01}$\to$arcs \& $N=32$ preforms & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ \\
+Zenodo benchmarks \& REU/course labs & & $\blacksquare$ & & $\blacksquare$ & & $\blacksquare$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{minipage}\hfill
 \begin{minipage}[t]{0.53\textwidth}
 \scriptsize\textbf{Prior \& Active NSF Support:}
-\textbf{Tuo:} \emph{DMS-2312173} (\$360K, 2023--2026, \emph{Sparsely Activated BNNs from Deep GPs}), which produced single-release scalar GP privacy [3], \texttt{SIKA-GP} [10], conditional DGP models on wireless/vision data, and i.i.d.\ FMMT [13]. We reuse [3,10] while funding $T$-refresh incremental leakage bounds, reduced-rank Loewner conic solvers, and leverage-bounded federation.
-\textbf{Bukkapatnam:} \emph{CNS-2328395} (\$3.05M, 2024--2027, FMRG \emph{Material-on-Demand Manufacturing}; PI: P.\ R.\ Kumar, Bukkapatnam Former PI/lead, Tuo senior personnel), funding autonomous high-entropy alloy discovery ($>1400^\circ$C) and co-acknowledging [3,11,13,16], without sequential preform-to-finisher refreshes, dither commissioning, or blinded sabotage hold trials.
+\textbf{Tuo:} \emph{DMS-2312173} (\$360K, 2023--2026, \emph{Sparsely Activated BNNs from Deep GPs}), producing single-release scalar GP privacy [3], \texttt{SIKA-GP} [10], conditional DGP models on wireless/vision data, and i.i.d.\ \texttt{FMMT} [13]. We reuse [3,10] while funding tagged cross-stage $W_{1:T}$ refreshes, $(\tau_{\text{hold}}, \tau_{\text{cert}})$ verification, and fixed-metric $\Omega_0^{1/2}$ lot updates.
+\textbf{Bukkapatnam:} \emph{CNS-2328395} (\$3.05M, 2024--2027, FMRG \emph{Material-on-Demand Manufacturing}; PI: P.\ R.\ Kumar, Bukkapatnam Former PI/lead, Tuo senior personnel), funding high-entropy alloy discovery ($>1400^\circ$C) and [3,11,13,16], distinct from cross-shop $W_h$ verification and blinded preform forensics.
 \end{minipage}
 
 \vspace{2pt}
@@ -173,11 +175,11 @@ Public benchmarks \& REU/course labs & & $\blacksquare$ & & $\blacksquare$ & & $
 \begin{enumerate}[leftmargin=1.5em,itemsep=0pt,topsep=1pt,parsep=0pt]\scriptsize
 \item N.\ Gupta, A.\ Tiwari, S.\ T.\ S.\ Bukkapatnam, and R.\ Karri, ``Additive manufacturing cyber-physical system: Supply chain cybersecurity and risks,'' \emph{IEEE Access}, 8:47322--47333, 2020.
 \item P.\ Mahesh, A.\ Tiwari, C.\ Jin, P.\ R.\ Kumar, A.\ L.\ N.\ Reddy, S.\ T.\ S.\ Bukkapatnam, N.\ Gupta, and R.\ Karri, ``A survey of cybersecurity of digital manufacturing,'' \emph{Proc.\ IEEE}, 109(4):495--536, 2021.
-\item R.\ Bhattacharya, H.\ Chen, and R.\ Tuo, ``Privacy-aware Gaussian process regression,'' \emph{Technometrics}, doi:10.1080/00401706.2025.2580637, 2025.
+\item R.\ Tuo, H.\ Chen, and R.\ Bhattacharya, ``Privacy-aware Gaussian process regression,'' \emph{Technometrics}, doi:10.1080/00401706.2025.2580637, 2025.
 \item S.\ A.\ G.\ Asgar, A.\ L.\ N.\ Reddy, and S.\ T.\ S.\ Bukkapatnam, ``Never trust the manufacturer, never trust the client: A novel method for streaming STL files for secure additive manufacturing,'' \emph{ASME MSEC / arXiv:2106.03989}, 2021.
 \item X.\ Li and X.\ Zhang, ``\texttt{fastcpd}: Fast change point detection in R,'' \emph{J.\ Stat.\ Softw.}, 116(6):1--38, 2026.
 \item S.\ Yao, X.\ Zhang, and X.\ Shao, ``Testing mutual independence in high dimension via distance covariance,'' \emph{J.\ R.\ Stat.\ Soc.\ B}, 80(3):455--480, 2018.
-\item A.\ Hanchate, A.\ Tiwari, and S.\ Bukkapatnam, ``Toward digitally twinning the process of creating machine controller digital twins: A G-code generation scenario,'' \emph{Manuf.\ Lett.}, 2024.
+\item A.\ Hanchate, A.\ Tiwari, and S.\ T.\ S.\ Bukkapatnam, ``Toward digitally twinning the process of creating machine controller digital twins: A G-code generation scenario,'' \emph{Manuf.\ Lett.}, 2024.
 \item W.\ Zhang, S.\ Krehbiel, R.\ Tuo, Y.\ Mei, and R.\ Cummings, ``Single and multiple change-point detection with differential privacy,'' \emph{JMLR}, 22(29):1--36, 2021.
 \item H.\ Chen, L.\ Ding, and R.\ Tuo, ``Kernel packet: Exact and scalable GP regression with Mat\'ern correlations,'' \emph{JMLR}, 23(127):1--32, 2022.
 \item W.\ Zhao, R.\ Tuo, and C.\ Tian, ``SIKA-GP: Accelerating Gaussian process inference with sparse inducing kernel approximations for Bayesian deep learning,'' \emph{ICML}, 2026.
@@ -187,6 +189,8 @@ Public benchmarks \& REU/course labs & & $\blacksquare$ & & $\blacksquare$ & & $
 \item W.\ Tian et al., ``Privacy-preserving transfer learning for directed energy deposition defect modeling,'' \emph{NSF CMMI-2046515}, 2021.
 \item H.\ Wang et al., ``Selective model updating under contaminated information in additive manufacturing,'' \emph{NSF CMMI-2627490}, 2026.
 \item A.\ Karthikeyan, H.\ Balhara, A.\ Hanchate, A.\ K.\ Lianos, and S.\ T.\ S.\ Bukkapatnam, ``In-situ surface porosity prediction in hybrid-directed energy deposition (DED) process using explainable multimodal sensor fusion,'' \emph{J.\ Manuf.\ Process.}, 156:106080, 2025.
+\item A.\ Hanchate, A.\ Garudkar, M.\ Queiroz, P.\ Sundar, and S.\ T.\ S.\ Bukkapatnam, ``Digital twins for manufacturing machine tools,'' \emph{SSRN 7243783}, 2026.
+\item A.\ Hanchate, A.\ Garudkar, P.\ Sundar, and S.\ T.\ S.\ Bukkapatnam, ``Multimodal optical, acoustic, and accelerometer testbed for CNC controller motion compensation,'' \emph{ASME IMECE 192618}, 2026.
 \end{enumerate}
 
 \end{document}

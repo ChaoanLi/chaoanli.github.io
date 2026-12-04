@@ -1,8 +1,8 @@
-# Selected Top 20 Federal Grant Proposals for Dr. Rui Tuo (Distilled from 100 Audited Concepts)
+# Multi-Agency Research Directions & Solicitation Roadmap (20 Priority Concepts from 100 Screened Topics)
 
 **Date:** 2026-12-03  
-**Investigator Focus:** Dr. Rui Tuo (Associate Professor, ISEN & Courtesy Statistics, Texas A&M University)  
-**Validation Workflow:** 100 multi-agency concepts generated across 10 federal funding tracks, then scored via two structured model-assisted desk assessments: (1) live solicitation, career-stage eligibility, and non-overlap verification (Reviewer 1, /50) and (2) a 5-axis technical panel rubric covering intellectual merit, TAMU hardware/HPRC feasibility, and roster readiness (Reviewer 2, /50). Selected Top-20 concepts are grouped and ordered strategically by agency track and submission readiness.
+**Scope:** Texas A&M University · Industrial & Systems Engineering and Statistics  
+**Screening Methodology:** 100 multi-agency research concepts across 10 federal solicitations (NSF DMS, CMMI, CISE, SaTC, AFOSR, ONR, ARO, DARPA, DOE ASCR, and NIH), screened across two structured rubrics: (1) solicitation scope, career-stage eligibility, and active-award demarcation (/50) and (2) a 5-axis technical panel rubric covering intellectual merit, Texas A&M HPRC and laboratory readiness, and collaborator fit (/50). The 20 highest-priority directions are organized below by agency track.
 
 ## Key Audit Safeguards Applied During Cross-Validation
 - Career-stage & solicitation gates: Dr. Tuo (PhD 2013, tenured Assoc. Prof. Sept 2025) screened out of ineligible NSF CAREER, ONR YIP (PhD >= 2019), NASA STRG ECF, and NSF MCA (requires 3 yrs in rank; ENG/MPS non-participating).
@@ -65,7 +65,7 @@
 - **Compute & Experimental Platform:** TAMU HPRC ACES optimization benchmarks
 - **Review score:** **85/100** (Reviewer 1: `46/50`, Reviewer 2: `39/50`)
 - **Research summary:** Minimax information-theoretic lower bounds for named protected functionals under prior misspecification and scalable semidefinite mechanisms in nonparametric regression.
-- **Remaining concern and mitigation:** Lead with sharp minimax risk rates for protected functionals under misspecified priors, advancing beyond single-release Gaussian-prior SDP obfuscation (Bhattacharya, Chen & Tuo, Technometrics 2025).
+- **Remaining concern and mitigation:** Lead with sharp minimax risk rates for protected functionals under misspecified priors, advancing beyond single-release Gaussian-prior SDP obfuscation (Tuo, Chen & Bhattacharya, Technometrics 2025).
 
 ### #7 · `P028` · Deconfounding Temporal Overfitting in Nonstationary Spatio-Temporal Functional Comparison
 - **Target Agency & Solicitation:** NSF · `NSF 26-520 (DMS Statistics)`
@@ -85,23 +85,23 @@
 - **Research summary:** Online high-dimensional change-point detection under simultaneous record-level differential privacy and latent-state inferential privacy under continual release.
 - **Remaining concern and mitigation:** Quantify prospective detection delay at matched false-alarm burden, advancing online differentially private detection (Zhang, Krehbiel, Tuo et al., JMLR 2021) while using offline fastcpd (JSS 2026) only as an oracle benchmark.
 
-### #9 · `P001` · Genesis Mission: Generative Spatio-Temporal Digital Twins with Uncertainty Quantification for Closed-Loop Hybrid Manufacturing
+### #9 · `P001` · Genesis Mission: Kinematic Phase-Space Digital Twins for Diagnostic Validation, Adaptive Design, and Closed-Loop Hybrid Manufacturing
 - **Target Agency & Solicitation:** NSF · `NSF 26-515 (CMMI AMDO) + DCL 26-023 (Genesis)`
 - **PI & Co-PI Team:** Rui Tuo (PI, ISEN), Satish Bukkapatnam (Co-PI, ISEN), Xianyang Zhang (Co-PI, STAT)
-- **Core Mathematical & AI Methods:** PDE-video diffusion distillation, reused SIKA-GP Bayesian head, causal Kernel-Packet filtering, time-uniform tolerance-band confidence sequences
-- **Compute & Experimental Platform:** TAMU HPRC ACES (~15,000 GH200/H100 GPU-hrs) + Optomec LENS MTS 500 3-axis DED-mill & IMS Haas 5-axis CNC (N=36 sibling builds), ThermaViz IR, AE, CNIC MFS15050 force, Zygo 3D, thin-pin SkyScan micro-CT
+- **Core Mathematical & AI Methods:** Frozen phase-space motion motifs, HPRC SIKA-GP distillation, Sigma^-1-residualized phase bounds [L_A, U_A], 2^(p-r)+center width-reducing sequential design
+- **Compute & Experimental Platform:** TAMU HPRC ACES (~15,000 GH200/H100 GPU-hrs) + Langmuir MR-1 CNC, IMS Haas 5-axis CNC & Optomec LENS MTS 500 (G01->2-axis->arcs->squares/circles & N=36 3-arm hybrid builds), Zygo 3D, thin-pin SkyScan micro-CT
 - **Review score:** **85/100** (Reviewer 1: `43/50 (after reroute/upgrade)`, Reviewer 2: `42/50`)
-- **Research summary:** Flagship AMDO Candidate A (full 4-page draft written): HPRC PDE-video diffusion distilled into sub-5 ms Bayesian field predictors with three-outcome tolerance intervals guiding layer-wise DED + 3-axis CNC skim decisions.
-- **Remaining concern and mitigation:** Reuses static SIKA-GP (DMS-2312173) and 316L DED-mill sensing (CNS-2328395) while funding PDE-video distillation, feedback tolerance confidence sequences, and N=36 randomized sibling builds at matched machine time.
+- **Research summary:** Flagship AMDO Candidate A (full 4-page draft written): Unified kinematic phase-space digital twin linking HPRC motif distillation, simultaneous accel/cruise/decel error bounds (1 s vs. 2 s), 2^(p-r)+center width-reducing design, and closed-loop hybrid control.
+- **Remaining concern and mitigation:** Reuses static SIKA-GP (DMS-2312173) and offline FMMT comparator while funding trajectory phase tolerance bounds, discriminating sub-model revision from G01 to circles, and N=36 3-arm sibling builds.
 
 ### #10 · `P002` · Cyber-Resilient and Privacy-Preserving Digital Twins for Distributed Smart Manufacturing
 - **Target Agency & Solicitation:** NSF · `NSF 26-515 (CMMI AMDO)`
 - **PI & Co-PI Team:** Rui Tuo (PI, ISEN), Satish Bukkapatnam (Co-PI, ISEN), Xianyang Zhang (Co-PI, STAT)
-- **Core Mathematical & AI Methods:** Reduced-rank Loewner conic GP privacy, T-refresh incremental leakage bounds, phase-separated weighted e-detectors, preconditioned J-shop federation
-- **Compute & Experimental Platform:** TAMU HPRC ACES GPU conic solvers + LENS MTS 500 preform-to-Haas/MR-1 CNC testbed (N=32 blinded coupons), ThermaViz IR, AE, CNIC MFS15050 force, thin-pin SkyScan micro-CT
+- **Core Mathematical & AI Methods:** Tagged cross-stage GP releases W_h, reduced-rank ADMM conic solvers, release-conditioned two-sided (tau_hold, tau_cert) stopping, fixed-metric Omega_0^(1/2) lot median
+- **Compute & Experimental Platform:** TAMU HPRC ACES GPU conic solvers + Langmuir MR-1, IMS Haas 5-axis CNC & Optomec LENS MTS 500 preform-to-finisher chain (G01->arcs & N=32 blinded builds), thin-pin SkyScan micro-CT
 - **Review score:** **82/100** (Reviewer 1: `41/50 (after reroute/upgrade)`, Reviewer 2: `41/50 (after upgrade)`)
-- **Research summary:** Flagship AMDO Candidate B (full 4-page draft written): Sequential-refresh Loewner privacy enclaves for preform-to-finisher twins paired with phase-separated DED/CNC integrity hold monitors and preconditioned J-shop federation.
-- **Remaining concern and mitigation:** Reuses single-release scalar GP privacy (Technometrics 2025) while funding T-refresh incremental leakage bounds, reduced-rank GPU conic solvers, commissioned laser/spindle dithers, and N=32 blinded nominal-vs.-anomalous coupons.
+- **Research summary:** Flagship AMDO Candidate B (full 4-page draft written): Tagged DED-to-finisher sequential releases W_h directly parameterizing two-sided (tau_hold, tau_cert) shop verifiers and fixed-metric Omega_0^(1/2) geometric-median lot updates.
+- **Remaining concern and mitigation:** Reuses single-release scalar GP privacy (Tuo, Chen & Bhattacharya 2025) while funding cross-stage W_1:T transcript bounds, release-conditioned conformance stopping, and N=32 blinded preform trials.
 
 ### #11 · `P008` · Active Learning of Residual-Stress Fields for Distortion-Free Hybrid Additive-Subtractive Part Design
 - **Target Agency & Solicitation:** NSF · `NSF 26-515 (CMMI AMDO)`

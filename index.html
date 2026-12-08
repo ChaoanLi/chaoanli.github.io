@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chaoan Li - Academic Website</title>
   <meta name="description" content="Chaoan Li, Texas A&amp;M University. Research on statistical validation and calibration of computer models, uncertainty quantification, and harmonic analysis." />
+  <script>
+    if (window.location.pathname === '/proposal' || window.location.pathname.startsWith('/proposal/')) {
+      window.location.replace('/proposal/?next=' + encodeURIComponent(window.location.pathname + window.location.search + window.location.hash));
+    }
+  </script>
 
 </head>
 

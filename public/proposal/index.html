@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <title>Protected Research Workspace</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f2;
+      --surface: #fffefa;
+      --ink: #1d2f2c;
+      --muted: #4d615c;
+      --green: #144f44;
+      --green-hover: #103d35;
+      --line: #cbd4ca;
+      --ochre: #a74527;
+      --focus: #bb542d;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    [hidden] { display: none !important; }
+    .wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 428px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 28px 26px 24px;
+      box-shadow: 0 2px 10px rgba(29, 47, 44, 0.04);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--ochre);
+      font: 700 0.72rem/1.4 var(--sans);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font: 400 1.68rem/1.18 var(--serif);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .desc {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="password"] {
+      display: block;
+      width: 100%;
+      min-height: 42px;
+      padding: 0.52rem 0.72rem;
+      border: 1px solid #94a69a;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--ink);
+      font: 1rem/1.4 var(--sans);
+    }
+    input[type="password"]:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .err {
+      margin: 10px 0 0;
+      color: var(--ochre);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    button {
+      margin-top: 16px;
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      background: var(--green);
+      color: #fff;
+      font: 600 0.92rem/1.3 var(--sans);
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) {
+      background: var(--green-hover);
+      border-color: var(--green-hover);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .foot {
+      margin: 18px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    .restoring {
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    #pv-fallback-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--paper);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="gate-wrap">
+    <div id="gate-restoring" class="restoring" hidden>Restoring encrypted session&hellip;</div>
+    <main class="card" id="gate-card" hidden>
+      <p class="eyebrow">Restricted Access</p>
+      <h1>Protected Research Workspace</h1>
+      <p class="desc">Enter the workspace passphrase to decrypt documents locally in your browser.</p>
+      <form id="gate-form" autocomplete="off">
+        <label for="gate-pass">Passphrase</label>
+        <input id="gate-pass" name="passphrase" type="password" required autocomplete="current-password" spellcheck="false" autocapitalize="off">
+        <p id="gate-error" class="err" role="alert" hidden></p>
+        <button id="gate-submit" type="submit">Unlock workspace</button>
+      </form>
+      <p class="foot">AES-256-GCM &middot; PBKDF2-SHA-256 &middot; Session-scoped key</p>
+    </main>
+  </div>
+  <iframe id="pv-fallback-frame" title="Protected Research Workspace" hidden></iframe>
+  <script>
+  (() => {
+    'use strict';
+
+    const gateWrap = document.getElementById('gate-wrap');
+    const gateCard = document.getElementById('gate-card');
+    const gateRestoring = document.getElementById('gate-restoring');
+    const form = document.getElementById('gate-form');
+    const passInput = document.getElementById('gate-pass');
+    const errorEl = document.getElementById('gate-error');
+    const submitBtn = document.getElementById('gate-submit');
+    const fallbackFrame = document.getElementById('pv-fallback-frame');
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (e) => {
+        if (e.data?.type === 'NEED_KEY') {
+          e.ports[0]?.postMessage({ key: sessionStorage.getItem('pv_key') });
+        }
+      });
+    }
+
+    function bytesToHex(buf) {
+      const arr = new Uint8Array(buf);
+      let out = '';
+      for (let i = 0; i < arr.length; i++) out += arr[i].toString(16).padStart(2, '0');
+      return out;
+    }
+
+    function hexToBytes(hex) {
+      if (typeof hex !== 'string' || !/^[0-9a-f]{64}$/i.test(hex)) return null;
+      const out = new Uint8Array(32);
+      for (let i = 0; i < 32; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+      return out;
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function gunzip(buf) {
+      const ds = new DecompressionStream('gzip');
+      return new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer();
+    }
+
+    async function decryptShardWithKey(aesKey, name) {
+      const resp = await fetch('/proposal/v/' + name, { cache: 'no-store' });
+      if (!resp.ok) throw new Error('Vault fetch error');
+      const raw = await resp.arrayBuffer();
+      if (raw.byteLength < 29) throw new Error('Corrupt shard');
+      const iv = new Uint8Array(raw, 0, 12);
+      const ct = new Uint8Array(raw, 12);
+      const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ct);
+      return gunzip(gz);
+    }
+
+    function getSafeNext() {
+      const params = new URLSearchParams(location.search);
+      const raw = params.get('next');
+      if (raw) {
+        try {
+          if ((raw === '/proposal' || raw.startsWith('/proposal/')) && !raw.startsWith('//') && !raw.includes('\\')) {
+            const parsed = new URL(raw, location.origin);
+            if (parsed.origin === location.origin && (parsed.pathname === '/proposal' || parsed.pathname.startsWith('/proposal/'))) {
+              const normPath = parsed.pathname === '/proposal' ? '/proposal/' : parsed.pathname;
+              parsed.searchParams.delete('__gate');
+              const qs = parsed.searchParams.toString();
+              return normPath + (qs ? '?' + qs : '') + parsed.hash;
+            }
+          }
+        } catch (_) {}
+      }
+      const cur = new URL(location.href);
+      cur.searchParams.delete('next');
+      cur.searchParams.delete('__gate');
+      const p = cur.pathname.startsWith('/proposal/') ? cur.pathname : '/proposal/';
+      const qs = cur.searchParams.toString();
+      return p + (qs ? '?' + qs : '') + cur.hash;
+    }
+
+    function showPasswordForm() {
+      gateRestoring.hidden = true;
+      fallbackFrame.hidden = true;
+      gateWrap.hidden = false;
+      gateCard.hidden = false;
+      passInput.focus();
+    }
+
+    async function activateSwWithKey(hex) {
+      const reg = await navigator.serviceWorker.register('/proposal/sw.js', {
+        scope: '/proposal/',
+        updateViaCache: 'none',
+      });
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        await new Promise((resolve) => {
+          const onCtrl = () => {
+            navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
+            resolve();
+          };
+          navigator.serviceWorker.addEventListener('controllerchange', onCtrl);
+          setTimeout(() => {
+            navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
+            resolve();
+          }, 1200);
+        });
+      }
+      const worker = navigator.serviceWorker.controller || reg.active;
+      if (!worker) return false;
+      return new Promise((resolve) => {
+        const ch = new MessageChannel();
+        const timer = setTimeout(() => resolve(false), 10000);
+        ch.port1.onmessage = (ev) => {
+          clearTimeout(timer);
+          resolve(Boolean(ev.data?.ok));
+        };
+        worker.postMessage({ type: 'SET_KEY', key: hex }, [ch.port2]);
+      });
+    }
+
+    function navigateUnlocked(target) {
+      const dest = new URL(target, location.origin);
+      if (navigator.serviceWorker?.controller && dest.pathname === location.pathname && dest.search === location.search) {
+        if (dest.hash && dest.hash !== location.hash) {
+          history.replaceState(null, '', dest.pathname + dest.search + dest.hash);
+        }
+        location.reload();
+      } else {
+        location.replace(dest.pathname + dest.search + dest.hash);
+      }
+    }
+
+    // No-Service-Worker fallback renderer (<iframe srcdoc> + Blob downloads)
+    async function bootNoSwFallback(hex, preloadedManifest) {
+      const keyBytes = hexToBytes(hex);
+      if (!keyBytes) throw new Error('Invalid key');
+      const aesKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']);
+      const manifest = preloadedManifest || JSON.parse(new TextDecoder().decode(await decryptShardWithKey(aesKey, '00.bin')));
+      const shards = { 1: await decryptShardWithKey(aesKey, '01.bin') };
+      const assetUrls = {};
+
+      async function getShard(s) {
+        if (!shards[s]) shards[s] = await decryptShardWithKey(aesKey, '0' + s + '.bin');
+        return shards[s];
+      }
+
+      function sliceEntry(rel) {
+        const e = manifest[rel];
+        if (!e) return null;
+        return shards[e.s].slice(e.o, e.o + e.l);
+      }
+
+      for (const asset of ['ui.css', 'library.css', 'award-data.js', 'app.js']) {
+        if (manifest[asset]) {
+          assetUrls[asset] = URL.createObjectURL(new Blob([sliceEntry(asset)], { type: manifest[asset].m }));
+        }
+      }
+
+      async function openRel(rawHref) {
+        const resolved = new URL(rawHref, location.origin + '/proposal/');
+        let rel = decodeURIComponent(resolved.pathname.replace(/^\/proposal\//, ''));
+        if (!rel || rel.endsWith('/')) rel += 'index.html';
+        const entry = manifest[rel] || manifest[rel + '.html'];
+        if (!entry) return;
+        const buf = await getShard(entry.s);
+        const bytes = buf.slice(entry.o, entry.o + entry.l);
+        if (!entry.m.startsWith('text/html')) {
+          const url = URL.createObjectURL(new Blob([bytes], { type: entry.m }));
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = rel.split('/').pop();
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          return;
+        }
+        let html = new TextDecoder().decode(bytes);
+        for (const [asset, blobUrl] of Object.entries(assetUrls)) {
+          html = html.replaceAll('href="' + asset + '"', 'href="' + blobUrl + '"');
+          html = html.replaceAll('src="' + asset + '"', 'src="' + blobUrl + '"');
+        }
+        const bridge = '<script>(()=>{document.addEventListener("click",(e)=>{const a=e.target.closest("a");if(!a)return;if(a.id==="pv-lock"){e.preventDefault();sessionStorage.removeItem("pv_key");parent.postMessage({type:"PV_FB_LOCK"},"*");return;}const h=a.getAttribute("href");if(!h||h.startsWith("#")||/^[a-z]+:/i.test(h))return;e.preventDefault();parent.postMessage({type:"PV_FB_NAV",href:h},"*");},true);})();<\/script>';
+        html = html.replace('</body>', bridge + '</body>');
+        gateWrap.hidden = true;
+        fallbackFrame.hidden = false;
+        fallbackFrame.onload = () => {
+          if (resolved.hash) {
+            const el = fallbackFrame.contentDocument?.getElementById(resolved.hash.slice(1));
+            el?.scrollIntoView();
+          } else {
+            fallbackFrame.contentWindow?.scrollTo(0, 0);
+          }
+        };
+        fallbackFrame.srcdoc = html;
+      }
+
+      window.addEventListener('message', (e) => {
+        if (e.data?.type === 'PV_FB_NAV') openRel(e.data.href);
+        if (e.data?.type === 'PV_FB_LOCK') {
+          sessionStorage.removeItem('pv_key');
+          fallbackFrame.srcdoc = '';
+          showPasswordForm();
+        }
+      });
+
+      await openRel(getSafeNext());
+    }
+
+    // Auto-restore check before rendering password form
+    const savedKey = sessionStorage.getItem('pv_key');
+    if (savedKey && hexToBytes(savedKey)) {
+      gateRestoring.hidden = false;
+      (async () => {
+        try {
+          if ('serviceWorker' in navigator) {
+            const lastTs = Number(sessionStorage.getItem('pv_restore_ts') || '0');
+            if (Date.now() - lastTs < 2500) {
+              sessionStorage.removeItem('pv_restore_ts');
+              await bootNoSwFallback(savedKey);
+              return;
+            }
+            sessionStorage.setItem('pv_restore_ts', String(Date.now()));
+            const ok = await activateSwWithKey(savedKey);
+            if (ok) {
+              navigateUnlocked(getSafeNext());
+              return;
+            }
+          } else {
+            await bootNoSwFallback(savedKey);
+            return;
+          }
+        } catch (_) {}
+        sessionStorage.removeItem('pv_key');
+        sessionStorage.removeItem('pv_restore_ts');
+        showPasswordForm();
+      })();
+    } else {
+      if (savedKey) sessionStorage.removeItem('pv_key');
+      showPasswordForm();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const secret = passInput.value;
+      if (!secret) return;
+
+      errorEl.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Decrypting…';
+
+      try {
+        const metaResp = await fetch('/proposal/v/meta.json', { cache: 'no-store' });
+        if (!metaResp.ok) throw new Error('meta_fetch');
+        const meta = await metaResp.json();
+        const salt = b64ToBytes(meta.salt);
+
+        const baseKey = await crypto.subtle.importKey(
+          'raw',
+          new TextEncoder().encode(secret),
+          'PBKDF2',
+          false,
+          ['deriveBits']
+        );
+        const bits = await crypto.subtle.deriveBits(
+          {
+            name: 'PBKDF2',
+            salt,
+            iterations: meta.iter,
+            hash: 'SHA-256',
+          },
+          baseKey,
+          256
+        );
+        const aesKey = await crypto.subtle.importKey('raw', bits, { name: 'AES-GCM' }, false, ['decrypt']);
+
+        let manifest;
+        try {
+          const mfBuf = await decryptShardWithKey(aesKey, '00.bin');
+          manifest = JSON.parse(new TextDecoder().decode(mfBuf));
+        } catch (_) {
+          errorEl.textContent = 'Incorrect passphrase.';
+          errorEl.hidden = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Unlock workspace';
+          passInput.select();
+          return;
+        }
+
+        const hex = bytesToHex(bits);
+        sessionStorage.setItem('pv_key', hex);
+        sessionStorage.removeItem('pv_restore_ts');
+
+        if ('serviceWorker' in navigator) {
+          try {
+            const ok = await activateSwWithKey(hex);
+            if (ok) {
+              navigateUnlocked(getSafeNext());
+              return;
+            }
+          } catch (_) {}
+        }
+        await bootNoSwFallback(hex, manifest);
+      } catch (_) {
+        errorEl.textContent = 'Unable to load encrypted vault shards.';
+        errorEl.hidden = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Unlock workspace';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

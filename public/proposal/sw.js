@@ -1,5 +1,5 @@
 'use strict';
-// Vault build cbfd051f800c
+// Vault build 6d4d80d44af8
 
 let cryptoKey = null;
 let currentKeyHex = null;

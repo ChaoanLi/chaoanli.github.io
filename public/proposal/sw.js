@@ -1,4 +1,5 @@
 'use strict';
+// Vault build 3b09b3f64a8e
 
 let cryptoKey = null;
 let currentKeyHex = null;
@@ -6,6 +7,8 @@ let manifest = null;
 let shardBuffers = Object.create(null);
 let shardPromises = Object.create(null);
 let unlockPromise = null;
+let lockEpoch = 0;
+let explicitLockActive = false;
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -30,17 +33,34 @@ async function gunzip(buf) {
 }
 
 async function fetchAndDecryptShard(key, filename) {
-  const resp = await fetch('/proposal/v/' + filename, { cache: 'no-store' });
-  if (!resp.ok) throw new Error('Failed to fetch ' + filename);
+  let resp;
+  try {
+    resp = await fetch('/proposal/v/' + filename, { cache: 'no-store' });
+  } catch (_) {
+    const err = new Error('Network error fetching ' + filename);
+    err.code = 'NETWORK';
+    throw err;
+  }
+  if (!resp.ok) {
+    const err = new Error('HTTP ' + resp.status + ' fetching ' + filename);
+    err.code = 'NETWORK';
+    throw err;
+  }
   const raw = await resp.arrayBuffer();
-  if (raw.byteLength < 29) throw new Error('Invalid shard ' + filename);
+  if (raw.byteLength < 29) {
+    const err = new Error('Invalid shard ' + filename);
+    err.code = 'INTEGRITY';
+    throw err;
+  }
   const iv = new Uint8Array(raw, 0, 12);
   const ct = new Uint8Array(raw, 12);
   const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
   return gunzip(gz);
 }
 
-function lockVault() {
+function lockVault(isExplicit) {
+  lockEpoch += 1;
+  if (isExplicit) explicitLockActive = true;
   cryptoKey = null;
   currentKeyHex = null;
   manifest = null;
@@ -49,16 +69,41 @@ function lockVault() {
   unlockPromise = null;
 }
 
-async function applyKeyHex(hex) {
+async function broadcastLockToClients() {
+  const epochSnap = lockEpoch;
+  try {
+    if (typeof BroadcastChannel === 'function') {
+      const bc = new BroadcastChannel('pv_vault');
+      bc.postMessage({ type: 'PV_LOCKED', epoch: epochSnap });
+      bc.close();
+    }
+  } catch (_) {}
+  try {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of all) {
+      try {
+        const p = new URL(c.url).pathname;
+        if (p === '/proposal' || p.startsWith('/proposal/')) {
+          c.postMessage({ type: 'PV_LOCKED', epoch: epochSnap });
+        }
+      } catch (_) {}
+    }
+  } catch (_) {}
+}
+
+async function applyKeyHex(hex, fromExplicitSetKey) {
   const norm = typeof hex === 'string' ? hex.toLowerCase() : '';
   const keyBytes = hexToBytes(norm);
   if (!keyBytes) return false;
+  if (!fromExplicitSetKey && explicitLockActive) return false;
   if (cryptoKey && currentKeyHex === norm && manifest && shardBuffers[1]) {
+    explicitLockActive = false;
     return true;
   }
   if (unlockPromise) {
     return unlockPromise;
   }
+  const epochSnap = lockEpoch;
   unlockPromise = (async () => {
     try {
       const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']);
@@ -66,6 +111,7 @@ async function applyKeyHex(hex) {
         fetchAndDecryptShard(key, '00.bin'),
         fetchAndDecryptShard(key, '01.bin'),
       ]);
+      if (epochSnap !== lockEpoch) return false;
       const parsed = JSON.parse(new TextDecoder().decode(buf0));
       cryptoKey = key;
       currentKeyHex = norm;
@@ -73,6 +119,7 @@ async function applyKeyHex(hex) {
       shardBuffers = Object.create(null);
       shardBuffers[1] = buf1;
       shardPromises = Object.create(null);
+      explicitLockActive = false;
       return true;
     } catch (_) {
       return false;
@@ -87,23 +134,24 @@ async function ensureShard(s) {
   if (shardBuffers[s]) return shardBuffers[s];
   if (!shardPromises[s]) {
     const keySnap = cryptoKey;
+    const epochSnap = lockEpoch;
     const fname = '0' + s + '.bin';
-    shardPromises[s] = fetchAndDecryptShard(keySnap, fname).then(
-      (buf) => {
-        if (cryptoKey === keySnap) shardBuffers[s] = buf;
-        delete shardPromises[s];
-        return buf;
-      },
-      (err) => {
-        delete shardPromises[s];
-        throw err;
+    const pending = fetchAndDecryptShard(keySnap, fname).then((buf) => {
+      if (epochSnap === lockEpoch && cryptoKey === keySnap) {
+        shardBuffers[s] = buf;
       }
-    );
+      return buf;
+    }).finally(() => {
+      if (shardPromises[s] === pending) delete shardPromises[s];
+    });
+    shardPromises[s] = pending;
   }
   return shardPromises[s];
 }
 
 async function tryRehydrateFromClients() {
+  if (explicitLockActive) return false;
+  const epochSnap = lockEpoch;
   const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
   const scoped = all.filter((c) => {
     try {
@@ -123,7 +171,7 @@ async function tryRehydrateFromClients() {
         settled = true;
         resolve(null);
       }
-    }, 400);
+    }, 2500);
 
     for (const client of scoped) {
       const ch = new MessageChannel();
@@ -156,8 +204,8 @@ async function tryRehydrateFromClients() {
     }
   });
 
-  if (!candidateHex) return false;
-  return applyKeyHex(candidateHex);
+  if (!candidateHex || epochSnap !== lockEpoch || explicitLockActive) return false;
+  return applyKeyHex(candidateHex, false);
 }
 
 async function serveGatePage() {
@@ -168,9 +216,14 @@ async function serveGatePage() {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
       'X-Robots-Tag': 'noindex, nofollow, noarchive',
     },
   });
+}
+
+function isAssetRel(rel) {
+  return rel.startsWith('downloads/') || /\.(pdf|tex|md|json|tsv|txt|zip)$/i.test(rel);
 }
 
 self.addEventListener('message', (event) => {
@@ -180,7 +233,8 @@ self.addEventListener('message', (event) => {
   if (data.type === 'SET_KEY') {
     event.waitUntil(
       (async () => {
-        const ok = await applyKeyHex(data.key);
+        explicitLockActive = false;
+        const ok = await applyKeyHex(data.key, true);
         event.ports[0]?.postMessage({ ok });
       })()
     );
@@ -188,8 +242,13 @@ self.addEventListener('message', (event) => {
   }
 
   if (data.type === 'LOCK') {
-    lockVault();
-    event.ports[0]?.postMessage({ ok: true });
+    event.waitUntil(
+      (async () => {
+        lockVault(true);
+        await broadcastLockToClients();
+        event.ports[0]?.postMessage({ ok: true });
+      })()
+    );
     return;
   }
 });
@@ -218,48 +277,108 @@ self.addEventListener('fetch', (event) => {
         return Response.redirect(new URL('/proposal/' + url.search, url.origin).href, 302);
       }
 
-      if (!cryptoKey || !manifest) {
-        const restored = await tryRehydrateFromClients();
-        if (!restored || !cryptoKey || !manifest) {
-          return serveGatePage();
-        }
-      }
-
       let rel;
       try {
         rel = decodeURIComponent(url.pathname.slice('/proposal/'.length));
       } catch (_) {
-        return new Response('Bad Request', { status: 400 });
+        return new Response('Bad Request', {
+          status: 400,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff',
+          },
+        });
       }
       if (!rel || rel.endsWith('/')) rel += 'index.html';
+      const assetReq = isAssetRel(rel);
 
-      const entry = manifest[rel] || manifest[rel + '.html'];
-      if (!entry) {
-        return new Response('Not Found', {
+      if (!cryptoKey || !manifest) {
+        const restored = await tryRehydrateFromClients();
+        if (!restored || !cryptoKey || !manifest) {
+          if (assetReq && event.request.mode !== 'navigate') {
+            return new Response('Vault session locked. Authenticate at /proposal/ first.', {
+              status: 401,
+              headers: {
+                'Content-Type': 'text/plain; charset=utf-8',
+                'Cache-Control': 'no-store',
+                'X-Content-Type-Options': 'nosniff',
+                'X-Robots-Tag': 'noindex, nofollow, noarchive',
+                'X-PV-Vault': 'locked',
+              },
+            });
+          }
+          if (assetReq && event.request.mode === 'navigate') {
+            const nextParam = encodeURIComponent(url.pathname + url.search);
+            return Response.redirect(new URL('/proposal/?next=' + nextParam, url.origin).href, 302);
+          }
+          return serveGatePage();
+        }
+      }
+
+      const resolvedRel = manifest[rel] ? rel : (manifest[rel + '.html'] ? rel + '.html' : null);
+      if (!resolvedRel) {
+        return new Response('Not Found: ' + rel, {
           status: 404,
           headers: {
             'Content-Type': 'text/plain; charset=utf-8',
             'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff',
             'X-Robots-Tag': 'noindex, nofollow, noarchive',
+            'X-PV-Vault': 'notfound',
           },
         });
       }
 
+      const entry = manifest[resolvedRel];
       try {
         const buf = await ensureShard(entry.s);
         const slice = buf.slice(entry.o, entry.o + entry.l);
+        const hdrs = {
+          'Content-Type': entry.m,
+          'Content-Length': String(entry.l),
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Robots-Tag': 'noindex, nofollow, noarchive',
+          'X-PV-Vault': '1',
+        };
+        if (resolvedRel.startsWith('downloads/') || assetReq || url.searchParams.get('dl') === '1') {
+          const safeName = (resolvedRel.split('/').pop() || 'download').replace(/[^A-Za-z0-9._-]/g, '_');
+          const isPdfPreview =
+            entry.m === 'application/pdf' &&
+            url.searchParams.get('preview') === '1' &&
+            url.searchParams.get('dl') !== '1';
+          hdrs['Content-Disposition'] = (isPdfPreview ? 'inline' : 'attachment') + '; filename="' + safeName + '"';
+        }
         return new Response(event.request.method === 'HEAD' ? null : slice, {
           status: 200,
+          headers: hdrs,
+        });
+      } catch (err) {
+        if (err?.name === 'OperationError') {
+          lockVault(false);
+          if (assetReq) {
+            return new Response('Vault authentication expired.', {
+              status: 401,
+              headers: {
+                'Content-Type': 'text/plain; charset=utf-8',
+                'Cache-Control': 'no-store',
+                'X-Content-Type-Options': 'nosniff',
+                'X-PV-Vault': 'locked',
+              },
+            });
+          }
+          return serveGatePage();
+        }
+        return new Response('Temporary vault shard retrieval error.', {
+          status: 503,
           headers: {
-            'Content-Type': entry.m,
-            'Content-Length': String(entry.l),
+            'Content-Type': 'text/plain; charset=utf-8',
             'Cache-Control': 'no-store',
-            'X-Robots-Tag': 'noindex, nofollow, noarchive',
+            'X-Content-Type-Options': 'nosniff',
+            'X-PV-Vault': 'network',
           },
         });
-      } catch (_) {
-        lockVault();
-        return serveGatePage();
       }
     })()
   );

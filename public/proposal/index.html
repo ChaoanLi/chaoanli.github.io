@@ -136,7 +136,7 @@
     }
   </style>
 </head>
-<body>
+<body data-vault-build="3b09b3f64a8e">
   <div class="wrap" id="gate-wrap">
     <div id="gate-restoring" class="restoring" hidden>Restoring encrypted session&hellip;</div>
     <main class="card" id="gate-card" hidden>
@@ -165,13 +165,83 @@
     const errorEl = document.getElementById('gate-error');
     const submitBtn = document.getElementById('gate-submit');
     const fallbackFrame = document.getElementById('pv-fallback-frame');
+    const bc = typeof BroadcastChannel === 'function' ? new BroadcastChannel('pv_vault') : null;
+
+    let sessionEpoch = 0;
+    let fallbackActive = false;
+    let fallbackMsgHandler = null;
+    const fallbackBlobUrls = new Set();
+
+    function trackFallbackUrl(u) {
+      fallbackBlobUrls.add(u);
+      return u;
+    }
+
+    function stopFallback() {
+      sessionEpoch += 1;
+      fallbackActive = false;
+      if (fallbackMsgHandler) {
+        window.removeEventListener('message', fallbackMsgHandler);
+        fallbackMsgHandler = null;
+      }
+      fallbackFrame.onload = null;
+      fallbackFrame.srcdoc = '';
+      fallbackFrame.hidden = true;
+      for (const u of fallbackBlobUrls) {
+        try { URL.revokeObjectURL(u); } catch (_) {}
+      }
+      fallbackBlobUrls.clear();
+    }
+
+    window.addEventListener('pagehide', () => {
+      for (const u of fallbackBlobUrls) {
+        try { URL.revokeObjectURL(u); } catch (_) {}
+      }
+      fallbackBlobUrls.clear();
+    });
+
+    function showPasswordForm(errMsg) {
+      stopFallback();
+      gateRestoring.hidden = true;
+      gateWrap.hidden = false;
+      gateCard.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Unlock workspace';
+      if (errMsg) {
+        errorEl.textContent = errMsg;
+        errorEl.hidden = false;
+      }
+      passInput.focus();
+    }
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('message', (e) => {
         if (e.data?.type === 'NEED_KEY') {
-          e.ports[0]?.postMessage({ key: sessionStorage.getItem('pv_key') });
+          let k = null;
+          try { k = sessionStorage.getItem('pv_key'); } catch (_) {}
+          e.ports[0]?.postMessage({ key: k });
+          return;
+        }
+        if (e.data?.type === 'PV_LOCKED') {
+          try { sessionStorage.removeItem('pv_key'); } catch (_) {}
+          try { sessionStorage.removeItem('pv_restore_ts'); } catch (_) {}
+          showPasswordForm();
         }
       });
+    }
+
+    bc?.addEventListener('message', (e) => {
+      if (e.data?.type === 'PV_LOCKED') {
+        try { sessionStorage.removeItem('pv_key'); } catch (_) {}
+        try { sessionStorage.removeItem('pv_restore_ts'); } catch (_) {}
+        showPasswordForm();
+      }
+    });
+
+    if (!window.crypto?.subtle || typeof DecompressionStream !== 'function') {
+      showPasswordForm('This browser lacks WebCrypto or gzip DecompressionStream support. Please use a current Safari, Chrome, Edge, or Firefox release.');
+      submitBtn.disabled = true;
+      return;
     }
 
     function bytesToHex(buf) {
@@ -195,19 +265,55 @@
       return out;
     }
 
+    function withDeadline(promise, ms) {
+      let timer;
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => {
+          timer = setTimeout(() => {
+            const err = new Error('timeout');
+            err.code = 'TIMEOUT';
+            reject(err);
+          }, ms);
+        }),
+      ]).finally(() => clearTimeout(timer));
+    }
+
     async function gunzip(buf) {
       const ds = new DecompressionStream('gzip');
       return new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer();
     }
 
     async function decryptShardWithKey(aesKey, name) {
-      const resp = await fetch('/proposal/v/' + name, { cache: 'no-store' });
-      if (!resp.ok) throw new Error('Vault fetch error');
+      let resp;
+      try {
+        resp = await fetch('/proposal/v/' + name, { cache: 'no-store' });
+      } catch (_) {
+        const err = new Error('Network error loading ' + name);
+        err.code = 'NETWORK';
+        throw err;
+      }
+      if (!resp.ok) {
+        const err = new Error('HTTP ' + resp.status + ' loading ' + name);
+        err.code = 'NETWORK';
+        throw err;
+      }
       const raw = await resp.arrayBuffer();
-      if (raw.byteLength < 29) throw new Error('Corrupt shard');
+      if (raw.byteLength < 29) {
+        const err = new Error('Corrupt shard ' + name);
+        err.code = 'INTEGRITY';
+        throw err;
+      }
       const iv = new Uint8Array(raw, 0, 12);
       const ct = new Uint8Array(raw, 12);
-      const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ct);
+      let gz;
+      try {
+        gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ct);
+      } catch (_) {
+        const err = new Error('Wrong key');
+        err.code = 'WRONG_KEY';
+        throw err;
+      }
       return gunzip(gz);
     }
 
@@ -235,48 +341,48 @@
       return p + (qs ? '?' + qs : '') + cur.hash;
     }
 
-    function showPasswordForm() {
-      gateRestoring.hidden = true;
-      fallbackFrame.hidden = true;
-      gateWrap.hidden = false;
-      gateCard.hidden = false;
-      passInput.focus();
-    }
-
     async function activateSwWithKey(hex) {
-      const reg = await navigator.serviceWorker.register('/proposal/sw.js', {
-        scope: '/proposal/',
-        updateViaCache: 'none',
-      });
-      await navigator.serviceWorker.ready;
-      if (!navigator.serviceWorker.controller) {
-        await new Promise((resolve) => {
-          const onCtrl = () => {
-            navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
-            resolve();
-          };
-          navigator.serviceWorker.addEventListener('controllerchange', onCtrl);
-          setTimeout(() => {
-            navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
-            resolve();
-          }, 1200);
+      return withDeadline((async () => {
+        const reg = await navigator.serviceWorker.register('/proposal/sw.js', {
+          scope: '/proposal/',
+          updateViaCache: 'none',
         });
-      }
-      const worker = navigator.serviceWorker.controller || reg.active;
-      if (!worker) return false;
-      return new Promise((resolve) => {
-        const ch = new MessageChannel();
-        const timer = setTimeout(() => resolve(false), 10000);
-        ch.port1.onmessage = (ev) => {
-          clearTimeout(timer);
-          resolve(Boolean(ev.data?.ok));
-        };
-        worker.postMessage({ type: 'SET_KEY', key: hex }, [ch.port2]);
-      });
+        await navigator.serviceWorker.ready;
+        if (!navigator.serviceWorker.controller) {
+          await new Promise((resolve) => {
+            const onCtrl = () => {
+              navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
+              resolve();
+            };
+            navigator.serviceWorker.addEventListener('controllerchange', onCtrl);
+            setTimeout(() => {
+              navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
+              resolve();
+            }, 1200);
+          });
+        }
+        if (fallbackActive) return false;
+        const worker = navigator.serviceWorker.controller || reg.active;
+        if (!worker) return false;
+        return new Promise((resolve) => {
+          const ch = new MessageChannel();
+          const timer = setTimeout(() => resolve(false), 6000);
+          ch.port1.onmessage = (ev) => {
+            clearTimeout(timer);
+            resolve(Boolean(ev.data?.ok));
+          };
+          worker.postMessage({ type: 'SET_KEY', key: hex }, [ch.port2]);
+        });
+      })(), 9000);
     }
 
     function navigateUnlocked(target) {
       const dest = new URL(target, location.origin);
+      const isDirectAsset = dest.pathname.startsWith('/proposal/downloads/') || /\.(pdf|tex|md|json|tsv|txt|zip)$/i.test(dest.pathname);
+      if (isDirectAsset) {
+        location.replace(dest.pathname + dest.search);
+        return;
+      }
       if (navigator.serviceWorker?.controller && dest.pathname === location.pathname && dest.search === location.search) {
         if (dest.hash && dest.hash !== location.hash) {
           history.replaceState(null, '', dest.pathname + dest.search + dest.hash);
@@ -289,16 +395,35 @@
 
     // No-Service-Worker fallback renderer (<iframe srcdoc> + Blob downloads)
     async function bootNoSwFallback(hex, preloadedManifest) {
+      stopFallback();
+      const myEpoch = sessionEpoch;
+      fallbackActive = true;
+
       const keyBytes = hexToBytes(hex);
       if (!keyBytes) throw new Error('Invalid key');
       const aesKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, ['decrypt']);
       const manifest = preloadedManifest || JSON.parse(new TextDecoder().decode(await decryptShardWithKey(aesKey, '00.bin')));
+      if (myEpoch !== sessionEpoch) return;
+
       const shards = { 1: await decryptShardWithKey(aesKey, '01.bin') };
+      if (myEpoch !== sessionEpoch) return;
+      const shardPromises = Object.create(null);
       const assetUrls = {};
+      let currentLogicalRel = 'index.html';
 
       async function getShard(s) {
-        if (!shards[s]) shards[s] = await decryptShardWithKey(aesKey, '0' + s + '.bin');
-        return shards[s];
+        if (shards[s]) return shards[s];
+        if (!shardPromises[s]) {
+          const pending = decryptShardWithKey(aesKey, '0' + s + '.bin').then((buf) => {
+            if (myEpoch !== sessionEpoch) throw new Error('epoch_expired');
+            shards[s] = buf;
+            return buf;
+          }).finally(() => {
+            if (shardPromises[s] === pending) delete shardPromises[s];
+          });
+          shardPromises[s] = pending;
+        }
+        return shardPromises[s];
       }
 
       function sliceEntry(rel) {
@@ -309,36 +434,84 @@
 
       for (const asset of ['ui.css', 'library.css', 'award-data.js', 'app.js']) {
         if (manifest[asset]) {
-          assetUrls[asset] = URL.createObjectURL(new Blob([sliceEntry(asset)], { type: manifest[asset].m }));
+          assetUrls[asset] = trackFallbackUrl(
+            URL.createObjectURL(new Blob([sliceEntry(asset)], { type: manifest[asset].m }))
+          );
         }
       }
 
-      async function openRel(rawHref) {
-        const resolved = new URL(rawHref, location.origin + '/proposal/');
-        let rel = decodeURIComponent(resolved.pathname.replace(/^\/proposal\//, ''));
+      async function openRel(rawHref, previewWin) {
+        if (myEpoch !== sessionEpoch) {
+          if (previewWin && !previewWin.closed) { try { previewWin.close(); } catch (_) {} }
+          return;
+        }
+        let resolved;
+        try {
+          resolved = new URL(rawHref, location.origin + '/proposal/' + currentLogicalRel);
+        } catch (_) {
+          if (previewWin && !previewWin.closed) { try { previewWin.close(); } catch (_) {} }
+          return;
+        }
+        if (resolved.origin !== location.origin || !resolved.pathname.startsWith('/proposal/')) {
+          if (previewWin && !previewWin.closed) { try { previewWin.close(); } catch (_) {} }
+          return;
+        }
+        let rel;
+        try {
+          rel = decodeURIComponent(resolved.pathname.slice('/proposal/'.length));
+        } catch (_) {
+          if (previewWin && !previewWin.closed) { try { previewWin.close(); } catch (_) {} }
+          return;
+        }
         if (!rel || rel.endsWith('/')) rel += 'index.html';
-        const entry = manifest[rel] || manifest[rel + '.html'];
-        if (!entry) return;
-        const buf = await getShard(entry.s);
+        const resolvedRel = manifest[rel] ? rel : (manifest[rel + '.html'] ? rel + '.html' : null);
+        if (!resolvedRel) {
+          if (previewWin && !previewWin.closed) { try { previewWin.close(); } catch (_) {} }
+          alert('File not found in vault: ' + rel);
+          return;
+        }
+        const entry = manifest[resolvedRel];
+        let buf;
+        try {
+          buf = await getShard(entry.s);
+        } catch (_) {
+          if (previewWin && !previewWin.closed) { try { previewWin.close(); } catch (_) {} }
+          alert('Network error retrieving vault shard. Please retry.');
+          return;
+        }
+        if (myEpoch !== sessionEpoch) return;
+
         const bytes = buf.slice(entry.o, entry.o + entry.l);
         if (!entry.m.startsWith('text/html')) {
-          const url = URL.createObjectURL(new Blob([bytes], { type: entry.m }));
+          const url = trackFallbackUrl(URL.createObjectURL(new Blob([bytes], { type: entry.m })));
+          if (previewWin && !previewWin.closed) {
+            previewWin.location.replace(url);
+            return;
+          }
           const a = document.createElement('a');
           a.href = url;
-          a.download = rel.split('/').pop();
+          a.download = resolvedRel.split('/').pop() || 'download';
           document.body.appendChild(a);
           a.click();
           a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 60000);
           return;
         }
+
+        if (previewWin && !previewWin.closed) { try { previewWin.close(); } catch (_) {} }
+        currentLogicalRel = resolvedRel;
         let html = new TextDecoder().decode(bytes);
+        const dirPrefix = resolvedRel.includes('/') ? resolvedRel.slice(0, resolvedRel.lastIndexOf('/') + 1) : '';
+        const baseTag = '<base href="' + location.origin + '/proposal/' + dirPrefix + '">';
+        if (html.includes('<head>')) {
+          html = html.replace('<head>', '<head>' + baseTag);
+        }
         for (const [asset, blobUrl] of Object.entries(assetUrls)) {
           html = html.replaceAll('href="' + asset + '"', 'href="' + blobUrl + '"');
           html = html.replaceAll('src="' + asset + '"', 'src="' + blobUrl + '"');
         }
-        const bridge = '<script>(()=>{document.addEventListener("click",(e)=>{const a=e.target.closest("a");if(!a)return;if(a.id==="pv-lock"){e.preventDefault();sessionStorage.removeItem("pv_key");parent.postMessage({type:"PV_FB_LOCK"},"*");return;}const h=a.getAttribute("href");if(!h||h.startsWith("#")||/^[a-z]+:/i.test(h))return;e.preventDefault();parent.postMessage({type:"PV_FB_NAV",href:h},"*");},true);})();<\/script>';
+        const bridge = '<script>(() => {"use strict"; const pendingWins = new Map(); let seq = 0; window.addEventListener("message", (ev) => { if (ev.source !== parent) return; if (ev.data?.type === "PV_FB_WIN_URL") { const w = pendingWins.get(ev.data.id); pendingWins.delete(ev.data.id); if (w && !w.closed) { if (ev.data.url) w.location.replace(ev.data.url); else w.close(); } } }); function onNav(e) { const isAux = e.type === "auxclick" && e.button === 1; const isPri = e.type === "click" && e.button === 0; if (e.defaultPrevented || (!isPri && !isAux) || e.altKey || e.shiftKey) return; const a = e.target.closest?.("a"); if (!a) return; if (a.id === "pv-lock") { if (!isPri) return; e.preventDefault(); try { sessionStorage.removeItem("pv_key"); } catch (_) {} parent.postMessage({ type: "PV_FB_LOCK", epoch: ' + myEpoch + ' }, "*"); return; } const h = a.getAttribute("href"); if (!h || h.startsWith("#") || /^[a-z]+:/i.test(h)) return; const isPdf = /\.pdf(?:$|[?#])/i.test(h); const inTab = isPdf && (isAux || e.metaKey || e.ctrlKey); if (isAux && !inTab) return; e.preventDefault(); if (inTab) { const id = ++seq; const w = window.open("about:blank", "_blank"); if (w) { try { w.opener = null; } catch (_) {} pendingWins.set(id, w); } parent.postMessage({ type: "PV_FB_PREVIEW", href: h, id, epoch: ' + myEpoch + ' }, "*"); return; } parent.postMessage({ type: "PV_FB_NAV", href: h, epoch: ' + myEpoch + ' }, "*"); } document.addEventListener("click", onNav, true); document.addEventListener("auxclick", onNav, true); })();<\/script>';
         html = html.replace('</body>', bridge + '</body>');
+        gateRestoring.hidden = true;
         gateWrap.hidden = true;
         fallbackFrame.hidden = false;
         fallbackFrame.onload = () => {
@@ -352,48 +525,84 @@
         fallbackFrame.srcdoc = html;
       }
 
-      window.addEventListener('message', (e) => {
-        if (e.data?.type === 'PV_FB_NAV') openRel(e.data.href);
-        if (e.data?.type === 'PV_FB_LOCK') {
-          sessionStorage.removeItem('pv_key');
-          fallbackFrame.srcdoc = '';
+      fallbackMsgHandler = async (e) => {
+        if (myEpoch !== sessionEpoch || e.source !== fallbackFrame.contentWindow) return;
+        const d = e.data;
+        if (!d || d.epoch !== myEpoch) return;
+        if (d.type === 'PV_FB_NAV') {
+          await openRel(d.href, null);
+        } else if (d.type === 'PV_FB_PREVIEW') {
+          let urlOut = null;
+          try {
+            const resolved = new URL(d.href, location.origin + '/proposal/' + currentLogicalRel);
+            if (resolved.origin === location.origin && resolved.pathname.startsWith('/proposal/')) {
+              const rel = decodeURIComponent(resolved.pathname.slice('/proposal/'.length));
+              const entry = manifest[rel];
+              if (entry) {
+                const buf = await getShard(entry.s);
+                const bytes = buf.slice(entry.o, entry.o + entry.l);
+                urlOut = trackFallbackUrl(URL.createObjectURL(new Blob([bytes], { type: entry.m })));
+              }
+            }
+          } catch (_) {}
+          fallbackFrame.contentWindow?.postMessage({ type: 'PV_FB_WIN_URL', id: d.id, url: urlOut }, '*');
+        } else if (d.type === 'PV_FB_LOCK') {
+          try { sessionStorage.removeItem('pv_key'); } catch (_) {}
+          try { bc?.postMessage({ type: 'PV_LOCKED' }); } catch (_) {}
+          if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+            try { navigator.serviceWorker.controller.postMessage({ type: 'LOCK' }); } catch (_) {}
+          }
           showPasswordForm();
         }
-      });
+      };
+      window.addEventListener('message', fallbackMsgHandler);
 
-      await openRel(getSafeNext());
+      await openRel(getSafeNext(), null);
     }
 
     // Auto-restore check before rendering password form
-    const savedKey = sessionStorage.getItem('pv_key');
+    let savedKey = null;
+    try { savedKey = sessionStorage.getItem('pv_key'); } catch (_) {}
     if (savedKey && hexToBytes(savedKey)) {
       gateRestoring.hidden = false;
       (async () => {
         try {
           if ('serviceWorker' in navigator) {
-            const lastTs = Number(sessionStorage.getItem('pv_restore_ts') || '0');
+            let lastTs = 0;
+            try { lastTs = Number(sessionStorage.getItem('pv_restore_ts') || '0'); } catch (_) {}
             if (Date.now() - lastTs < 2500) {
-              sessionStorage.removeItem('pv_restore_ts');
+              try { sessionStorage.removeItem('pv_restore_ts'); } catch (_) {}
               await bootNoSwFallback(savedKey);
               return;
             }
-            sessionStorage.setItem('pv_restore_ts', String(Date.now()));
-            const ok = await activateSwWithKey(savedKey);
-            if (ok) {
-              navigateUnlocked(getSafeNext());
-              return;
-            }
+            try { sessionStorage.setItem('pv_restore_ts', String(Date.now())); } catch (_) {}
+            try {
+              const ok = await activateSwWithKey(savedKey);
+              if (ok) {
+                navigateUnlocked(getSafeNext());
+                return;
+              }
+            } catch (_) {}
+            await bootNoSwFallback(savedKey);
+            return;
           } else {
             await bootNoSwFallback(savedKey);
             return;
           }
-        } catch (_) {}
-        sessionStorage.removeItem('pv_key');
-        sessionStorage.removeItem('pv_restore_ts');
+        } catch (err) {
+          if (err?.code === 'NETWORK') {
+            showPasswordForm('Temporary network error restoring encrypted session. Re-enter passphrase or reload to retry.');
+            return;
+          }
+        }
+        try { sessionStorage.removeItem('pv_key'); } catch (_) {}
+        try { sessionStorage.removeItem('pv_restore_ts'); } catch (_) {}
         showPasswordForm();
       })();
     } else {
-      if (savedKey) sessionStorage.removeItem('pv_key');
+      if (savedKey) {
+        try { sessionStorage.removeItem('pv_key'); } catch (_) {}
+      }
       showPasswordForm();
     }
 
@@ -408,7 +617,11 @@
 
       try {
         const metaResp = await fetch('/proposal/v/meta.json', { cache: 'no-store' });
-        if (!metaResp.ok) throw new Error('meta_fetch');
+        if (!metaResp.ok) {
+          const err = new Error('meta_fetch');
+          err.code = 'NETWORK';
+          throw err;
+        }
         const meta = await metaResp.json();
         const salt = b64ToBytes(meta.salt);
 
@@ -435,18 +648,21 @@
         try {
           const mfBuf = await decryptShardWithKey(aesKey, '00.bin');
           manifest = JSON.parse(new TextDecoder().decode(mfBuf));
-        } catch (_) {
-          errorEl.textContent = 'Incorrect passphrase.';
-          errorEl.hidden = false;
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Unlock workspace';
-          passInput.select();
-          return;
+        } catch (decErr) {
+          if (decErr?.code === 'WRONG_KEY') {
+            errorEl.textContent = 'Incorrect passphrase.';
+            errorEl.hidden = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Unlock workspace';
+            passInput.select();
+            return;
+          }
+          throw decErr;
         }
 
         const hex = bytesToHex(bits);
-        sessionStorage.setItem('pv_key', hex);
-        sessionStorage.removeItem('pv_restore_ts');
+        try { sessionStorage.setItem('pv_key', hex); } catch (_) {}
+        try { sessionStorage.removeItem('pv_restore_ts'); } catch (_) {}
 
         if ('serviceWorker' in navigator) {
           try {
@@ -458,8 +674,11 @@
           } catch (_) {}
         }
         await bootNoSwFallback(hex, manifest);
-      } catch (_) {
-        errorEl.textContent = 'Unable to load encrypted vault shards.';
+      } catch (err) {
+        errorEl.textContent =
+          err?.code === 'INTEGRITY'
+            ? 'Encrypted vault shard integrity check failed. Please hard-refresh.'
+            : 'Unable to retrieve encrypted vault shards over the network. Please retry.';
         errorEl.hidden = false;
         submitBtn.disabled = false;
         submitBtn.textContent = 'Unlock workspace';
